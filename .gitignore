@@ -1,0 +1,8 @@
+env/**
+manifeel-isaacgymenvs/tactile_jepa_outputs/**
+runs/**
+
+*.jpg
+*.tar.gz
+tactile_jepa_outputs/**
+IsaacGym_Preview_TacSL_Package/
