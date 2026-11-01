@@ -6,3 +6,4 @@ runs/**
 *.tar.gz
 tactile_jepa_outputs/**
 IsaacGym_Preview_TacSL_Package/
+predictor_data/
