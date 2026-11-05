@@ -1,0 +1,25 @@
+{
+  "source": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/",
+  "assets": {
+    "Robots/WonikRobotics/AllegroHand/allegro_hand_instanceable.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/WonikRobotics/AllegroHand/allegro_hand_instanceable.usd",
+      "sha256": "edc12a991d080730f78da83ea6ef0363e6dc997bff5861449e582e3e336a5bc8",
+      "bytes": 1665441
+    },
+    "Robots/WonikRobotics/AllegroHand/allegro_hand.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/WonikRobotics/AllegroHand/allegro_hand.usd",
+      "sha256": "6fdf6499dca915d23a75691ce14a6a0e35d4319b315fcffcb84d497305a81048",
+      "bytes": 1626727
+    },
+    "Robots/WonikRobotics/AllegroHand/configuration/allegro_hand_robot_schema.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/WonikRobotics/AllegroHand/configuration/allegro_hand_robot_schema.usd",
+      "sha256": "e7f8d89ca73c7fa0e159b4c2ed07422f1a9ecbe4ace13113c6b2663b515f6c02",
+      "bytes": 4017
+    },
+    "Robots/WonikRobotics/AllegroHand/configuration/allegro_hand_instanceable_robot_schema.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/WonikRobotics/AllegroHand/configuration/allegro_hand_instanceable_robot_schema.usd",
+      "sha256": "e7f8d89ca73c7fa0e159b4c2ed07422f1a9ecbe4ace13113c6b2663b515f6c02",
+      "bytes": 4017
+    }
+  }
+}

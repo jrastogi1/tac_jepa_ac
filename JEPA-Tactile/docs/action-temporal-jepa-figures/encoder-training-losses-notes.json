@@ -1,0 +1,14 @@
+{
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "source": "Saved pretraining history entries only; dynamics losses excluded",
+  "logged_every_updates": 100,
+  "smoothing": false,
+  "random_encoder": "Frozen random encoder has no pretraining loss curve",
+  "baseline_prediction_terms": "Original A did not log prediction MSE separately from regularization",
+  "cross_variant_warning": "Different objectives and horizon sums; absolute losses are not directly comparable",
+  "records": 615
+}

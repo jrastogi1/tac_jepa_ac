@@ -1,0 +1,26 @@
+{
+  "jepa": {
+    "frames": 74,
+    "duration_seconds": 9.87,
+    "resolution": [
+      960,
+      720
+    ]
+  },
+  "mae": {
+    "frames": 74,
+    "duration_seconds": 9.87,
+    "resolution": [
+      960,
+      720
+    ]
+  },
+  "training-data": {
+    "frames": 74,
+    "duration_seconds": 9.87,
+    "resolution": [
+      960,
+      720
+    ]
+  }
+}

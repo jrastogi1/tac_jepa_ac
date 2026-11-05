@@ -1,0 +1,40 @@
+{
+  "paper": "https://arxiv.org/html/2401.12496v2",
+  "video": "https://lee-kangwon.github.io/dextouch/videos/training_rotating.mp4",
+  "published": {
+    "success_clockwise_degrees": 135,
+    "random_half_ranges_m": [
+      0.3,
+      0.3
+    ],
+    "initial_yaw_rad": [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "robot_actions": 22,
+    "control_hz": 10
+  },
+  "reference_visuals": [
+    "Rounded cross handle",
+    "Vertical spindle",
+    "White cube",
+    "Grounded arm and checker floor"
+  ],
+  "inferred": [
+    "Dimensions/masses/friction/damping",
+    "Continuous joint with zero restoring stiffness",
+    "Initial robot pose",
+    "Reward weights/timeout",
+    "Mount translates with handle; initial yaw assigned to spindle joint"
+  ],
+  "asset_parameters": {
+    "pedestal_width": 0.32,
+    "pedestal_height": 0.44,
+    "stem_height": 0.064,
+    "stem_radius": 0.012,
+    "handle_axis_half_length": 0.065,
+    "handle_radius": 0.016,
+    "valve_mass": 0.12
+  },
+  "asset_sha256": "45646315cba2d426ba3c013a42d8f7c383121d76ddf37e15cbd347ddca54f96f"
+}

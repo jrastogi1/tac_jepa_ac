@@ -1,0 +1,34 @@
+[
+  {
+    "name": "original-jepa",
+    "title": "Original JEPA",
+    "benchmark_successes": 83,
+    "benchmark_episodes": 150,
+    "benchmark_seed_rates": [
+      0.5,
+      0.6,
+      0.56
+    ],
+    "fresh_seed": 1,
+    "fresh_successes": 22,
+    "fresh_episodes": 50,
+    "fresh_mean_final_error_degrees": 15.93423079568019,
+    "fresh_drop_rate": 0.04
+  },
+  {
+    "name": "action-jepa",
+    "title": "Action-conditioned JEPA",
+    "benchmark_successes": 77,
+    "benchmark_episodes": 150,
+    "benchmark_seed_rates": [
+      0.38,
+      0.58,
+      0.58
+    ],
+    "fresh_seed": 1,
+    "fresh_successes": 19,
+    "fresh_episodes": 50,
+    "fresh_mean_final_error_degrees": 12.671938288362819,
+    "fresh_drop_rate": 0.02
+  }
+]

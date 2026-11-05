@@ -1,0 +1,211 @@
+{
+  "version": "proposal-collection-v1",
+  "steps": 195,
+  "entries": [
+    {
+      "task": "grasp",
+      "object_id": "002_master_chef_can",
+      "seeds": [
+        100,
+        101,
+        107,
+        108
+      ],
+      "partition": "replay",
+      "env_config": "configs/grasp-002_master_chef_can.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "004_sugar_box",
+      "seeds": [
+        100,
+        101,
+        114,
+        115
+      ],
+      "partition": "replay",
+      "env_config": "configs/grasp-004_sugar_box.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "005_tomato_soup_can",
+      "seeds": [
+        100,
+        102,
+        104,
+        105
+      ],
+      "partition": "replay",
+      "env_config": "configs/grasp-005_tomato_soup_can.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "006_mustard_bottle",
+      "seeds": [
+        101,
+        103,
+        113,
+        114
+      ],
+      "partition": "replay",
+      "env_config": "configs/grasp-006_mustard_bottle.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "008_pudding_box",
+      "seeds": [
+        100,
+        101,
+        104,
+        105
+      ],
+      "partition": "replay",
+      "env_config": "configs/grasp-008_pudding_box.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "010_potted_meat_can",
+      "seeds": [
+        100,
+        101,
+        103,
+        104
+      ],
+      "partition": "replay",
+      "env_config": "configs/grasp-010_potted_meat_can.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "019_pitcher_base",
+      "seeds": [
+        100,
+        101,
+        103,
+        105
+      ],
+      "partition": "replay",
+      "env_config": "configs/grasp-019_pitcher_base.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "021_bleach_cleanser",
+      "seeds": [
+        100,
+        101,
+        104,
+        106
+      ],
+      "partition": "replay",
+      "env_config": "configs/grasp-021_bleach_cleanser.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "061_foam_brick",
+      "seeds": [
+        100,
+        101,
+        105,
+        106
+      ],
+      "partition": "replay",
+      "env_config": "configs/grasp-061_foam_brick.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "007_tuna_fish_can",
+      "seeds": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "partition": "test_objects",
+      "env_config": "configs/grasp-007_tuna_fish_can.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "025_mug",
+      "seeds": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "partition": "test_objects",
+      "env_config": "configs/grasp-025_mug.json"
+    },
+    {
+      "task": "grasp",
+      "object_id": "036_wood_block",
+      "seeds": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "partition": "test_objects",
+      "env_config": "configs/grasp-036_wood_block.json"
+    },
+    {
+      "task": "door",
+      "object_id": "door",
+      "seeds": [
+        100,
+        101,
+        114,
+        115,
+        116,
+        117,
+        119,
+        120
+      ],
+      "partition": "replay",
+      "env_config": "configs/door-xela.json"
+    },
+    {
+      "task": "valve",
+      "object_id": "valve",
+      "seeds": [
+        100,
+        101,
+        112,
+        113,
+        114,
+        115,
+        120,
+        121
+      ],
+      "partition": "replay",
+      "env_config": "configs/valve-xela.json"
+    },
+    {
+      "task": "door",
+      "object_id": "door",
+      "seeds": [
+        0,
+        6,
+        22,
+        26
+      ],
+      "partition": "replay",
+      "env_config": "configs/door-xela.json",
+      "curriculum": "reachability_stratified",
+      "selection": "Normal reset offsets: abs(horizontal)<0.20m; -0.18m<vertical<-0.04m; split fixed before collection"
+    }
+  ],
+  "expected_episodes": 68,
+  "domain": "force",
+  "calibration_available": false,
+  "test_objects": [
+    "007_tuna_fish_can",
+    "025_mug",
+    "036_wood_block"
+  ],
+  "policies": [
+    "contact_teacher",
+    "contact_teacher_noise_0.01rad",
+    "contact_teacher_noise_0.03rad",
+    "random_walk"
+  ],
+  "note": "Initial coverage pilot; audit before scaling. No claim of task mastery or magnetic-domain transfer."
+}

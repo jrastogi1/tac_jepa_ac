@@ -1,0 +1,17 @@
+{
+  "title": "MAE + CEM",
+  "checkpoint": "/workspace/runs/reorientation-v3/size-20000/seed-1/mae/model.pt",
+  "checkpoint_sha256": "6c82a557e2f3d2ad8b3e1709985170685854271c00ad0e8580cd61003e61d0a4",
+  "seed": 1,
+  "training_transitions": 20000,
+  "evaluation_episode": 0,
+  "grasp_id": 22,
+  "selection": "First matched held-out episode; not selected for success",
+  "success": false,
+  "final_error_degrees": 75.80617174087875,
+  "goal_degrees": 15,
+  "frames": 51,
+  "control_dt": 0.03333333333333333,
+  "playback_speed": 0.25,
+  "physics_poses": true
+}

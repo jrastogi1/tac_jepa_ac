@@ -1,0 +1,17 @@
+{
+  "title": "JEPA + CEM",
+  "checkpoint": "/workspace/runs/reorientation-v3/size-20000/seed-1/jepa/model.pt",
+  "checkpoint_sha256": "8b682786cf21567bd01f52814d5345685b69d7cea8cbfbdeef29f760116e4aec",
+  "seed": 1,
+  "training_transitions": 20000,
+  "evaluation_episode": 0,
+  "grasp_id": 22,
+  "selection": "First matched held-out episode; not selected for success",
+  "success": false,
+  "final_error_degrees": 22.253281042875088,
+  "goal_degrees": 15,
+  "frames": 51,
+  "control_dt": 0.03333333333333333,
+  "playback_speed": 0.25,
+  "physics_poses": true
+}

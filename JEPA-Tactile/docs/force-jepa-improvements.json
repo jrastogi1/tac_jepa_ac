@@ -1,0 +1,554 @@
+{
+  "scope": "Small simulation pilot; teacher success is separate from actor-only control.",
+  "demonstrations": [
+    {
+      "file": "data/progress-v2/pick-005_tomato_soup_can-0.npz",
+      "actions": 97,
+      "split": "train",
+      "success": false,
+      "teacher_uses_privileged_state": true
+    },
+    {
+      "file": "data/progress-v2/pick-061_foam_brick-0.npz",
+      "actions": 160,
+      "split": "train",
+      "success": true,
+      "teacher_uses_privileged_state": true
+    },
+    {
+      "file": "data/progress-v2/pick-061_foam_brick-1.npz",
+      "actions": 97,
+      "split": "validation",
+      "success": false,
+      "teacher_uses_privileged_state": true
+    },
+    {
+      "file": "data/progress-v2/pick-061_foam_brick-3.npz",
+      "actions": 97,
+      "split": "train",
+      "success": false,
+      "teacher_uses_privileged_state": true
+    }
+  ],
+  "prediction": {
+    "v1": {
+      "validation": {
+        "normal": 0.2479301542043686,
+        "zero_tactile": 0.2776867747306824,
+        "zero_proprio_representation": 0.29336869716644287,
+        "shuffled_actions": 0.24879968166351318,
+        "persistence": 0.24818719923496246
+      },
+      "unseen_objects": {
+        "normal": 0.25194060802459717,
+        "zero_tactile": 0.27555036544799805,
+        "zero_proprio_representation": 0.30225688219070435,
+        "shuffled_actions": 0.2588898539543152,
+        "persistence": 0.26207447052001953
+      },
+      "progress_validation": {
+        "normal": 0.04363686218857765,
+        "zero_tactile": 0.04363752901554108,
+        "zero_proprio_representation": 0.1008061021566391,
+        "shuffled_actions": 0.04618486389517784,
+        "persistence": 0.03192664682865143
+      }
+    },
+    "v2": {
+      "validation": {
+        "normal": 0.26368480920791626,
+        "zero_tactile": 0.29317861795425415,
+        "zero_proprio_representation": 0.3571033179759979,
+        "shuffled_actions": 0.2702025771141052,
+        "persistence": 0.24818719923496246
+      },
+      "unseen_objects": {
+        "normal": 0.27087870240211487,
+        "zero_tactile": 0.2870038151741028,
+        "zero_proprio_representation": 0.3622627258300781,
+        "shuffled_actions": 0.2621142268180847,
+        "persistence": 0.26207447052001953
+      },
+      "progress_validation": {
+        "normal": 0.2501586377620697,
+        "zero_tactile": 0.2501562833786011,
+        "zero_proprio_representation": 0.2787424325942993,
+        "shuffled_actions": 0.2560654282569885,
+        "persistence": 0.03192664682865143
+      }
+    }
+  },
+  "observable_prediction": {
+    "v1": {
+      "validation": {
+        "normal": {
+          "palm_position_l2_m": 0.2843647673726082,
+          "joint_mae_rad": 0.4502107538282871
+        },
+        "persistence": {
+          "palm_position_l2_m": 0.0650301103014499,
+          "joint_mae_rad": 0.07801895355805755
+        }
+      },
+      "unseen_objects": {
+        "normal": {
+          "palm_position_l2_m": 0.24929584749042988,
+          "joint_mae_rad": 0.35202692076563835
+        },
+        "persistence": {
+          "palm_position_l2_m": 0.05958747840486467,
+          "joint_mae_rad": 0.07279416779056191
+        }
+      },
+      "progress_validation": {
+        "normal": {
+          "palm_position_l2_m": 0.1789032593369484,
+          "joint_mae_rad": 0.37119322642683983
+        },
+        "persistence": {
+          "palm_position_l2_m": 0.03543050144799054,
+          "joint_mae_rad": 0.0478604210074991
+        }
+      }
+    },
+    "v2": {
+      "validation": {
+        "normal": {
+          "palm_position_l2_m": 0.030095037538558245,
+          "joint_mae_rad": 0.021727558691054583
+        },
+        "persistence": {
+          "palm_position_l2_m": 0.0650301103014499,
+          "joint_mae_rad": 0.07801895355805755
+        }
+      },
+      "unseen_objects": {
+        "normal": {
+          "palm_position_l2_m": 0.02779859467409551,
+          "joint_mae_rad": 0.03688679961487651
+        },
+        "persistence": {
+          "palm_position_l2_m": 0.05958747840486467,
+          "joint_mae_rad": 0.07279416779056191
+        }
+      },
+      "progress_validation": {
+        "normal": {
+          "palm_position_l2_m": 0.05839452124200761,
+          "joint_mae_rad": 0.009423305687960237
+        },
+        "persistence": {
+          "palm_position_l2_m": 0.03543050144799054,
+          "joint_mae_rad": 0.0478604210074991
+        }
+      }
+    }
+  },
+  "control": {
+    "grasp": {
+      "baseline": [
+        {
+          "seed": 10000,
+          "success": false,
+          "total_control_steps": 200,
+          "exploration_steps_to_first_contact": 7,
+          "final_evaluator_diagnostics": {
+            "success": false,
+            "ever_lifted": false,
+            "goal_distance_m": 0.7397333383560181,
+            "object_clearance_m": -0.00018209581984207635,
+            "object_origin_height_m": 0.05074540376663206,
+            "goal_hold_seconds": 0.0,
+            "hand_contact": false,
+            "object_position_world": [
+              0.5772349834442139,
+              0.010065224952995777,
+              0.7007454037666321
+            ],
+            "fallen": false,
+            "finite": true,
+            "magnetic_calibration_available": false,
+            "privileged_reward_terms": {
+              "reach": 0.0,
+              "pick": 0.05074540376663206,
+              "picked_bonus": 0.0,
+              "transport": 0.0,
+              "velocity_penalty": -0.010205228805541993
+            }
+          },
+          "phase_counts": {
+            "acquire": 27,
+            "manipulate": 8,
+            "transport": 164
+          },
+          "finger_contact_frames": 63,
+          "opposing_finger_frames": 5,
+          "max_palm_height_m": 0.7058904767036438
+        }
+      ],
+      "hybrid": [
+        {
+          "seed": 10000,
+          "success": false,
+          "total_control_steps": 200,
+          "exploration_steps_to_first_contact": 18,
+          "final_evaluator_diagnostics": {
+            "success": false,
+            "ever_lifted": false,
+            "goal_distance_m": 0.7397240996360779,
+            "object_clearance_m": -0.00017553930891678338,
+            "object_origin_height_m": 0.05075196027755735,
+            "goal_hold_seconds": 0.0,
+            "hand_contact": false,
+            "object_position_world": [
+              0.5771970152854919,
+              0.0100793968886137,
+              0.7007519602775574
+            ],
+            "fallen": false,
+            "finite": true,
+            "magnetic_calibration_available": false,
+            "privileged_reward_terms": {
+              "reach": 0.0,
+              "pick": 0.05075196027755735,
+              "picked_bonus": 0.0,
+              "transport": 0.0,
+              "velocity_penalty": -0.0013394695520401
+            }
+          },
+          "phase_counts": {
+            "acquire": 199
+          },
+          "finger_contact_frames": 7,
+          "opposing_finger_frames": 0,
+          "max_palm_height_m": 0.9955868124961853
+        }
+      ],
+      "prior": [
+        {
+          "seed": 10000,
+          "success": false,
+          "total_control_steps": 200,
+          "exploration_steps_to_first_contact": 3,
+          "final_evaluator_diagnostics": {
+            "success": false,
+            "ever_lifted": false,
+            "goal_distance_m": 0.7833135724067688,
+            "object_clearance_m": -0.017661157900225377,
+            "object_origin_height_m": 0.03326634168624876,
+            "goal_hold_seconds": 0.0,
+            "hand_contact": false,
+            "object_position_world": [
+              0.5893051624298096,
+              0.13046373426914215,
+              0.6832663416862488
+            ],
+            "fallen": false,
+            "finite": true,
+            "magnetic_calibration_available": false,
+            "privileged_reward_terms": {
+              "reach": 0.0,
+              "pick": 0.03326634168624876,
+              "picked_bonus": 0.0,
+              "transport": 0.0,
+              "velocity_penalty": -0.0014721320867538453
+            }
+          },
+          "phase_counts": {
+            "acquire": 199
+          },
+          "finger_contact_frames": 9,
+          "opposing_finger_frames": 0,
+          "max_palm_height_m": 0.9408923983573914
+        }
+      ]
+    },
+    "door": {
+      "baseline": [
+        {
+          "seed": 10000,
+          "success": false,
+          "total_control_steps": 200,
+          "exploration_steps_to_first_contact": 34,
+          "final_evaluator_diagnostics": {
+            "handle_rotated": false,
+            "success": false,
+            "handle_angle_rad": 0.00029534497298300266,
+            "door_angle_rad": 9.999766916735098e-06,
+            "privileged_reward_terms": {
+              "reach": 0.0,
+              "handle_progress": 0.0,
+              "door_progress": 0.0,
+              "rotated_bonus": 0.0,
+              "opened_bonus": 0.0,
+              "velocity_penalty": -0.0017505024671554566
+            },
+            "latch_released": false,
+            "finite": true,
+            "magnetic_calibration_available": false,
+            "diagnostic_handle_position_world": [
+              0.5324953198432922,
+              0.018358252942562103,
+              0.619457483291626
+            ]
+          },
+          "phase_counts": {
+            "acquire": 199
+          },
+          "finger_contact_frames": 4,
+          "opposing_finger_frames": 0,
+          "max_palm_height_m": 0.7246450185775757
+        }
+      ],
+      "hybrid": [
+        {
+          "seed": 10000,
+          "success": false,
+          "total_control_steps": 200,
+          "exploration_steps_to_first_contact": 32,
+          "final_evaluator_diagnostics": {
+            "handle_rotated": true,
+            "success": false,
+            "handle_angle_rad": 1.483529806137085,
+            "door_angle_rad": 0.12210974842309952,
+            "privileged_reward_terms": {
+              "reach": 0.0,
+              "handle_progress": 0.0,
+              "door_progress": 0.0,
+              "rotated_bonus": 0.0,
+              "opened_bonus": 0.0,
+              "velocity_penalty": -0.017647544860839845
+            },
+            "latch_released": true,
+            "finite": true,
+            "magnetic_calibration_available": false,
+            "diagnostic_handle_position_world": [
+              0.4663251042366028,
+              0.068411685526371,
+              0.5447652339935303
+            ]
+          },
+          "phase_counts": {
+            "acquire": 163,
+            "manipulate": 36
+          },
+          "finger_contact_frames": 101,
+          "opposing_finger_frames": 0,
+          "max_palm_height_m": 0.7598284482955933
+        }
+      ],
+      "prior": [
+        {
+          "seed": 10000,
+          "success": false,
+          "total_control_steps": 200,
+          "exploration_steps_to_first_contact": 6,
+          "final_evaluator_diagnostics": {
+            "handle_rotated": true,
+            "success": false,
+            "handle_angle_rad": -9.690318769628448e-09,
+            "door_angle_rad": -2.5966227212848025e-07,
+            "privileged_reward_terms": {
+              "reach": 0.0,
+              "handle_progress": 0.0,
+              "door_progress": 0.0,
+              "rotated_bonus": 0.0,
+              "opened_bonus": 0.0,
+              "velocity_penalty": -0.014974401473999024
+            },
+            "latch_released": false,
+            "finite": true,
+            "magnetic_calibration_available": false,
+            "diagnostic_handle_position_world": [
+              0.5324999094009399,
+              0.018359415233135223,
+              0.6194798350334167
+            ]
+          },
+          "phase_counts": {
+            "acquire": 166,
+            "manipulate": 33
+          },
+          "finger_contact_frames": 182,
+          "opposing_finger_frames": 0,
+          "max_palm_height_m": 0.8478949666023254
+        }
+      ]
+    },
+    "valve": {
+      "baseline": [
+        {
+          "seed": 10000,
+          "success": false,
+          "total_control_steps": 200,
+          "exploration_steps_to_first_contact": null,
+          "final_evaluator_diagnostics": {
+            "success": false,
+            "clockwise_angle_rad": 0.0,
+            "valve_joint_angle_rad": 0.4666878581047058,
+            "privileged_reward_terms": {
+              "reach": 0.0,
+              "rotation_progress": 0.0,
+              "success_bonus": 0.0,
+              "velocity_penalty": -0.0015905605554580688
+            },
+            "finite": true,
+            "magnetic_calibration_available": false,
+            "diagnostic_valve_center_world": [
+              0.6100142598152161,
+              -0.04578050971031189,
+              0.5199998617172241
+            ]
+          },
+          "phase_counts": {
+            "acquire": 199
+          },
+          "finger_contact_frames": 0,
+          "opposing_finger_frames": 0,
+          "max_palm_height_m": 0.6890644431114197
+        }
+      ],
+      "hybrid": [
+        {
+          "seed": 10000,
+          "success": false,
+          "total_control_steps": 200,
+          "exploration_steps_to_first_contact": 35,
+          "final_evaluator_diagnostics": {
+            "success": false,
+            "clockwise_angle_rad": 1.1907128691673279,
+            "valve_joint_angle_rad": -0.7240250110626221,
+            "privileged_reward_terms": {
+              "reach": 0.0,
+              "rotation_progress": 0.0,
+              "success_bonus": 0.0,
+              "velocity_penalty": -0.0012097045183181764
+            },
+            "finite": true,
+            "magnetic_calibration_available": false,
+            "diagnostic_valve_center_world": [
+              0.6100142598152161,
+              -0.04578050971031189,
+              0.5199999213218689
+            ]
+          },
+          "phase_counts": {
+            "acquire": 199
+          },
+          "finger_contact_frames": 32,
+          "opposing_finger_frames": 0,
+          "max_palm_height_m": 0.7182550430297852
+        }
+      ],
+      "prior": [
+        {
+          "seed": 10000,
+          "success": false,
+          "total_control_steps": 200,
+          "exploration_steps_to_first_contact": 28,
+          "final_evaluator_diagnostics": {
+            "success": false,
+            "clockwise_angle_rad": -0.5615248084068298,
+            "valve_joint_angle_rad": 1.0282126665115356,
+            "privileged_reward_terms": {
+              "reach": 0.0,
+              "rotation_progress": 0.0,
+              "success_bonus": 0.0,
+              "velocity_penalty": -0.011246012687683106
+            },
+            "finite": true,
+            "magnetic_calibration_available": false,
+            "diagnostic_valve_center_world": [
+              0.6100142598152161,
+              -0.04578050971031189,
+              0.5200000405311584
+            ]
+          },
+          "phase_counts": {
+            "acquire": 29,
+            "manipulate": 170
+          },
+          "finger_contact_frames": 173,
+          "opposing_finger_frames": 0,
+          "max_palm_height_m": 0.7504790425300598
+        }
+      ]
+    }
+  },
+  "missing": [],
+  "checkpoint_checks": {
+    "representation_exactly_unchanged": true,
+    "additional_dynamics_steps": 2000,
+    "source_dynamics_steps": 2000,
+    "new_model_tensors": [
+      "residual.weight",
+      "residual.bias",
+      "finger_contacts.weight",
+      "finger_contacts.bias",
+      "robot.parent",
+      "robot.inverse_child",
+      "robot.mount",
+      "robot.gain",
+      "robot.inertia",
+      "robot.max_velocity"
+    ]
+  },
+  "gradient_separated_followup": {
+    "prediction": {
+      "validation": {
+        "normal": 0.23625726997852325,
+        "zero_tactile": 0.27006232738494873,
+        "zero_proprio_representation": 0.31032514572143555,
+        "shuffled_actions": 0.24222394824028015,
+        "persistence": 0.24818719923496246
+      },
+      "unseen_objects": {
+        "normal": 0.23882092535495758,
+        "zero_tactile": 0.2642444968223572,
+        "zero_proprio_representation": 0.31449759006500244,
+        "shuffled_actions": 0.24981947243213654,
+        "persistence": 0.26207447052001953
+      },
+      "progress_validation": {
+        "normal": 0.02212909236550331,
+        "zero_tactile": 0.022129731252789497,
+        "zero_proprio_representation": 0.12381623685359955,
+        "shuffled_actions": 0.031946465373039246,
+        "persistence": 0.03192664682865143
+      }
+    },
+    "representation_exactly_unchanged": true,
+    "additional_dynamics_steps": 1000,
+    "grasp_trials": [
+      {
+        "success": false,
+        "seed": 10000,
+        "final_evaluator_diagnostics": {
+          "success": false,
+          "ever_lifted": false,
+          "goal_distance_m": 0.7771082520484924,
+          "object_clearance_m": -0.017616812044512487,
+          "object_origin_height_m": 0.03331068754196165,
+          "goal_hold_seconds": 0.0,
+          "hand_contact": false,
+          "object_position_world": [
+            0.6646959781646729,
+            0.015774216502904892,
+            0.6833106875419617
+          ],
+          "fallen": false,
+          "finite": true,
+          "magnetic_calibration_available": false,
+          "privileged_reward_terms": {
+            "reach": 0.0,
+            "pick": 0.03331068754196165,
+            "picked_bonus": 0.0,
+            "transport": 0.0,
+            "velocity_penalty": -0.001322781205177307
+          }
+        }
+      }
+    ]
+  },
+  "complete": true
+}

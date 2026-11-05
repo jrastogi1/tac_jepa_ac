@@ -1,0 +1,927 @@
+{
+  "complete": true,
+  "checks": [
+    {
+      "seed": 1,
+      "causal_pretraining_matched_except_action_shuffle": true,
+      "all_encoders_frozen": true,
+      "five_step_dynamics_initialization_matched": true,
+      "five_step_dynamics_parameters": 83745
+    },
+    {
+      "seed": 2,
+      "causal_pretraining_matched_except_action_shuffle": true,
+      "all_encoders_frozen": true,
+      "five_step_dynamics_initialization_matched": true,
+      "five_step_dynamics_parameters": 83745
+    },
+    {
+      "seed": 3,
+      "causal_pretraining_matched_except_action_shuffle": true,
+      "all_encoders_frozen": true,
+      "five_step_dynamics_initialization_matched": true,
+      "five_step_dynamics_parameters": 83745
+    }
+  ],
+  "causal_results": {
+    "correct": {
+      "action_ranking_spearman": {
+        "mean": 0.291177908113392,
+        "seed_sd": 0.05587664826015004
+      },
+      "best_action_regret_degrees": {
+        "mean": 3.051532104840805,
+        "seed_sd": 0.7532235058139782
+      },
+      "success_rate": {
+        "mean": 0.09333333333333334,
+        "seed_sd": 0.050332229568471665
+      },
+      "final_orientation_error_degrees": {
+        "mean": 15.982407512253573,
+        "seed_sd": 0.3672416777451711
+      },
+      "drop_rate": {
+        "mean": 0.0,
+        "seed_sd": 0.0
+      }
+    },
+    "shuffled": {
+      "action_ranking_spearman": {
+        "mean": 0.22043010752688172,
+        "seed_sd": 0.05705624848649657
+      },
+      "best_action_regret_degrees": {
+        "mean": 3.461244799371924,
+        "seed_sd": 0.38484879795389043
+      },
+      "success_rate": {
+        "mean": 0.04,
+        "seed_sd": 0.034641016151377546
+      },
+      "final_orientation_error_degrees": {
+        "mean": 19.6756253162288,
+        "seed_sd": 2.773869255153217
+      },
+      "drop_rate": {
+        "mean": 0.0,
+        "seed_sd": 0.0
+      }
+    }
+  },
+  "causal_correct_minus_shuffled": {
+    "action_ranking_spearman": {
+      "difference": 0.07074780058651024,
+      "paired_95_interval": [
+        -0.007086999022482878,
+        0.21542033235581617
+      ]
+    },
+    "best_action_regret_degrees": {
+      "difference": -0.40971269453111886,
+      "paired_95_interval": [
+        -1.9713927653292556,
+        0.8701197737996774
+      ]
+    },
+    "success_rate": {
+      "difference": 0.05333333333333334,
+      "paired_95_interval": [
+        -0.02,
+        0.13888888888888892
+      ]
+    },
+    "final_orientation_error_degrees": {
+      "difference": -3.69321780397523,
+      "paired_95_interval": [
+        -9.513295558379681,
+        0.24946614452335292
+      ]
+    },
+    "drop_rate": {
+      "difference": 0.0,
+      "paired_95_interval": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "five_step_results": {
+    "action-k1": {
+      "action_ranking_spearman": {
+        "mean": 0.18945503421309873,
+        "seed_sd": 0.09847891695436678
+      },
+      "best_action_regret_degrees": {
+        "mean": 6.830205176227096,
+        "seed_sd": 1.7289617454826751
+      },
+      "success_rate": {
+        "mean": 0.006666666666666667,
+        "seed_sd": 0.011547005383792516
+      },
+      "final_orientation_error_degrees": {
+        "mean": 21.33712158254688,
+        "seed_sd": 3.149270747250911
+      },
+      "drop_rate": {
+        "mean": 0.013333333333333334,
+        "seed_sd": 0.011547005383792516
+      }
+    },
+    "sum-3000": {
+      "action_ranking_spearman": {
+        "mean": 0.14047735418703158,
+        "seed_sd": 0.019850677330838878
+      },
+      "best_action_regret_degrees": {
+        "mean": 6.285688965320559,
+        "seed_sd": 0.9425800418475901
+      },
+      "success_rate": {
+        "mean": 0.006666666666666667,
+        "seed_sd": 0.011547005383792516
+      },
+      "final_orientation_error_degrees": {
+        "mean": 22.458478705263868,
+        "seed_sd": 1.3785066907770074
+      },
+      "drop_rate": {
+        "mean": 0.006666666666666667,
+        "seed_sd": 0.011547005383792516
+      }
+    },
+    "mean-3000": {
+      "action_ranking_spearman": {
+        "mean": 0.15609726295210166,
+        "seed_sd": 0.0295118332652318
+      },
+      "best_action_regret_degrees": {
+        "mean": 5.964136899224069,
+        "seed_sd": 1.1620979477897528
+      },
+      "success_rate": {
+        "mean": 0.0,
+        "seed_sd": 0.0
+      },
+      "final_orientation_error_degrees": {
+        "mean": 22.677277683290566,
+        "seed_sd": 2.230292456504081
+      },
+      "drop_rate": {
+        "mean": 0.0,
+        "seed_sd": 0.0
+      }
+    }
+  },
+  "five_step_paired_differences": {
+    "sum-3000 minus action-k1": {
+      "action_ranking_spearman": {
+        "difference": -0.04897768002606712,
+        "paired_95_interval": [
+          -0.17063986640599543,
+          0.031285129521016544
+        ]
+      },
+      "best_action_regret_degrees": {
+        "difference": -0.5445162109065392,
+        "paired_95_interval": [
+          -2.8063949232426855,
+          1.2654248655101776
+        ]
+      },
+      "success_rate": {
+        "difference": 0.0,
+        "paired_95_interval": [
+          -0.02666666666666667,
+          0.027777777777777776
+        ]
+      },
+      "final_orientation_error_degrees": {
+        "difference": 1.1213571227169876,
+        "paired_95_interval": [
+          -1.4643624805312874,
+          4.9055318822034755
+        ]
+      },
+      "drop_rate": {
+        "difference": -0.006666666666666667,
+        "paired_95_interval": [
+          -0.04,
+          0.0196078431372549
+        ]
+      }
+    },
+    "mean-3000 minus action-k1": {
+      "action_ranking_spearman": {
+        "difference": -0.03335777126099707,
+        "paired_95_interval": [
+          -0.14754093352883677,
+          0.044542705278592304
+        ]
+      },
+      "best_action_regret_degrees": {
+        "difference": -0.8660682770030287,
+        "paired_95_interval": [
+          -3.2951644648295453,
+          1.2207039923365537
+        ]
+      },
+      "success_rate": {
+        "difference": -0.006666666666666667,
+        "paired_95_interval": [
+          -0.02666666666666667,
+          0.0
+        ]
+      },
+      "final_orientation_error_degrees": {
+        "difference": 1.34015610074369,
+        "paired_95_interval": [
+          -1.4784053870856504,
+          4.229520217635371
+        ]
+      },
+      "drop_rate": {
+        "difference": -0.013333333333333334,
+        "paired_95_interval": [
+          -0.04,
+          0.0
+        ]
+      }
+    },
+    "mean-3000 minus sum-3000": {
+      "action_ranking_spearman": {
+        "difference": 0.01561990876507006,
+        "paired_95_interval": [
+          -0.02163062072336266,
+          0.050158846529814276
+        ]
+      },
+      "best_action_regret_degrees": {
+        "difference": -0.3215520660964894,
+        "paired_95_interval": [
+          -2.091309558437306,
+          0.8680804641066274
+        ]
+      },
+      "success_rate": {
+        "difference": -0.006666666666666667,
+        "paired_95_interval": [
+          -0.027777777777777776,
+          0.0
+        ]
+      },
+      "final_orientation_error_degrees": {
+        "difference": 0.21879897802670226,
+        "paired_95_interval": [
+          -1.3190400267038183,
+          1.8927890737331703
+        ]
+      },
+      "drop_rate": {
+        "difference": -0.006666666666666667,
+        "paired_95_interval": [
+          -0.02666666666666667,
+          0.0
+        ]
+      }
+    }
+  },
+  "oracle_ranking_results": {
+    "action-k1": {
+      "angular_oracle": {
+        "action_ranking_spearman": {
+          "mean": 1.0,
+          "seed_sd": 0.0
+        },
+        "best_action_regret_degrees": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        }
+      },
+      "actual_next_tactile": {
+        "action_ranking_spearman": {
+          "mean": 0.38976458129683933,
+          "seed_sd": 0.04342652808663466
+        },
+        "best_action_regret_degrees": {
+          "mean": 1.8721878236658125,
+          "seed_sd": 0.755154726565344
+        }
+      },
+      "predicted_next_tactile": {
+        "action_ranking_spearman": {
+          "mean": 0.291177908113392,
+          "seed_sd": 0.05587664826015004
+        },
+        "best_action_regret_degrees": {
+          "mean": 3.051532104840805,
+          "seed_sd": 0.7532235058139782
+        }
+      },
+      "predicted_tactile_actual_contact": {
+        "action_ranking_spearman": {
+          "mean": 0.38135386119257086,
+          "seed_sd": 0.10061166716983287
+        },
+        "best_action_regret_degrees": {
+          "mean": 2.1605705887589637,
+          "seed_sd": 0.8045518721352423
+        }
+      }
+    },
+    "sum-3000": {
+      "angular_oracle": {
+        "action_ranking_spearman": {
+          "mean": 1.0,
+          "seed_sd": 0.0
+        },
+        "best_action_regret_degrees": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        }
+      },
+      "actual_next_tactile": {
+        "action_ranking_spearman": {
+          "mean": 0.45314027370478976,
+          "seed_sd": 0.010279373534312212
+        },
+        "best_action_regret_degrees": {
+          "mean": 1.6605178122511104,
+          "seed_sd": 0.3687830039745128
+        }
+      },
+      "predicted_next_tactile": {
+        "action_ranking_spearman": {
+          "mean": 0.23148826979472137,
+          "seed_sd": 0.07929130796856262
+        },
+        "best_action_regret_degrees": {
+          "mean": 3.9003161039477505,
+          "seed_sd": 0.5850180380705363
+        }
+      },
+      "predicted_tactile_actual_contact": {
+        "action_ranking_spearman": {
+          "mean": 0.3077549690452916,
+          "seed_sd": 0.06091457813236299
+        },
+        "best_action_regret_degrees": {
+          "mean": 2.5302856852569966,
+          "seed_sd": 0.8251887674504129
+        }
+      }
+    },
+    "mean-3000": {
+      "angular_oracle": {
+        "action_ranking_spearman": {
+          "mean": 1.0,
+          "seed_sd": 0.0
+        },
+        "best_action_regret_degrees": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        }
+      },
+      "actual_next_tactile": {
+        "action_ranking_spearman": {
+          "mean": 0.4209433040078201,
+          "seed_sd": 0.016139789689955695
+        },
+        "best_action_regret_degrees": {
+          "mean": 2.5195026186831035,
+          "seed_sd": 0.37092767259428827
+        }
+      },
+      "predicted_next_tactile": {
+        "action_ranking_spearman": {
+          "mean": 0.22947214076246333,
+          "seed_sd": 0.11020457164273932
+        },
+        "best_action_regret_degrees": {
+          "mean": 3.608950538406493,
+          "seed_sd": 0.36544766000638856
+        }
+      },
+      "predicted_tactile_actual_contact": {
+        "action_ranking_spearman": {
+          "mean": 0.2710166177908113,
+          "seed_sd": 0.09143306612788525
+        },
+        "best_action_regret_degrees": {
+          "mean": 3.4898040822587593,
+          "seed_sd": 0.44265140799115726
+        }
+      }
+    }
+  },
+  "oracle_control_results": {
+    "action-k1": {
+      "actual_next_tactile": {
+        "success_rate": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        },
+        "final_orientation_error_degrees": {
+          "mean": 36.81584569596841,
+          "seed_sd": 4.742426413762779
+        },
+        "drop_rate": {
+          "mean": 0.05555555555555555,
+          "seed_sd": 0.09622504486493763
+        }
+      },
+      "predicted_next_tactile": {
+        "success_rate": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        },
+        "final_orientation_error_degrees": {
+          "mean": 28.075787329856286,
+          "seed_sd": 6.709135153985673
+        },
+        "drop_rate": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        }
+      }
+    },
+    "sum-3000": {
+      "actual_next_tactile": {
+        "success_rate": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        },
+        "final_orientation_error_degrees": {
+          "mean": 30.30455548184682,
+          "seed_sd": 9.413799133300323
+        },
+        "drop_rate": {
+          "mean": 0.1111111111111111,
+          "seed_sd": 0.09622504486493763
+        }
+      },
+      "predicted_next_tactile": {
+        "success_rate": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        },
+        "final_orientation_error_degrees": {
+          "mean": 30.018899657900267,
+          "seed_sd": 3.9713579467644693
+        },
+        "drop_rate": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        }
+      }
+    },
+    "mean-3000": {
+      "actual_next_tactile": {
+        "success_rate": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        },
+        "final_orientation_error_degrees": {
+          "mean": 33.50885646607985,
+          "seed_sd": 8.927078579014756
+        },
+        "drop_rate": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        }
+      },
+      "predicted_next_tactile": {
+        "success_rate": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        },
+        "final_orientation_error_degrees": {
+          "mean": 31.14398558177191,
+          "seed_sd": 2.6757485109780617
+        },
+        "drop_rate": {
+          "mean": 0.0,
+          "seed_sd": 0.0
+        }
+      }
+    },
+    "angular_oracle": {
+      "success_rate": {
+        "mean": 0.5555555555555555,
+        "seed_sd": 0.0962250448649376
+      },
+      "final_orientation_error_degrees": {
+        "mean": 16.50821965019006,
+        "seed_sd": 12.5139380283041
+      },
+      "drop_rate": {
+        "mean": 0.0,
+        "seed_sd": 0.0
+      }
+    },
+    "angular_oracle_five_step": {
+      "success_rate": {
+        "mean": 0.1111111111111111,
+        "seed_sd": 0.09622504486493763
+      },
+      "final_orientation_error_degrees": {
+        "mean": 12.972051160189904,
+        "seed_sd": 1.6821199196972219
+      },
+      "drop_rate": {
+        "mean": 0.0,
+        "seed_sd": 0.0
+      }
+    }
+  },
+  "oracle_paired_differences": {
+    "action-k1": {
+      "actual minus predicted": {
+        "success_rate": {
+          "difference": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "final_orientation_error_degrees": {
+          "difference": 8.740058366112128,
+          "paired_95_interval": [
+            -5.382494618147975,
+            28.07801334500878
+          ]
+        },
+        "drop_rate": {
+          "difference": 0.05555555555555555,
+          "paired_95_interval": [
+            0.0,
+            0.2222222222222222
+          ]
+        },
+        "action_ranking_spearman": {
+          "difference": 0.09858667318344737,
+          "paired_95_interval": [
+            -0.0282283520690779,
+            0.22906738758553272
+          ]
+        },
+        "best_action_regret_degrees": {
+          "difference": -1.1793442811749926,
+          "paired_95_interval": [
+            -2.7678716157281835,
+            0.8342024802282886
+          ]
+        }
+      },
+      "latent dynamics: actual minus predicted with actual contact": {
+        "action_ranking_spearman": {
+          "difference": 0.008410720104268484,
+          "paired_95_interval": [
+            -0.13958180596285436,
+            0.1577468230694037
+          ]
+        },
+        "best_action_regret_degrees": {
+          "difference": -0.28838276509315125,
+          "paired_95_interval": [
+            -1.8440814942979413,
+            1.2576436982250359
+          ]
+        }
+      },
+      "contact head: actual-contact minus predicted-contact": {
+        "action_ranking_spearman": {
+          "difference": 0.09017595307917887,
+          "paired_95_interval": [
+            0.018421106223525576,
+            0.18403796024763766
+          ]
+        },
+        "best_action_regret_degrees": {
+          "difference": -0.8909615160818413,
+          "paired_95_interval": [
+            -2.6383181670646816,
+            1.0565235868645255
+          ]
+        }
+      },
+      "actual tactile minus angular oracle": {
+        "success_rate": {
+          "difference": -0.5555555555555555,
+          "paired_95_interval": [
+            -0.8888888888888888,
+            -0.2222222222222222
+          ]
+        },
+        "final_orientation_error_degrees": {
+          "difference": 20.307626045778353,
+          "paired_95_interval": [
+            -1.9341502213091388,
+            36.030335870835465
+          ]
+        },
+        "drop_rate": {
+          "difference": 0.05555555555555555,
+          "paired_95_interval": [
+            0.0,
+            0.2222222222222222
+          ]
+        }
+      },
+      "predicted tactile minus angular oracle": {
+        "success_rate": {
+          "difference": -0.5555555555555555,
+          "paired_95_interval": [
+            -0.8888888888888888,
+            -0.2222222222222222
+          ]
+        },
+        "final_orientation_error_degrees": {
+          "difference": 11.567567679666224,
+          "paired_95_interval": [
+            -13.36071166599095,
+            32.62506339146557
+          ]
+        },
+        "drop_rate": {
+          "difference": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "sum-3000": {
+      "actual minus predicted": {
+        "success_rate": {
+          "difference": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "final_orientation_error_degrees": {
+          "difference": 0.2856558239465459,
+          "paired_95_interval": [
+            -12.908333074517557,
+            13.435892315097867
+          ]
+        },
+        "drop_rate": {
+          "difference": 0.1111111111111111,
+          "paired_95_interval": [
+            0.0,
+            0.3333333333333333
+          ]
+        },
+        "action_ranking_spearman": {
+          "difference": 0.22165200391006837,
+          "paired_95_interval": [
+            0.0971315982404692,
+            0.36331052460084706
+          ]
+        },
+        "best_action_regret_degrees": {
+          "difference": -2.2397982916966392,
+          "paired_95_interval": [
+            -4.034588318367412,
+            -0.34112484199941595
+          ]
+        }
+      },
+      "latent dynamics: actual minus predicted with actual contact": {
+        "action_ranking_spearman": {
+          "difference": 0.14538530465949817,
+          "paired_95_interval": [
+            -0.003408072662104929,
+            0.3019509612251547
+          ]
+        },
+        "best_action_regret_degrees": {
+          "difference": -0.8697678730058861,
+          "paired_95_interval": [
+            -2.6707824173930472,
+            0.7364665306347595
+          ]
+        }
+      },
+      "contact head: actual-contact minus predicted-contact": {
+        "action_ranking_spearman": {
+          "difference": 0.07626669925057018,
+          "paired_95_interval": [
+            -0.08177236070381233,
+            0.23076175057021817
+          ]
+        },
+        "best_action_regret_degrees": {
+          "difference": -1.370030418690754,
+          "paired_95_interval": [
+            -3.2915109986408386,
+            0.4796754817535771
+          ]
+        }
+      },
+      "actual tactile minus angular oracle": {
+        "success_rate": {
+          "difference": -0.5555555555555555,
+          "paired_95_interval": [
+            -0.8888888888888888,
+            -0.2222222222222222
+          ]
+        },
+        "final_orientation_error_degrees": {
+          "difference": 13.796335831656755,
+          "paired_95_interval": [
+            -6.419398379192175,
+            31.94915448544475
+          ]
+        },
+        "drop_rate": {
+          "difference": 0.1111111111111111,
+          "paired_95_interval": [
+            0.0,
+            0.3333333333333333
+          ]
+        }
+      },
+      "predicted tactile minus angular oracle": {
+        "success_rate": {
+          "difference": -0.5555555555555555,
+          "paired_95_interval": [
+            -0.8888888888888888,
+            -0.2222222222222222
+          ]
+        },
+        "final_orientation_error_degrees": {
+          "difference": 13.510680007710208,
+          "paired_95_interval": [
+            -5.588325086680744,
+            28.5545649324943
+          ]
+        },
+        "drop_rate": {
+          "difference": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "mean-3000": {
+      "actual minus predicted": {
+        "success_rate": {
+          "difference": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "final_orientation_error_degrees": {
+          "difference": 2.3648708843079396,
+          "paired_95_interval": [
+            -8.692011352064782,
+            14.11894462674064
+          ]
+        },
+        "drop_rate": {
+          "difference": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "action_ranking_spearman": {
+          "difference": 0.19147116324535682,
+          "paired_95_interval": [
+            0.0337243401759531,
+            0.33145975887911366
+          ]
+        },
+        "best_action_regret_degrees": {
+          "difference": -1.089447919723389,
+          "paired_95_interval": [
+            -3.5411254813062585,
+            1.4963748978128482
+          ]
+        }
+      },
+      "latent dynamics: actual minus predicted with actual contact": {
+        "action_ranking_spearman": {
+          "difference": 0.1499266862170088,
+          "paired_95_interval": [
+            -0.007086999022482887,
+            0.32058131720430083
+          ]
+        },
+        "best_action_regret_degrees": {
+          "difference": -0.9703014635756556,
+          "paired_95_interval": [
+            -2.308203535364526,
+            0.2851320540615438
+          ]
+        }
+      },
+      "contact head: actual-contact minus predicted-contact": {
+        "action_ranking_spearman": {
+          "difference": 0.04154447702834801,
+          "paired_95_interval": [
+            -0.03563864450961223,
+            0.13017269468882367
+          ]
+        },
+        "best_action_regret_degrees": {
+          "difference": -0.11914645614773356,
+          "paired_95_interval": [
+            -2.201209188045816,
+            2.006605806870968
+          ]
+        }
+      },
+      "actual tactile minus angular oracle": {
+        "success_rate": {
+          "difference": -0.5555555555555555,
+          "paired_95_interval": [
+            -0.8888888888888888,
+            -0.2222222222222222
+          ]
+        },
+        "final_orientation_error_degrees": {
+          "difference": 17.000636815889788,
+          "paired_95_interval": [
+            -1.0502196952819198,
+            29.455684066274472
+          ]
+        },
+        "drop_rate": {
+          "difference": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "predicted tactile minus angular oracle": {
+        "success_rate": {
+          "difference": -0.5555555555555555,
+          "paired_95_interval": [
+            -0.8888888888888888,
+            -0.2222222222222222
+          ]
+        },
+        "final_orientation_error_degrees": {
+          "difference": 14.63576593158185,
+          "paired_95_interval": [
+            -6.142442834609201,
+            31.906012490510793
+          ]
+        },
+        "drop_rate": {
+          "difference": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "oracle_five_minus_one_angular": {
+    "success_rate": {
+      "difference": -0.4444444444444444,
+      "paired_95_interval": [
+        -0.8888888888888888,
+        0.1111111111111111
+      ]
+    },
+    "final_orientation_error_degrees": {
+      "difference": -3.536168490000159,
+      "paired_95_interval": [
+        -28.070181048269504,
+        11.908603146205927
+      ]
+    },
+    "drop_rate": {
+      "difference": 0.0,
+      "paired_95_interval": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "physical_grasps": [
+    0,
+    22,
+    26,
+    37,
+    51,
+    61
+  ],
+  "uncertainty": "Paired crossed bootstrap: 10,000 draws over three matched training-seed/physical-repeat labels and six matched grasp clusters; repeated episodes stay within clusters. Angular-oracle repeats reflect simulator variability, not training variability. Exploratory intervals without multiplicity correction.",
+  "oracle_limits": "Oracle branch-and-select controls are compared within this diagnostic, not treated as ordinary deployable policy rollouts. Low angular-oracle success alone cannot distinguish limited candidate search from insufficient horizon or control authority.",
+  "oracle_branching": "Restore the current selected state and force history with warmup=0 into 32 candidates; retain the measured first-step state of the selected candidate. PhysX caches are not restored bitwise.",
+  "protected_controls_verified": true,
+  "source_checkpoints_unchanged": true
+}
