@@ -1,0 +1,353 @@
+{
+  "job_id": 8092416,
+  "job_state": "COMPLETED",
+  "exit_code": "0:0",
+  "encoder": "New local force-domain JEPA, trained from random weights; no magnetic checkpoint or calibration",
+  "offline_steps": {
+    "jepa": 1000,
+    "fusion": 1000,
+    "dynamics": 2000
+  },
+  "jepa_validation": {
+    "masked_mse": 0.005946391203906387,
+    "zero_context_mse": 0.006113371404353529,
+    "shuffled_context_mse": 0.0062073408626019955,
+    "pooled_feature_std": 0.014130179770290852,
+    "same_taxel_cross_sample_std": 0.03676925599575043,
+    "pooled_effective_rank": 1.9899804592132568
+  },
+  "fusion_ablation": {
+    "device": "cpu",
+    "checkpoint": "fusion.pt",
+    "batch_size": 4,
+    "batches": 8,
+    "scope": "InfoNCE alignment ablation with identical augmentation randomness; no parameter updates or task-success inference",
+    "splits": {
+      "validation": {
+        "episodes": 12,
+        "normal_info_nce": 0.14306156702514272,
+        "zero_tactile_info_nce": 1.371211677789688,
+        "paired_error_delta": 1.2281501107645454
+      },
+      "unseen_objects": {
+        "episodes": 12,
+        "normal_info_nce": 0.9345285594463348,
+        "zero_tactile_info_nce": 1.0405745133757591,
+        "paired_error_delta": 0.10604595392942429
+      }
+    }
+  },
+  "predictions": {
+    "model": "force_jepa",
+    "trained_steps": 2000,
+    "scope": "Paired held-out window errors; not evidence of successful manipulation",
+    "splits": {
+      "validation": {
+        "episodes": 14,
+        "window_batches": 32,
+        "tactile_ablation_latent_l1": 0.221573787575835,
+        "errors": {
+          "normal": {
+            "teacher_forced_l1_by_horizon": [
+              0.1798403114080429,
+              0.1791771799325943,
+              0.18409620225429535,
+              0.18331579864025116
+            ],
+            "autoregressive_l1_by_horizon": [
+              0.1798403114080429,
+              0.20197632908821106,
+              0.2228677123785019,
+              0.27582645416259766
+            ],
+            "one_step_l1": 0.1798403263092041,
+            "multistep_l1": 0.22012770175933838
+          },
+          "zero_tactile": {
+            "teacher_forced_l1_by_horizon": [
+              0.2440931648015976,
+              0.259348064661026,
+              0.25771281123161316,
+              0.2852303385734558
+            ],
+            "autoregressive_l1_by_horizon": [
+              0.2440931648015976,
+              0.2594349980354309,
+              0.25753676891326904,
+              0.288455992937088
+            ],
+            "one_step_l1": 0.2440931499004364,
+            "multistep_l1": 0.2623802423477173
+          },
+          "zero_proprio_representation": {
+            "teacher_forced_l1_by_horizon": [
+              0.2754702866077423,
+              0.27022480964660645,
+              0.28192535042762756,
+              0.25586944818496704
+            ],
+            "autoregressive_l1_by_horizon": [
+              0.2754702866077423,
+              0.28682273626327515,
+              0.3167757987976074,
+              0.33734431862831116
+            ],
+            "one_step_l1": 0.2754703164100647,
+            "multistep_l1": 0.3041033148765564
+          },
+          "shuffled_actions": {
+            "teacher_forced_l1_by_horizon": [
+              0.18253231048583984,
+              0.1835043877363205,
+              0.18866248428821564,
+              0.18254810571670532
+            ],
+            "autoregressive_l1_by_horizon": [
+              0.18253231048583984,
+              0.20843353867530823,
+              0.23455895483493805,
+              0.2791450321674347
+            ],
+            "one_step_l1": 0.18253228068351746,
+            "multistep_l1": 0.2261674404144287
+          },
+          "persistence": {
+            "teacher_forced_l1_by_horizon": [
+              0.17970924079418182,
+              0.18893234431743622,
+              0.20036225020885468,
+              0.17688675224781036
+            ],
+            "autoregressive_l1_by_horizon": [
+              0.17970924079418182,
+              0.20314782857894897,
+              0.22471241652965546,
+              0.2640933096408844
+            ],
+            "one_step_l1": 0.17970922589302063,
+            "multistep_l1": 0.21791568398475647
+          }
+        },
+        "zero_tactile_multistep_delta": 0.042252540588378906,
+        "shuffled_action_multistep_delta": 0.006039738655090332,
+        "interpretation": "Positive error deltas support use of that input; input sensitivity alone does not show task relevance. Proprioception ablation changes representation input only; predictor joint-state conditioning remains observed."
+      },
+      "unseen_objects": {
+        "episodes": 12,
+        "window_batches": 32,
+        "tactile_ablation_latent_l1": 0.23747447789486387,
+        "errors": {
+          "normal": {
+            "teacher_forced_l1_by_horizon": [
+              0.18588101863861084,
+              0.16521938145160675,
+              0.18456660211086273,
+              0.20110350847244263
+            ],
+            "autoregressive_l1_by_horizon": [
+              0.18588101863861084,
+              0.2191840261220932,
+              0.2579769194126129,
+              0.2942569851875305
+            ],
+            "one_step_l1": 0.18588103353977203,
+            "multistep_l1": 0.23932474851608276
+          },
+          "zero_tactile": {
+            "teacher_forced_l1_by_horizon": [
+              0.28229621052742004,
+              0.2564198076725006,
+              0.262919545173645,
+              0.2840597331523895
+            ],
+            "autoregressive_l1_by_horizon": [
+              0.28229621052742004,
+              0.2599468231201172,
+              0.26744142174720764,
+              0.29109320044517517
+            ],
+            "one_step_l1": 0.28229624032974243,
+            "multistep_l1": 0.2751944363117218
+          },
+          "zero_proprio_representation": {
+            "teacher_forced_l1_by_horizon": [
+              0.2625138759613037,
+              0.2522425949573517,
+              0.2749480903148651,
+              0.279690146446228
+            ],
+            "autoregressive_l1_by_horizon": [
+              0.2625138461589813,
+              0.2922082543373108,
+              0.3241827189922333,
+              0.34380069375038147
+            ],
+            "one_step_l1": 0.2625139057636261,
+            "multistep_l1": 0.30567634105682373
+          },
+          "shuffled_actions": {
+            "teacher_forced_l1_by_horizon": [
+              0.18966016173362732,
+              0.16914969682693481,
+              0.1895790994167328,
+              0.20753486454486847
+            ],
+            "autoregressive_l1_by_horizon": [
+              0.18966016173362732,
+              0.22430400550365448,
+              0.2657998204231262,
+              0.30459290742874146
+            ],
+            "one_step_l1": 0.18966016173362732,
+            "multistep_l1": 0.24608922004699707
+          },
+          "persistence": {
+            "teacher_forced_l1_by_horizon": [
+              0.1888802945613861,
+              0.17187713086605072,
+              0.1897359937429428,
+              0.19618794322013855
+            ],
+            "autoregressive_l1_by_horizon": [
+              0.1888802945613861,
+              0.2327110469341278,
+              0.2678893208503723,
+              0.304084837436676
+            ],
+            "one_step_l1": 0.1888803243637085,
+            "multistep_l1": 0.24839138984680176
+          }
+        },
+        "zero_tactile_multistep_delta": 0.03586968779563904,
+        "shuffled_action_multistep_delta": 0.006764471530914307,
+        "interpretation": "Positive error deltas support use of that input; input sensitivity alone does not show task relevance. Proprioception ablation changes representation input only; predictor joint-state conditioning remains observed."
+      }
+    }
+  },
+  "control": {
+    "grasp": {
+      "cem": {
+        "success_rate": 0.0,
+        "online_updates": 0,
+        "latency_p50_seconds": 0.4912220650585368,
+        "latency_p95_seconds": 0.4925351313082501,
+        "episodes": [
+          {
+            "seed": 10000,
+            "success": false,
+            "planned_or_random_steps": 60,
+            "exploration_steps_to_first_contact": 7
+          }
+        ]
+      },
+      "online": {
+        "success_rate": 0.0,
+        "online_updates": 21,
+        "latency_p50_seconds": 0.4924791760277003,
+        "latency_p95_seconds": 0.49809073181822894,
+        "episodes": [
+          {
+            "seed": 20000,
+            "success": false,
+            "planned_or_random_steps": 24,
+            "exploration_steps_to_first_contact": null
+          }
+        ]
+      }
+    },
+    "door": {
+      "cem": {
+        "success_rate": 0.0,
+        "online_updates": 0,
+        "latency_p50_seconds": 0.4867103274445981,
+        "latency_p95_seconds": 0.4892322878353298,
+        "episodes": [
+          {
+            "seed": 10000,
+            "success": false,
+            "planned_or_random_steps": 60,
+            "exploration_steps_to_first_contact": 34
+          }
+        ]
+      },
+      "online": {
+        "success_rate": 0.0,
+        "online_updates": 21,
+        "latency_p50_seconds": 0.48971223703119904,
+        "latency_p95_seconds": 0.49097618807572874,
+        "episodes": [
+          {
+            "seed": 20000,
+            "success": false,
+            "planned_or_random_steps": 24,
+            "exploration_steps_to_first_contact": null
+          }
+        ]
+      }
+    },
+    "valve": {
+      "cem": {
+        "success_rate": 0.0,
+        "online_updates": 0,
+        "latency_p50_seconds": 0.48602716089226305,
+        "latency_p95_seconds": 0.48739046189002694,
+        "episodes": [
+          {
+            "seed": 10000,
+            "success": false,
+            "planned_or_random_steps": 60,
+            "exploration_steps_to_first_contact": null
+          }
+        ]
+      },
+      "online": {
+        "success_rate": 0.0,
+        "online_updates": 21,
+        "latency_p50_seconds": 0.48871134512592107,
+        "latency_p95_seconds": 0.4915730560664088,
+        "episodes": [
+          {
+            "seed": 20000,
+            "success": false,
+            "planned_or_random_steps": 24,
+            "exploration_steps_to_first_contact": null
+          }
+        ]
+      }
+    }
+  },
+  "completion_checks": {
+    "grasp": {
+      "online_updates": 21,
+      "model_parameter_tensors_changed": 62,
+      "representation_unchanged": true,
+      "new_causal_transitions": 24,
+      "replay_episodes_used": 43,
+      "new_reset_group": "grasp-bc98a92c0487-20000"
+    },
+    "door": {
+      "online_updates": 21,
+      "model_parameter_tensors_changed": 62,
+      "representation_unchanged": true,
+      "new_causal_transitions": 24,
+      "replay_episodes_used": 43,
+      "new_reset_group": "door-473fa778382b-20000"
+    },
+    "valve": {
+      "online_updates": 21,
+      "model_parameter_tensors_changed": 62,
+      "representation_unchanged": true,
+      "new_causal_transitions": 24,
+      "replay_episodes_used": 43,
+      "new_reset_group": "valve-69e8d46c3d37-20000"
+    }
+  },
+  "limitations": [
+    "Small 68-episode source corpus; privileged collection teachers, actor-only learned control.",
+    "Four-layer local JEPA adaptation; not the released 12-layer magnetic model or a published training reproduction.",
+    "Pooled JEPA effective rank about 2 on a small fixed diagnostic set; nonzero variation does not establish rich representations.",
+    "Dynamics did not clearly beat persistence on validation; unseen-object improvement is small.",
+    "All six short CEM/online rollouts ended without task success. More diverse data and task-progress coverage are needed.",
+    "One short episode per task/phase; no benchmark-level success inference or proof of JEPA benefit over a matched non-JEPA baseline."
+  ]
+}

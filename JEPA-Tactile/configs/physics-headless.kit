@@ -1,0 +1,40 @@
+# Minimal physics experience following Isaac Lab's no-rendering headless setup.
+# Avoids starting the standalone application's RTX viewport.
+[package]
+title = "JEPA-Tactile Headless Physics"
+version = "0.1.0"
+
+[dependencies]
+"omni.physx" = {}
+"omni.physx.tensors" = {}
+"omni.physx.fabric" = {}
+"omni.warp.core" = {}
+"usdrt.scenegraph" = {}
+"omni.kit.loop" = {}
+"omni.kit.usd.mdl" = {}
+"isaacsim.simulation_app" = {}
+"isaacsim.core.api" = {}
+"isaacsim.core.cloner" = {}
+"isaacsim.core.utils" = {}
+"isaacsim.core.version" = {}
+"isaacsim.asset.importer.urdf" = {version = "2.4.30", exact = true}
+
+[settings]
+app.name = "JEPA-Tactile"
+app.version = "5.1.0"
+app.useFabricSceneDelegate = false
+app.audio.enabled = false
+app.asyncRendering = false
+exts."omni.replicator.core".Orchestrator.enabled = false
+omni.replicator.captureOnPlay = false
+app.runLoops.main.rateLimitEnabled = false
+app.exts.folders = [
+  "/isaac-sim/kit/exts", "/isaac-sim/kit/extscore",
+  "/isaac-sim/exts", "/isaac-sim/extscache", "/isaac-sim/extsPhysics"
+]
+physics.updateToUsd = false
+physics.updateVelocitiesToUsd = false
+physics.fabricUseGPUInterop = true
+persistent.isaac.asset_root.default = "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1"
+persistent.isaac.asset_root.cloud = "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1"
+persistent.isaac.asset_root.nvidia = "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1"

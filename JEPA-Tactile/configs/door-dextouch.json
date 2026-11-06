@@ -1,0 +1,80 @@
+{
+  "physics_dt": 0.008333333333333333,
+  "tactile_dt": 0.01,
+  "decimation": 12,
+  "episode_seconds": 20.0,
+  "table_height": 0.65,
+  "robot_base_height": 0.0,
+  "table_size_xy": [
+    0.45,
+    0.8
+  ],
+  "table_center_xy": [
+    0.6,
+    0.0
+  ],
+  "spawn_center": [
+    0.6,
+    0.0
+  ],
+  "spawn_half_range": [
+    0.55,
+    0.2
+  ],
+  "spawn_axis_order": [
+    1,
+    0
+  ],
+  "goal_position": [
+    0.2,
+    -0.25,
+    0.12
+  ],
+  "goal_tolerance": 0.05,
+  "lift_height": 0.1,
+  "success_hold_seconds": 0.0,
+  "lift_reference": "origin",
+  "action_mode": "position",
+  "observation_mode": "dextouch",
+  "reward_mode": "paper",
+  "reward_reach_weight": 1.0,
+  "reward_pick_weight": 1.0,
+  "reward_goal_weight": 1.0,
+  "reward_picked_bonus": 1.0,
+  "reward_velocity_weight": 0.001,
+  "action_arm_scale": 0.05,
+  "action_hand_scale": 0.1,
+  "object_id": "005_tomato_soup_can",
+  "object_mass": 0.349,
+  "skin_stiffness": 2000.0,
+  "skin_damping": 10.0,
+  "friction": 0.8,
+  "contact_offset": 0.002,
+  "rest_offset": 0.0,
+  "seed": 0,
+  "door_plane_x": 0.65,
+  "door_bottom": 0.25,
+  "door_width": 0.68,
+  "door_height": 0.9,
+  "door_thickness": 0.035,
+  "frame_width": 0.04,
+  "handle_height": 0.4,
+  "handle_edge_inset": 0.12,
+  "door_mass": 2.5,
+  "handle_mass": 0.12,
+  "hinge_damping": 0.2,
+  "handle_stiffness": 0.25,
+  "handle_damping": 0.03,
+  "handle_preload_angle": -0.4,
+  "handle_threshold": 1.0471975511965976,
+  "door_threshold": 0.8726646259971648,
+  "door_max_angle": 1.9198621771937625,
+  "handle_max_angle": 1.4835298641951802,
+  "latch_hysteresis": 0.08726646259971647,
+  "relatch_angle": 0.008726646259971648,
+  "locked_hinge_slack": 1e-05,
+  "reward_rotate_weight": 1.0,
+  "reward_open_weight": 1.0,
+  "reward_rotated_bonus": 1.0,
+  "reward_opened_bonus": 1.0
+}

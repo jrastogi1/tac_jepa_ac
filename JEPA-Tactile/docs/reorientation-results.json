@@ -1,0 +1,3399 @@
+{
+  "reuse_provenance": {
+    "reason": "Correct smaller data budgets to nested whole episodes; full 20k inputs and order are unchanged",
+    "reused_models": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/reorientation-v2/size-20000",
+    "reused_evaluations": [
+      "generalization-size",
+      "generalization-friction",
+      "generalization-noise",
+      "generalization-missing",
+      "ranking-supervised-goal",
+      "control-supervised-goal",
+      "physical-baselines"
+    ],
+    "smaller_models_to_train": 54,
+    "reused_checkpoint_sha256": {
+      "size-20000/seed-2/mae/model.pt": "e19d72ed7f872a00235b3e55983e3c686cc3679956dbd35fe29950513eda9a63",
+      "size-20000/seed-2/jepa/model.pt": "f2f214218822cb2b22db2793175bbc790b6466ba765b1f3a26ca9a39be6d4330",
+      "size-20000/seed-2/ae/model.pt": "41042ba629bf4c3b912ab9942593c496e32094e8b6f466629e19f741059e922f",
+      "size-20000/seed-2/random/model.pt": "a3b5938fc8352bd2e23d0df9514c94b249df7753f06f35f9eea9f506b7f6c1cf",
+      "size-20000/seed-2/jepa_shuffled/model.pt": "40d1b566cf60044cea40dc47e7084ab4d226ee536b87f9cc27f02ba3a04e8b78",
+      "size-20000/seed-2/raw/model.pt": "255f040d79cf25e3c8f0bb7df08c180bf6a669c62424080cce3b035d8bf5b518",
+      "size-20000/seed-1/mae/model.pt": "6c82a557e2f3d2ad8b3e1709985170685854271c00ad0e8580cd61003e61d0a4",
+      "size-20000/seed-1/jepa/model.pt": "8b682786cf21567bd01f52814d5345685b69d7cea8cbfbdeef29f760116e4aec",
+      "size-20000/seed-1/ae/model.pt": "a96fd65852e9e8c35bb496f31ce0e2957b419791f0af587ead856b3e1e98bdc0",
+      "size-20000/seed-1/random/model.pt": "10ffeb6c718e2472718bb660460159eb707feec662ae62ec86988f29f8e2578d",
+      "size-20000/seed-1/jepa_shuffled/model.pt": "fd6b268976b6a37f69e1a45987810e3a12736f14fd669e8c813e2810417b0804",
+      "size-20000/seed-1/raw/model.pt": "69032f7465c9ed66bba991ba1a9954f78b5ab4342718d5c5e2b47a3dceb1ef91",
+      "size-20000/seed-3/mae/model.pt": "4cd084051efd33729e8d0450262e9093c484202654b75ccf49a925d5d9761931",
+      "size-20000/seed-3/jepa/model.pt": "aa0cb44855709b8b7cfcf4e0b8810f20fab6d372f7707ab7d45427df68ba11c3",
+      "size-20000/seed-3/ae/model.pt": "7f3d707e1d5f9032341177a31595d50d07385ac05103dbd5a904f3d5a88bb3b7",
+      "size-20000/seed-3/random/model.pt": "782beae0cfb31e7785bf769b2c672f616b31892acda0306d4a631bfa12671a68",
+      "size-20000/seed-3/jepa_shuffled/model.pt": "433d6775aa1b48a0e36412bc188d76ac694037a71b00b98cd1d7dd12d0de284a",
+      "size-20000/seed-3/raw/model.pt": "3dea79cccee0d3958a0210045b2bb2bbfbc96509b6e8919cf44d1e6a7502bd6c"
+    },
+    "full_budget_index_proof": "All 20,000 training rows in original order under both protocols; only smaller-budget selection changes."
+  },
+  "interaction_budget_audit": {
+    "passed": true,
+    "models": 72,
+    "selection": "Whole 50-step episodes; same nested membership across models and seeds",
+    "inference_calibration_uses_same_episode_budget": true,
+    "history_overhead": "10 genuine warmup force frames per selected episode",
+    "dataset_sha256": "27e3e06725d5a88db03de823e34112e668c18ffc17286c942c0758cfb6ab1e53",
+    "random_encoders_verified_frozen": 12,
+    "rows": [
+      {
+        "kind": "mae",
+        "seed": 2,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "jepa",
+        "seed": 2,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "ae",
+        "seed": 2,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "random",
+        "seed": 2,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 2,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "raw",
+        "seed": 2,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "mae",
+        "seed": 1,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "jepa",
+        "seed": 1,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "ae",
+        "seed": 1,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "random",
+        "seed": 1,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 1,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "raw",
+        "seed": 1,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "mae",
+        "seed": 3,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "jepa",
+        "seed": 3,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "ae",
+        "seed": 3,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "random",
+        "seed": 3,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 3,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "raw",
+        "seed": 3,
+        "training_transitions": 10000,
+        "complete_episodes": 200,
+        "training_grasps": 45,
+        "force_frames_including_warmup": 12000
+      },
+      {
+        "kind": "mae",
+        "seed": 2,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "jepa",
+        "seed": 2,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "ae",
+        "seed": 2,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "random",
+        "seed": 2,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 2,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "raw",
+        "seed": 2,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "mae",
+        "seed": 1,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "jepa",
+        "seed": 1,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "ae",
+        "seed": 1,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "random",
+        "seed": 1,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 1,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "raw",
+        "seed": 1,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "mae",
+        "seed": 3,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "jepa",
+        "seed": 3,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "ae",
+        "seed": 3,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "random",
+        "seed": 3,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 3,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "raw",
+        "seed": 3,
+        "training_transitions": 20000,
+        "complete_episodes": 400,
+        "training_grasps": 46,
+        "force_frames_including_warmup": 24000
+      },
+      {
+        "kind": "mae",
+        "seed": 2,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "jepa",
+        "seed": 2,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "ae",
+        "seed": 2,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "random",
+        "seed": 2,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 2,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "raw",
+        "seed": 2,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "mae",
+        "seed": 1,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "jepa",
+        "seed": 1,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "ae",
+        "seed": 1,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "random",
+        "seed": 1,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 1,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "raw",
+        "seed": 1,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "mae",
+        "seed": 3,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "jepa",
+        "seed": 3,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "ae",
+        "seed": 3,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "random",
+        "seed": 3,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 3,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "raw",
+        "seed": 3,
+        "training_transitions": 2500,
+        "complete_episodes": 50,
+        "training_grasps": 33,
+        "force_frames_including_warmup": 3000
+      },
+      {
+        "kind": "mae",
+        "seed": 2,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "jepa",
+        "seed": 2,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "ae",
+        "seed": 2,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "random",
+        "seed": 2,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 2,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "raw",
+        "seed": 2,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "mae",
+        "seed": 1,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "jepa",
+        "seed": 1,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "ae",
+        "seed": 1,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "random",
+        "seed": 1,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 1,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "raw",
+        "seed": 1,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "mae",
+        "seed": 3,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "jepa",
+        "seed": 3,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "ae",
+        "seed": 3,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "random",
+        "seed": 3,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 3,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      },
+      {
+        "kind": "raw",
+        "seed": 3,
+        "training_transitions": 5000,
+        "complete_episodes": 100,
+        "training_grasps": 41,
+        "force_frames_including_warmup": 6000
+      }
+    ]
+  },
+  "generalization_matched_grasp_comparisons": {
+    "generalization-size": [
+      {
+        "kind": "ae",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.03125,
+        "condition_success": 0.15544871794871795,
+        "difference": 0.12419871794871795
+      },
+      {
+        "kind": "random",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.019230769230769232,
+        "difference": 0.019230769230769232
+      },
+      {
+        "kind": "raw",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "ae",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.03125,
+        "condition_success": 0.020833333333333332,
+        "difference": -0.010416666666666668
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.09375,
+        "condition_success": 0.0,
+        "difference": -0.09375
+      },
+      {
+        "kind": "random",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "raw",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "ae",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "random",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0625,
+        "condition_success": 0.0,
+        "difference": -0.0625
+      },
+      {
+        "kind": "raw",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          26,
+          37,
+          51
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      }
+    ],
+    "generalization-friction": [
+      {
+        "kind": "ae",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0196078431372549,
+        "difference": 0.0196078431372549
+      },
+      {
+        "kind": "jepa",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.041666666666666664,
+        "difference": 0.041666666666666664
+      },
+      {
+        "kind": "random",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.041666666666666664,
+        "condition_success": 0.0,
+        "difference": -0.041666666666666664
+      },
+      {
+        "kind": "raw",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "ae",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0196078431372549,
+        "difference": 0.0196078431372549
+      },
+      {
+        "kind": "jepa",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.125,
+        "condition_success": 0.12377450980392157,
+        "difference": -0.001225490196078427
+      },
+      {
+        "kind": "random",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "raw",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "ae",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.041666666666666664,
+        "difference": 0.041666666666666664
+      },
+      {
+        "kind": "jepa",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "random",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "raw",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          37,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      }
+    ],
+    "generalization-noise": [
+      {
+        "kind": "ae",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.020833333333333332,
+        "condition_success": 0.08333333333333333,
+        "difference": 0.0625
+      },
+      {
+        "kind": "random",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.020833333333333332,
+        "condition_success": 0.0,
+        "difference": -0.020833333333333332
+      },
+      {
+        "kind": "raw",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "ae",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.020833333333333332,
+        "condition_success": 0.0,
+        "difference": -0.020833333333333332
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.125,
+        "condition_success": 0.08333333333333333,
+        "difference": -0.04166666666666667
+      },
+      {
+        "kind": "random",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "raw",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "ae",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.020833333333333332,
+        "difference": 0.020833333333333332
+      },
+      {
+        "kind": "jepa",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.020833333333333332,
+        "difference": 0.020833333333333332
+      },
+      {
+        "kind": "random",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.041666666666666664,
+        "condition_success": 0.020833333333333332,
+        "difference": -0.020833333333333332
+      },
+      {
+        "kind": "raw",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      }
+    ],
+    "generalization-missing": [
+      {
+        "kind": "ae",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.020833333333333332,
+        "difference": 0.020833333333333332
+      },
+      {
+        "kind": "mae",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.020833333333333332,
+        "condition_success": 0.020833333333333332,
+        "difference": 0.0
+      },
+      {
+        "kind": "random",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.020833333333333332,
+        "condition_success": 0.0,
+        "difference": -0.020833333333333332
+      },
+      {
+        "kind": "raw",
+        "seed": 1,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "ae",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.020833333333333332,
+        "condition_success": 0.041666666666666664,
+        "difference": 0.020833333333333332
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.125,
+        "condition_success": 0.16435185185185186,
+        "difference": 0.03935185185185186
+      },
+      {
+        "kind": "random",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.020833333333333332,
+        "difference": 0.020833333333333332
+      },
+      {
+        "kind": "raw",
+        "seed": 2,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "ae",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.020833333333333332,
+        "difference": 0.020833333333333332
+      },
+      {
+        "kind": "jepa",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "jepa_shuffled",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "mae",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      },
+      {
+        "kind": "random",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.041666666666666664,
+        "condition_success": 0.0625,
+        "difference": 0.020833333333333336
+      },
+      {
+        "kind": "raw",
+        "seed": 3,
+        "common_grasps": [
+          0,
+          22,
+          26,
+          37,
+          51,
+          61
+        ],
+        "nominal_success": 0.0,
+        "condition_success": 0.0,
+        "difference": 0.0
+      }
+    ]
+  },
+  "physical_feasibility": {
+    "diagnostic_only": true,
+    "reference_action_uses_grasp_identity": true,
+    "rows": [
+      {
+        "kind": "zero",
+        "success_rate": 0.0,
+        "mean_final_error_degrees": 15.000068986557318,
+        "drop_rate": 0.0,
+        "trace": [
+          {
+            "step": 0,
+            "mean_error_degrees": 14.980723643432361,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 5,
+            "mean_error_degrees": 15.015085697457792,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 10,
+            "mean_error_degrees": 15.009175118052035,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 15,
+            "mean_error_degrees": 14.971343905150745,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 20,
+            "mean_error_degrees": 15.00088103421675,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 25,
+            "mean_error_degrees": 15.010287623396625,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 30,
+            "mean_error_degrees": 14.96962117714691,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 35,
+            "mean_error_degrees": 14.996618764850744,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 40,
+            "mean_error_degrees": 15.00074341578699,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 45,
+            "mean_error_degrees": 14.98524548851466,
+            "retained_fraction": 1.0
+          }
+        ],
+        "per_episode_error_degrees": [
+          15.18732922064462,
+          15.381539907971568,
+          15.233082756152594,
+          15.03022022176029,
+          14.243639110839986,
+          14.842133536044832,
+          14.933426114265496,
+          14.85796588009253,
+          14.834869798917747,
+          15.227691581042322,
+          15.229355510931677,
+          15.375519231278078,
+          15.076040045299976,
+          15.128755917711635,
+          15.381951352315996,
+          14.243448793709199,
+          14.243664242955305,
+          15.275280011706151,
+          15.375519231278078,
+          15.229086759406556,
+          14.24323860398366,
+          15.36894440514712,
+          14.243397254656294,
+          15.076285301706513,
+          14.856713991846462,
+          15.380006591566508,
+          14.243397254656294,
+          15.128555581018945,
+          15.128555581018945,
+          15.076241389836586,
+          15.269542776495998,
+          15.228615628401686,
+          15.076285301706513,
+          15.128718950479405,
+          14.243353958033843,
+          15.002877804035347,
+          15.37088468823305,
+          14.859647754641863,
+          15.229355510931677,
+          15.18785148312441,
+          15.270095338625188,
+          14.24323860398366,
+          14.85796588009253,
+          15.270095338625188,
+          14.859647754641863,
+          15.229355510931677,
+          14.859647754641863,
+          15.229086759406556,
+          15.128755917711635,
+          15.38257143336008
+        ],
+        "grasp_ids": [
+          22,
+          61,
+          22,
+          51,
+          26,
+          37,
+          51,
+          37,
+          37,
+          22,
+          22,
+          61,
+          51,
+          0,
+          61,
+          26,
+          26,
+          0,
+          61,
+          22,
+          26,
+          61,
+          26,
+          51,
+          37,
+          61,
+          26,
+          0,
+          0,
+          51,
+          0,
+          22,
+          51,
+          0,
+          26,
+          51,
+          61,
+          37,
+          22,
+          51,
+          0,
+          26,
+          37,
+          0,
+          37,
+          22,
+          37,
+          22,
+          0,
+          61
+        ]
+      },
+      {
+        "kind": "offline-reference-action",
+        "success_rate": 0.92,
+        "mean_final_error_degrees": 5.6570300105491125,
+        "drop_rate": 0.0,
+        "trace": [
+          {
+            "step": 0,
+            "mean_error_degrees": 11.439338098738427,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 5,
+            "mean_error_degrees": 2.1649474965885034,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 10,
+            "mean_error_degrees": 2.091138778915317,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 15,
+            "mean_error_degrees": 2.0590735523588313,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 20,
+            "mean_error_degrees": 2.0293398276041454,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 25,
+            "mean_error_degrees": 2.023377274171132,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 30,
+            "mean_error_degrees": 2.021139733841959,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 35,
+            "mean_error_degrees": 2.137382474944554,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 40,
+            "mean_error_degrees": 3.1056715351828377,
+            "retained_fraction": 1.0
+          },
+          {
+            "step": 45,
+            "mean_error_degrees": 3.8786818838571446,
+            "retained_fraction": 1.0
+          }
+        ],
+        "per_episode_error_degrees": [
+          71.7725128603395,
+          1.367096773350256,
+          2.8931452448468624,
+          1.2965095514406149,
+          2.50020542670099,
+          3.29963900176802,
+          1.4509464515068358,
+          2.4784106759775666,
+          3.0194791465437882,
+          67.36963617141407,
+          3.1947875023486385,
+          1.3658264837442828,
+          1.5566202617009306,
+          1.0363179450935314,
+          1.365722027342897,
+          2.5071463823246627,
+          2.47172249695668,
+          1.0995759942173138,
+          1.3658264837442828,
+          26.313421055165655,
+          2.4611253789110754,
+          1.9273690652198148,
+          2.502716578563143,
+          1.6069305998194563,
+          3.1689577842251166,
+          1.366008366976184,
+          2.502716578563143,
+          1.07616453035061,
+          1.07616453035061,
+          1.54114793392383,
+          1.1000293112669315,
+          2.990685812532361,
+          1.6069305998194563,
+          1.0367420448675755,
+          2.378017667898892,
+          1.4507776293431092,
+          1.3675859069363805,
+          2.686998231863575,
+          3.1947875023486385,
+          1.2912404172904703,
+          1.0992192485208188,
+          2.4611253789110754,
+          2.4784106759775666,
+          1.0992192485208188,
+          2.686998231863575,
+          3.1947875023486385,
+          2.686998231863575,
+          26.313421055165655,
+          1.0363179450935314,
+          1.737358601592621
+        ],
+        "grasp_ids": [
+          22,
+          61,
+          22,
+          51,
+          26,
+          37,
+          51,
+          37,
+          37,
+          22,
+          22,
+          61,
+          51,
+          0,
+          61,
+          26,
+          26,
+          0,
+          61,
+          22,
+          26,
+          61,
+          26,
+          51,
+          37,
+          61,
+          26,
+          0,
+          0,
+          51,
+          0,
+          22,
+          51,
+          0,
+          26,
+          51,
+          61,
+          37,
+          22,
+          51,
+          0,
+          26,
+          37,
+          0,
+          37,
+          22,
+          37,
+          22,
+          0,
+          61
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "jepa_tactile/reorientation/env.py": "e6280b98065e70e1841888a0f22dd8bd6dfd6d45d6f2bbef20e59943d5fc4f8e",
+    "jepa_tactile/reorientation/data.py": "6abc0ed0914b9f9207ec5f775b274bb3864f1d95de938f10f1fef7c44a5b8e76",
+    "jepa_tactile/reorientation/models.py": "77e9d1eb6736684c188f90720378f8424aafcffcd8d0a7165978bf640ac6e30e",
+    "jepa_tactile/reorientation/planner.py": "8fe7e7915c923c0688ff706332e2b4fe7603a1bb59d7eb9913b609b20c630203",
+    "scripts/reorientation_physics.py": "a0a15e1ba50529cca3a4b078d07913044bb715d0d260ee5ec91540d860eac6e6",
+    "scripts/reorientation_references.py": "9fa389ee930703179839b8528f603d0050d36e618ffb2991a061c6874196becb",
+    "scripts/train_reorientation_models.py": "8539ae921f68ae8d5ff491ed7e1610e5843574a55a43fdf9755e9844373f92e4",
+    "scripts/train_reorientation_goal_heads.py": "b90111fe9b4dc1947bbd920edfd0fec590fdde44d80cafcdcd177ae2064bebad",
+    "scripts/reorientation_evaluate.py": "ed5b0f4e10471c3ea376ba6d0d2a1f907985a3138959585d200d74ab0c01400c",
+    "configs/reorientation-v1.json": "2f560b05a74f13cc04e65b7e5480b04b2048353bece198263cd2c03155057f5b",
+    "configs/reorientation-assets.json": "e88f712d65b4579531d0efb299062b59ac6abbaa59a29fe2bfa84ff6271c5917"
+  },
+  "audit": {
+    "models": 72,
+    "expected_models": 72,
+    "stage_rows": {
+      "ranking": 72,
+      "control": 72,
+      "generalization-size": 18,
+      "generalization-friction": 18,
+      "generalization-noise": 18,
+      "generalization-missing": 18,
+      "ranking-supervised-goal": 18,
+      "control-supervised-goal": 18
+    },
+    "complete": true,
+    "encoder_ablation_matches": [
+      {
+        "size": 2500,
+        "seed": 1,
+        "encoder_sha256": "fb06fe98238e235e025dd2437621b74b772d7a1c6f5a5b56cf5693f3511e02b2"
+      },
+      {
+        "size": 2500,
+        "seed": 2,
+        "encoder_sha256": "8465ed37bef4c07413f3e2fb1880fb93c3af2b23eaa4cf339216570130466c50"
+      },
+      {
+        "size": 2500,
+        "seed": 3,
+        "encoder_sha256": "8ea43c1235a83cc76c7eab02e729e602f20ac02fd799449f75bebee670e1fcbb"
+      },
+      {
+        "size": 5000,
+        "seed": 1,
+        "encoder_sha256": "1ad5955aef237300108fb45b4561c46381ae6d6ec2cd2697e0dae83bdc6121b3"
+      },
+      {
+        "size": 5000,
+        "seed": 2,
+        "encoder_sha256": "76441b991ceda8e67ea3142dfe5565fd08cf171a60ba66734303d20f11862b98"
+      },
+      {
+        "size": 5000,
+        "seed": 3,
+        "encoder_sha256": "2bc8cb692d11130f37305e80c97a583c8fd40e12b48f044b2e0f1773bfd96d4e"
+      },
+      {
+        "size": 10000,
+        "seed": 1,
+        "encoder_sha256": "2610762ffaea77b435c1a603f1a136e52a98d68cab439ceea1f6776b87629a8c"
+      },
+      {
+        "size": 10000,
+        "seed": 2,
+        "encoder_sha256": "4858c5ea161c5460d02dcf35be59bf69c0357779c4cb5cb70dc1aa55ca174da8"
+      },
+      {
+        "size": 10000,
+        "seed": 3,
+        "encoder_sha256": "68b53c1900cd91aa0f390b140138c3efad069bc29d18a619d8dd885670d8fcf3"
+      },
+      {
+        "size": 20000,
+        "seed": 1,
+        "encoder_sha256": "782e6f0265d2e5d030c02d020378e1e4c9901f296bc580677d7df4eea76fe816"
+      },
+      {
+        "size": 20000,
+        "seed": 2,
+        "encoder_sha256": "72c20f496810df4cbcf7a89410621472af9d2cbc9b5e5edff847081cfcbe3373"
+      },
+      {
+        "size": 20000,
+        "seed": 3,
+        "encoder_sha256": "9add95b65c8a8eac00b620a7ee8f096599ac9d84b007d21fb10859e5b3803933"
+      }
+    ]
+  },
+  "results": {
+    "ranking": {
+      "action_ranking_spearman": {
+        "raw": {
+          "mean": 0.1816552623004236,
+          "seed_std": 0.038460114696355754,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.2871252851091561,
+          "seed_std": 0.029844386635731142,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.17025089605734767,
+          "seed_std": 0.04794998900442546,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.17951694362984683,
+          "seed_std": 0.0371912589407321,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.16558732486151836,
+          "seed_std": 0.09008244801582171,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": -0.22022645812968392,
+          "seed_std": 0.1974455663386234,
+          "seeds": 3
+        }
+      },
+      "best_action_regret_degrees": {
+        "raw": {
+          "mean": 3.740427379792837,
+          "seed_std": 0.21303954033294184,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 2.798722081276926,
+          "seed_std": 0.4981430439678218,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 4.009460228024129,
+          "seed_std": 0.7943108921554992,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 3.2903768796826154,
+          "seed_std": 0.21773859877999263,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 3.8635187384874885,
+          "seed_std": 1.0302369907631763,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 4.779693921295416,
+          "seed_std": 1.5160562012207008,
+          "seeds": 3
+        }
+      },
+      "contact_retention_accuracy": {
+        "raw": {
+          "mean": 0.6527777777777778,
+          "seed_std": 0.007955860581520565,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.7100694444444445,
+          "seed_std": 0.06615471834464465,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.6822916666666666,
+          "seed_std": 0.01877891289304162,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.6736111111111112,
+          "seed_std": 0.015911721163041116,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.6875,
+          "seed_std": 0.044500019506862123,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.6527777777777778,
+          "seed_std": 0.012028130608117162,
+          "seeds": 3
+        }
+      },
+      "diagnostics": {
+        "zero_action_regret_degrees": 4.088648568644326,
+        "random_action_regret_degrees": 4.071239836332936,
+        "contact_retained_fraction": 0.6770833333333334,
+        "physical_cost": "Target angular error in degrees + 45-degree penalty for loss of retention",
+        "candidates_per_grasp": 32,
+        "grasps": 6,
+        "repeats": 3,
+        "mean_replay_cost_std_degrees": 0.1505975662620689,
+        "initial_state_replay_p95_degrees": 0.8632014393806458,
+        "retained_fraction": 1.0
+      }
+    },
+    "control": {
+      "success_rate": {
+        "raw": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.02,
+          "seed_std": 0.02,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.04666666666666666,
+          "seed_std": 0.06429100507328636,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        }
+      },
+      "final_orientation_error_degrees": {
+        "raw": {
+          "mean": 36.655708248649695,
+          "seed_std": 2.2810047084300784,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 32.61243858475117,
+          "seed_std": 2.714631208813959,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 31.68077811616229,
+          "seed_std": 2.1795459294897217,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 22.755378691892904,
+          "seed_std": 5.749460171472648,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 20.928145229023453,
+          "seed_std": 2.8509469796905194,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 41.48999204850393,
+          "seed_std": 11.437867565198939,
+          "seeds": 3
+        }
+      },
+      "drop_rate": {
+        "raw": {
+          "mean": 0.02,
+          "seed_std": 0.02,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.02,
+          "seed_std": 0.02,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.013333333333333334,
+          "seed_std": 0.023094010767585032,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.02,
+          "seed_std": 0.02,
+          "seeds": 3
+        }
+      },
+      "diagnostics": {
+        "episodes_per_model": 50,
+        "independent_test_grasps": 6,
+        "matched_grasp_ids": [
+          22,
+          61,
+          22,
+          51,
+          26,
+          37,
+          51,
+          37,
+          37,
+          22,
+          22,
+          61,
+          51,
+          0,
+          61,
+          26,
+          26,
+          0,
+          61,
+          22,
+          26,
+          61,
+          26,
+          51,
+          37,
+          61,
+          26,
+          0,
+          0,
+          51,
+          0,
+          22,
+          51,
+          0,
+          26,
+          51,
+          61,
+          37,
+          22,
+          51,
+          0,
+          26,
+          37,
+          0,
+          37,
+          22,
+          37,
+          22,
+          0,
+          61
+        ],
+        "max_steps": 50,
+        "planner": {
+          "type": "one-step CEM",
+          "population": 64,
+          "iterations": 3,
+          "elites": 8
+        },
+        "initial_state_between_model_p95_degrees": 1.2736877799034108,
+        "noise_std_newtons": 0.0,
+        "missing_link_probability": 0.0,
+        "physical_retention": "Object center remains within 0.10 m of its initial in-hand position throughout control; finger-contact changes are scored separately"
+      }
+    },
+    "generalization-size": {
+      "success_rate": {
+        "raw": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.05333333333333334,
+          "seed_std": 0.09237604307034013,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        }
+      },
+      "final_orientation_error_degrees": {
+        "raw": {
+          "mean": 32.08354163152156,
+          "seed_std": 2.865139189340869,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 21.044483487164925,
+          "seed_std": 2.092081065206504,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 26.13196805454358,
+          "seed_std": 0.9143442488101929,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 17.58004296944569,
+          "seed_std": 3.9828027045893406,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 19.34379371593911,
+          "seed_std": 1.6717137359073473,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 34.04393759216463,
+          "seed_std": 4.654160934900909,
+          "seeds": 3
+        }
+      },
+      "drop_rate": {
+        "raw": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        }
+      },
+      "diagnostics": {
+        "episodes_per_model": 50,
+        "independent_test_grasps": 4,
+        "matched_grasp_ids": [
+          51,
+          51,
+          26,
+          37,
+          0,
+          51,
+          37,
+          26,
+          51,
+          26,
+          26,
+          51,
+          0,
+          37,
+          51,
+          0,
+          37,
+          0,
+          26,
+          51,
+          37,
+          26,
+          0,
+          37,
+          26,
+          26,
+          37,
+          37,
+          0,
+          0,
+          0,
+          51,
+          0,
+          0,
+          0,
+          0,
+          51,
+          51,
+          26,
+          37,
+          37,
+          37,
+          26,
+          37,
+          51,
+          26,
+          26,
+          51,
+          0,
+          26
+        ],
+        "max_steps": 50,
+        "planner": {
+          "type": "one-step CEM",
+          "population": 64,
+          "iterations": 3,
+          "elites": 8
+        },
+        "initial_state_between_model_p95_degrees": 1.8551563441753385,
+        "noise_std_newtons": 0.0,
+        "missing_link_probability": 0.0,
+        "physical_retention": "Object center remains within 0.10 m of its initial in-hand position throughout control; finger-contact changes are scored separately"
+      }
+    },
+    "generalization-friction": {
+      "success_rate": {
+        "raw": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.02666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.05333333333333334,
+          "seed_std": 0.06110100926607786,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        }
+      },
+      "final_orientation_error_degrees": {
+        "raw": {
+          "mean": 36.39551809259073,
+          "seed_std": 4.848351179130522,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 37.869147000676385,
+          "seed_std": 5.056514792976609,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 32.93750699630009,
+          "seed_std": 7.723125171698327,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 24.61440822504892,
+          "seed_std": 5.996442529542646,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 23.22837369912251,
+          "seed_std": 4.019804331837489,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 50.467873387400516,
+          "seed_std": 15.75763475224555,
+          "seeds": 3
+        }
+      },
+      "drop_rate": {
+        "raw": {
+          "mean": 0.03333333333333333,
+          "seed_std": 0.02309401076758503,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.02666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.013333333333333334,
+          "seed_std": 0.023094010767585032,
+          "seeds": 3
+        }
+      },
+      "diagnostics": {
+        "episodes_per_model": 50,
+        "independent_test_grasps": 3,
+        "matched_grasp_ids": [
+          37,
+          61,
+          37,
+          37,
+          61,
+          0,
+          37,
+          0,
+          0,
+          37,
+          37,
+          61,
+          37,
+          0,
+          61,
+          61,
+          61,
+          0,
+          61,
+          37,
+          61,
+          61,
+          61,
+          37,
+          0,
+          61,
+          61,
+          0,
+          0,
+          37,
+          0,
+          37,
+          37,
+          0,
+          61,
+          37,
+          61,
+          0,
+          37,
+          37,
+          0,
+          61,
+          0,
+          0,
+          0,
+          37,
+          0,
+          37,
+          0,
+          61
+        ],
+        "max_steps": 50,
+        "planner": {
+          "type": "one-step CEM",
+          "population": 64,
+          "iterations": 3,
+          "elites": 8
+        },
+        "initial_state_between_model_p95_degrees": 2.916883945465088,
+        "noise_std_newtons": 0.0,
+        "missing_link_probability": 0.0,
+        "physical_retention": "Object center remains within 0.10 m of its initial in-hand position throughout control; finger-contact changes are scored separately"
+      }
+    },
+    "generalization-noise": {
+      "success_rate": {
+        "raw": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.06,
+          "seed_std": 0.034641016151377546,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        }
+      },
+      "final_orientation_error_degrees": {
+        "raw": {
+          "mean": 66.84081895580732,
+          "seed_std": 6.378957587306733,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 33.188368085718714,
+          "seed_std": 3.806300680194777,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 37.546726087388016,
+          "seed_std": 2.3537927799245657,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 24.52453020279968,
+          "seed_std": 2.9730741848409767,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 19.584349484262443,
+          "seed_std": 2.272385109529731,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 46.99943746187905,
+          "seed_std": 8.380672123462288,
+          "seeds": 3
+        }
+      },
+      "drop_rate": {
+        "raw": {
+          "mean": 0.06,
+          "seed_std": 0.034641016151377546,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.02666666666666667,
+          "seed_std": 0.030550504633038933,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.013333333333333334,
+          "seed_std": 0.023094010767585032,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.04,
+          "seed_std": 0.02,
+          "seeds": 3
+        }
+      },
+      "diagnostics": {
+        "episodes_per_model": 50,
+        "independent_test_grasps": 6,
+        "matched_grasp_ids": [
+          22,
+          61,
+          22,
+          51,
+          26,
+          37,
+          51,
+          37,
+          37,
+          22,
+          22,
+          61,
+          51,
+          0,
+          61,
+          26,
+          26,
+          0,
+          61,
+          22,
+          26,
+          61,
+          26,
+          51,
+          37,
+          61,
+          26,
+          0,
+          0,
+          51,
+          0,
+          22,
+          51,
+          0,
+          26,
+          51,
+          61,
+          37,
+          22,
+          51,
+          0,
+          26,
+          37,
+          0,
+          37,
+          22,
+          37,
+          22,
+          0,
+          61
+        ],
+        "max_steps": 50,
+        "planner": {
+          "type": "one-step CEM",
+          "population": 64,
+          "iterations": 3,
+          "elites": 8
+        },
+        "initial_state_between_model_p95_degrees": 1.1244576692581165,
+        "noise_std_newtons": 0.05,
+        "missing_link_probability": 0.0,
+        "physical_retention": "Object center remains within 0.10 m of its initial in-hand position throughout control; finger-contact changes are scored separately"
+      }
+    },
+    "generalization-missing": {
+      "success_rate": {
+        "raw": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.02666666666666667,
+          "seed_std": 0.030550504633038933,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.06,
+          "seed_std": 0.08717797887081348,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.013333333333333334,
+          "seed_std": 0.023094010767585032,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        }
+      },
+      "final_orientation_error_degrees": {
+        "raw": {
+          "mean": 32.720812548951024,
+          "seed_std": 0.5609781537182715,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 31.816318278971995,
+          "seed_std": 1.9096664866047188,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 29.357602260828276,
+          "seed_std": 1.5059934444520855,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 20.306048475399365,
+          "seed_std": 4.485248980354375,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 19.85440494957402,
+          "seed_std": 3.0383898943163272,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 40.36109747048163,
+          "seed_std": 8.277884537441125,
+          "seeds": 3
+        }
+      },
+      "drop_rate": {
+        "raw": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.02,
+          "seed_std": 0.02,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.013333333333333334,
+          "seed_std": 0.023094010767585032,
+          "seeds": 3
+        }
+      },
+      "diagnostics": {
+        "episodes_per_model": 50,
+        "independent_test_grasps": 6,
+        "matched_grasp_ids": [
+          22,
+          61,
+          22,
+          51,
+          26,
+          37,
+          51,
+          37,
+          37,
+          22,
+          22,
+          61,
+          51,
+          0,
+          61,
+          26,
+          26,
+          0,
+          61,
+          22,
+          26,
+          61,
+          26,
+          51,
+          37,
+          61,
+          26,
+          0,
+          0,
+          51,
+          0,
+          22,
+          51,
+          0,
+          26,
+          51,
+          61,
+          37,
+          22,
+          51,
+          0,
+          26,
+          37,
+          0,
+          37,
+          22,
+          37,
+          22,
+          0,
+          61
+        ],
+        "max_steps": 50,
+        "planner": {
+          "type": "one-step CEM",
+          "population": 64,
+          "iterations": 3,
+          "elites": 8
+        },
+        "initial_state_between_model_p95_degrees": 1.1149283111095427,
+        "noise_std_newtons": 0.0,
+        "missing_link_probability": 0.25,
+        "physical_retention": "Object center remains within 0.10 m of its initial in-hand position throughout control; finger-contact changes are scored separately"
+      }
+    },
+    "ranking-supervised-goal": {
+      "action_ranking_spearman": {
+        "raw": {
+          "mean": 0.2226295210166178,
+          "seed_std": 0.02302448052332443,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.2803437601824698,
+          "seed_std": 0.06640943143330764,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.23435972629521015,
+          "seed_std": 0.018171061819214216,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.23387096774193547,
+          "seed_std": 0.007309197874737412,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.17629928315412188,
+          "seed_std": 0.06374700103761184,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": -0.0672246660149886,
+          "seed_std": 0.2309278242557041,
+          "seeds": 3
+        }
+      },
+      "best_action_regret_degrees": {
+        "raw": {
+          "mean": 3.1306187090223117,
+          "seed_std": 0.13036641753108463,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 3.841242984522818,
+          "seed_std": 0.19701307799622536,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 2.6242328999121085,
+          "seed_std": 0.3987097261947041,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 3.1548732020682615,
+          "seed_std": 0.3625748023224318,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 3.517433214058841,
+          "seed_std": 0.3854576214248192,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 4.851649642368456,
+          "seed_std": 0.7503976322445073,
+          "seeds": 3
+        }
+      },
+      "contact_retention_accuracy": {
+        "raw": {
+          "mean": 0.6527777777777778,
+          "seed_std": 0.007955860581520565,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.7100694444444445,
+          "seed_std": 0.06615471834464465,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.6822916666666666,
+          "seed_std": 0.01877891289304162,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.6736111111111112,
+          "seed_std": 0.015911721163041116,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.6875,
+          "seed_std": 0.044500019506862123,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.6527777777777778,
+          "seed_std": 0.012028130608117162,
+          "seeds": 3
+        }
+      },
+      "diagnostics": {
+        "zero_action_regret_degrees": 4.088648568644326,
+        "random_action_regret_degrees": 4.071239836332936,
+        "contact_retained_fraction": 0.6770833333333334,
+        "physical_cost": "Target angular error in degrees + 45-degree penalty for loss of retention",
+        "candidates_per_grasp": 32,
+        "grasps": 6,
+        "repeats": 3,
+        "mean_replay_cost_std_degrees": 0.1505975662620689,
+        "initial_state_replay_p95_degrees": 0.8632014393806458,
+        "retained_fraction": 1.0
+      }
+    },
+    "control-supervised-goal": {
+      "success_rate": {
+        "raw": {
+          "mean": 0.02666666666666667,
+          "seed_std": 0.046188021535170064,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.02,
+          "seed_std": 0.034641016151377546,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.02666666666666667,
+          "seed_std": 0.046188021535170064,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.04666666666666667,
+          "seed_std": 0.08082903768654762,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.006666666666666667,
+          "seed_std": 0.011547005383792516,
+          "seeds": 3
+        }
+      },
+      "final_orientation_error_degrees": {
+        "raw": {
+          "mean": 33.476350724679655,
+          "seed_std": 1.4609413745757318,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 29.783950456640138,
+          "seed_std": 3.7651693684693623,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 32.888693726770725,
+          "seed_std": 4.7525570509715305,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 19.68481482164853,
+          "seed_std": 1.026991977784157,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 19.182562028924107,
+          "seed_std": 2.6262661319672174,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 41.55447279710642,
+          "seed_std": 10.24913279764253,
+          "seeds": 3
+        }
+      },
+      "drop_rate": {
+        "raw": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "random": {
+          "mean": 0.04666666666666667,
+          "seed_std": 0.02309401076758503,
+          "seeds": 3
+        },
+        "ae": {
+          "mean": 0.04,
+          "seed_std": 0.04,
+          "seeds": 3
+        },
+        "mae": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa": {
+          "mean": 0.0,
+          "seed_std": 0.0,
+          "seeds": 3
+        },
+        "jepa_shuffled": {
+          "mean": 0.013333333333333334,
+          "seed_std": 0.023094010767585032,
+          "seeds": 3
+        }
+      },
+      "diagnostics": {
+        "episodes_per_model": 50,
+        "independent_test_grasps": 6,
+        "matched_grasp_ids": [
+          22,
+          61,
+          22,
+          51,
+          26,
+          37,
+          51,
+          37,
+          37,
+          22,
+          22,
+          61,
+          51,
+          0,
+          61,
+          26,
+          26,
+          0,
+          61,
+          22,
+          26,
+          61,
+          26,
+          51,
+          37,
+          61,
+          26,
+          0,
+          0,
+          51,
+          0,
+          22,
+          51,
+          0,
+          26,
+          51,
+          61,
+          37,
+          22,
+          51,
+          0,
+          26,
+          37,
+          0,
+          37,
+          22,
+          37,
+          22,
+          0,
+          61
+        ],
+        "max_steps": 50,
+        "planner": {
+          "type": "one-step CEM",
+          "population": 64,
+          "iterations": 3,
+          "elites": 8
+        },
+        "initial_state_between_model_p95_degrees": 1.3228611767292007,
+        "noise_std_newtons": 0.0,
+        "missing_link_probability": 0.0,
+        "physical_retention": "Object center remains within 0.10 m of its initial in-hand position throughout control; finger-contact changes are scored separately"
+      }
+    }
+  },
+  "jepa_control_paired_comparisons": {
+    "ae": {
+      "mean_difference": 0.006884259259259259,
+      "hierarchical_bootstrap_95_interval": [
+        0.0,
+        0.027777777777777776
+      ],
+      "seeds": 3
+    },
+    "mae": {
+      "mean_difference": -0.04177777777777778,
+      "hierarchical_bootstrap_95_interval": [
+        -0.11805555555555557,
+        0.0
+      ],
+      "seeds": 3
+    },
+    "raw": {
+      "mean_difference": 0.006884259259259259,
+      "hierarchical_bootstrap_95_interval": [
+        0.0,
+        0.027777777777777776
+      ],
+      "seeds": 3
+    },
+    "random": {
+      "mean_difference": -0.01384722222222222,
+      "hierarchical_bootstrap_95_interval": [
+        -0.04861111111111111,
+        0.020833333333333332
+      ],
+      "seeds": 3
+    },
+    "jepa_shuffled": {
+      "mean_difference": 0.006884259259259259,
+      "hierarchical_bootstrap_95_interval": [
+        0.0,
+        0.027777777777777776
+      ],
+      "seeds": 3
+    }
+  },
+  "training_compute": {
+    "raw": {
+      "mean": 12.797329827599848,
+      "seed_std": 0.40094660611287614,
+      "seeds": 3
+    },
+    "random": {
+      "mean": 12.650943552609533,
+      "seed_std": 0.41201691688019065,
+      "seeds": 3
+    },
+    "ae": {
+      "mean": 16.03950629973163,
+      "seed_std": 0.546356841038126,
+      "seeds": 3
+    },
+    "mae": {
+      "mean": 16.6221584197289,
+      "seed_std": 0.7285993867975069,
+      "seeds": 3
+    },
+    "jepa": {
+      "mean": 18.400537776372705,
+      "seed_std": 0.6783758921768813,
+      "seeds": 3
+    },
+    "jepa_shuffled": {
+      "mean": 13.308551892017325,
+      "seed_std": 0.7199597300329381,
+      "seeds": 3
+    }
+  },
+  "orientation_probe": {
+    "raw": {
+      "mean": 22.456361569259997,
+      "seed_std": 0.0,
+      "seeds": 3
+    },
+    "random": {
+      "mean": 21.327581310670478,
+      "seed_std": 1.3298595884859734,
+      "seeds": 3
+    },
+    "ae": {
+      "mean": 20.140163704455258,
+      "seed_std": 0.8407958592118252,
+      "seeds": 3
+    },
+    "mae": {
+      "mean": 19.015297845007485,
+      "seed_std": 1.0369054872522725,
+      "seeds": 3
+    },
+    "jepa": {
+      "mean": 16.7929342487819,
+      "seed_std": 1.3951001900047855,
+      "seeds": 3
+    },
+    "jepa_shuffled": {
+      "mean": 16.7929342487819,
+      "seed_std": 1.3951001900047855,
+      "seeds": 3
+    }
+  },
+  "dataset": {
+    "passed": true,
+    "transitions": 28000,
+    "shape": [
+      10,
+      16,
+      3
+    ],
+    "split_counts": {
+      "train": 20000,
+      "validation": 4000,
+      "test": 4000
+    },
+    "independent_grasps": {
+      "train": 46,
+      "validation": 10,
+      "test": 11
+    },
+    "history_alignment": true,
+    "finite": true,
+    "bounded_actions": true,
+    "sha256": "27e3e06725d5a88db03de823e34112e668c18ffc17286c942c0758cfb6ab1e53",
+    "force_abs_percentiles_N": [
+      0.29382190108299255,
+      1.8573640227317765,
+      14.705446243286133
+    ]
+  },
+  "limitations": [
+    "Coarse 16-link resultant force observations, not calibrated Xela taxels.",
+    "Six independent nominal test grasps with repeated planner seeds; only three training seeds.",
+    "Counterfactual replay noise is measured; PhysX caches are not restored bitwise. Initial-pose replay differences reach about 3 degrees at the 95th percentile in the friction condition.",
+    "Size and friction tests require their own valid tactile goals, with only four and three common held-out grasps.",
+    "Learning budgets exclude shared stable-reset and tactile-goal-reference calibration.",
+    "Smaller data budgets select whole episodes; each selected 50-step episode additionally supplies ten real warmup force frames.",
+    "Primary control is unsupervised tactile-goal matching; supervised goal-cost results are a separate ablation."
+  ]
+}

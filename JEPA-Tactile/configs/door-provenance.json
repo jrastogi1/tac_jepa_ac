@@ -1,0 +1,35 @@
+{
+  "paper": "https://arxiv.org/html/2401.12496v2",
+  "video": "https://lee-kangwon.github.io/dextouch/videos/training_opening.mp4",
+  "published": {
+    "handle_threshold_degrees": 60,
+    "door_threshold_degrees": 50,
+    "random_horizontal_half_range_m": 0.55,
+    "random_vertical_half_range_m": 0.2,
+    "random_yaw": false,
+    "robot_actions": 22,
+    "control_hz": 10
+  },
+  "inferred": [
+    "Geometry/dimensions/mounting height",
+    "Door and handle masses",
+    "Spring/damping/friction",
+    "Latch constraint and re-engagement",
+    "Initial robot pose",
+    "Reward weights and timeout"
+  ],
+  "asset_parameters": {
+    "door_width": 0.68,
+    "door_height": 0.9,
+    "door_thickness": 0.035,
+    "frame_width": 0.04,
+    "handle_height": 0.4,
+    "handle_edge_inset": 0.12,
+    "door_mass": 2.5,
+    "handle_mass": 0.12,
+    "door_max_angle": 1.9198621771937625,
+    "handle_max_angle": 1.4835298641951802
+  },
+  "asset_sha256": "59fed4b295f5989c501fe1892af502749bea670a4037599ce2ae0190f285a0c2",
+  "geometry": "Closed SDF meshes for frame, leaf and concave lever; exact author assets unavailable"
+}

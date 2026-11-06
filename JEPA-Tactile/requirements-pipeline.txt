@@ -1,0 +1,5 @@
+# Add to the existing encoder environment, or install the two small additions
+# with --no-deps in the existing simulator runtime. Do not replace its torch.
+timm==1.0.15
+huggingface_hub==2.3.0
+safetensors==0.5.3

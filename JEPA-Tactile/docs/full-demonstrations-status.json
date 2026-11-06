@@ -1,0 +1,459 @@
+{
+  "date": "2026-11-04",
+  "target_successful_episodes": 50,
+  "cpu_contract_checks": "passed",
+  "successful_new_demonstrations_verified": 0,
+  "bc_task_training_completed": false,
+  "dagger_completed": false,
+  "jobs": {
+    "8155788": "completed: 180 steps, 0 successful episodes",
+    "8155803": "canceled after first smoke failed",
+    "8155857": "completed: 32 steps, 0 successful episodes",
+    "8155905": "completed: 400 steps, 0 successful episodes",
+    "8155956": "completed: 400 steps, 0 successful episodes; localization timeout",
+    "8155957": "exited at smoke-success gate; collection/training/DAgger did not run"
+  },
+  "sha256": {
+    "scripts/collect_full_demonstrations.py": "3d953103d5643012b035a3a49b2dfae930af8275a5b01cdb0f8ff539881437c9",
+    "scripts/train_recurrent_bc.py": "f00866bd549ce9df0542bcfaafaea30f84f7cae15f44ec174c794b8b93736157",
+    "scripts/validate_recurrent_bc.py": "912646ea1f239d3060c154fefb9a0f8559ecc9fed8d5f3cb7e228bac701111d4",
+    "scripts/full_demonstrations_pilot.sbatch": "313f1ef7a057490435605228af64e5a558dfef11776fb955ac6612fc3c6a3412",
+    "scripts/full_demonstrations_smoke.sbatch": "fe84548eae49e61d0cb4c0624a409b75bfce46984f0ad9037caa51b365b1e85f",
+    "jepa_tactile/learning/full_teacher.py": "a8962e165904cd2ac74395f31ae7ba221dba34c903f15ef82aba382dc1d47a24",
+    "jepa_tactile/learning/recurrent_bc.py": "80facb98b82958b2bb51eb2c2823876cd64ab885cbdf75d863ebac546cc48f28",
+    "configs/full-demonstrations-pilot.json": "19eb8788d94baf177a18be2efb8f26cca55d0555694ddee1ccf5b39bce2dc0b5"
+  },
+  "completed_diagnostic_episodes": 4,
+  "failed_transitions_recorded": 1012,
+  "running_jobs": [
+    8156480
+  ],
+  "repair_runs": [
+    {
+      "job": 8156066,
+      "directory": "data/full-bc-smoke-8156066",
+      "complete": true,
+      "accepted": 0,
+      "episodes": [
+        {
+          "seed": 41000,
+          "split": "train",
+          "success": false,
+          "steps": 600,
+          "reason": "environment_end",
+          "transport_success": false,
+          "recoveries": 2,
+          "phase_counts": {
+            "localize": 350,
+            "explore": 250
+          },
+          "beta": 1.0
+        }
+      ],
+      "last_diagnostic": {
+        "episode": 0,
+        "step": 590,
+        "phase": "localize",
+        "contacts": 0,
+        "recoveries": 2,
+        "palm": [
+          0.4819283187389374,
+          -0.02371925488114357,
+          0.8773470520973206
+        ],
+        "estimate": [
+          0.5867270976501555,
+          0.012834865244486852,
+          0.7009274995864742
+        ],
+        "localize_stage": 0,
+        "object_position_diagnostic": [
+          0.5923911929130554,
+          0.009913275949656963,
+          0.7008066177368164
+        ],
+        "object_speed_diagnostic": 0.015067581087350845
+      }
+    },
+    {
+      "job": 8156119,
+      "directory": "data/full-bc-smoke-8156119",
+      "complete": true,
+      "accepted": 0,
+      "episodes": [
+        {
+          "seed": 41000,
+          "split": "train",
+          "success": false,
+          "steps": 600,
+          "reason": "environment_end",
+          "transport_success": false,
+          "recoveries": 3,
+          "phase_counts": {
+            "transport": 16,
+            "lift": 53,
+            "localize": 277,
+            "explore": 150,
+            "grasp": 104
+          },
+          "beta": 1.0
+        }
+      ],
+      "last_diagnostic": {
+        "episode": 0,
+        "step": 590,
+        "phase": "explore",
+        "contacts": 0,
+        "recoveries": 3,
+        "palm": [
+          0.5085675716400146,
+          -0.04199359193444252,
+          0.9036547541618347
+        ],
+        "estimate": null,
+        "localize_stage": 0,
+        "object_position_diagnostic": [
+          0.6215242743492126,
+          -0.08146978914737701,
+          0.700744092464447
+        ],
+        "object_speed_diagnostic": 0.0031973361037671566
+      }
+    },
+    {
+      "job": 8156193,
+      "directory": "data/full-bc-smoke-8156193",
+      "complete": true,
+      "accepted": 0,
+      "episodes": [
+        {
+          "seed": 41000,
+          "split": "train",
+          "success": false,
+          "steps": 181,
+          "reason": "recovery_limit",
+          "transport_success": false,
+          "recoveries": 1,
+          "phase_counts": {
+            "lift": 41,
+            "grasp": 19,
+            "localize": 105,
+            "explore": 16
+          },
+          "beta": 1.0
+        }
+      ],
+      "last_diagnostic": {
+        "episode": 0,
+        "step": 180,
+        "phase": "explore",
+        "contacts": 0,
+        "recoveries": 1,
+        "palm": [
+          0.5735834836959839,
+          -0.03550484776496887,
+          0.8503259420394897
+        ],
+        "estimate": null,
+        "localize_stage": 0,
+        "object_position_diagnostic": [
+          0.5726471543312073,
+          -0.011046064086258411,
+          0.7078278064727783
+        ],
+        "object_speed_diagnostic": 0.15643595159053802
+      }
+    },
+    {
+      "job": 8156245,
+      "directory": "data/full-bc-smoke-8156245",
+      "complete": true,
+      "accepted": 0,
+      "episodes": [
+        {
+          "seed": 41000,
+          "split": "train",
+          "success": false,
+          "steps": 190,
+          "reason": "recovery_limit",
+          "transport_success": false,
+          "recoveries": 1,
+          "phase_counts": {
+            "grasp": 30,
+            "localize": 120,
+            "explore": 24,
+            "lift": 16
+          },
+          "beta": 1.0
+        }
+      ],
+      "last_diagnostic": {
+        "episode": 0,
+        "step": 180,
+        "phase": "lift",
+        "contacts": 22,
+        "recoveries": 0,
+        "palm": [
+          0.5718399882316589,
+          -0.04036989063024521,
+          0.7907459139823914
+        ],
+        "estimate": [
+          0.5992317216671235,
+          0.015756477491083613,
+          0.7009274995864742
+        ],
+        "localize_stage": 2,
+        "contact_fingers": [
+          0
+        ],
+        "arm_tracking_error": [
+          1.9937753677368164e-05,
+          -0.022862672805786133,
+          -0.028774380683898926,
+          -0.0014843642711639404,
+          -0.0004094839096069336,
+          0.003070354461669922
+        ],
+        "object_position_diagnostic": [
+          0.5986825823783875,
+          0.012747127562761307,
+          0.7671194672584534
+        ],
+        "object_speed_diagnostic": 0.11546176671981812
+      }
+    },
+    {
+      "job": 8156349,
+      "directory": "data/full-bc-smoke-8156349",
+      "complete": true,
+      "accepted": 0,
+      "episodes": [
+        {
+          "seed": 41000,
+          "split": "train",
+          "success": false,
+          "steps": 600,
+          "reason": "environment_end",
+          "transport_success": true,
+          "recoveries": 0,
+          "phase_counts": {
+            "place": 26,
+            "grasp": 30,
+            "localize": 120,
+            "explore": 23,
+            "transport": 46,
+            "release": 330,
+            "lift": 25
+          },
+          "beta": 1.0
+        }
+      ],
+      "last_diagnostic": {
+        "episode": 0,
+        "step": 590,
+        "phase": "release",
+        "contacts": 28,
+        "recoveries": 0,
+        "palm": [
+          0.5729391574859619,
+          -0.27453601360321045,
+          0.7613522410392761
+        ],
+        "estimate": [
+          0.5992317216671235,
+          0.015756477491083613,
+          0.7009274995864742
+        ],
+        "localize_stage": 2,
+        "contact_fingers": [
+          0
+        ],
+        "arm_tracking_error": [
+          9.119510650634766e-06,
+          -0.03502678871154785,
+          -0.02610909938812256,
+          -0.0018943548202514648,
+          -0.0005962252616882324,
+          0.0007458925247192383
+        ],
+        "object_position_diagnostic": [
+          0.5974511504173279,
+          -0.22252507507801056,
+          0.7276173233985901
+        ],
+        "object_speed_diagnostic": 0.038949478417634964
+      }
+    },
+    {
+      "job": 8156374,
+      "directory": "data/full-bc-smoke-8156374",
+      "complete": true,
+      "accepted": 0,
+      "episodes": [
+        {
+          "seed": 41000,
+          "split": "train",
+          "success": false,
+          "steps": 600,
+          "reason": "environment_end",
+          "transport_success": true,
+          "recoveries": 0,
+          "phase_counts": {
+            "place": 26,
+            "release": 13,
+            "localize": 120,
+            "explore": 23,
+            "retract": 298,
+            "grasp": 30,
+            "transport": 46,
+            "withdraw": 19,
+            "lift": 25
+          },
+          "beta": 1.0
+        }
+      ],
+      "last_diagnostic": {
+        "episode": 0,
+        "step": 590,
+        "phase": "retract",
+        "contacts": 30,
+        "recoveries": 0,
+        "palm": [
+          0.5736081004142761,
+          -0.37660735845565796,
+          0.8730043172836304
+        ],
+        "estimate": [
+          0.5992317216671235,
+          0.015756477491083613,
+          0.7009274995864742
+        ],
+        "localize_stage": 2,
+        "contact_fingers": [
+          0
+        ],
+        "arm_tracking_error": [
+          2.1457672119140625e-05,
+          -0.04262387752532959,
+          -0.026697635650634766,
+          -0.001901388168334961,
+          6.604194641113281e-05,
+          0.0031731128692626953
+        ],
+        "object_position_diagnostic": [
+          0.6055787801742554,
+          -0.3224436044692993,
+          0.8579111695289612
+        ],
+        "object_speed_diagnostic": 0.053201403468847275
+      }
+    },
+    {
+      "job": 8156411,
+      "directory": "data/full-bc-smoke-8156411",
+      "complete": true,
+      "accepted": 0,
+      "episodes": [
+        {
+          "seed": 41000,
+          "split": "train",
+          "success": false,
+          "steps": 600,
+          "reason": "environment_end",
+          "transport_success": true,
+          "recoveries": 0,
+          "phase_counts": {
+            "release": 13,
+            "place": 26,
+            "lift": 25,
+            "grasp": 30,
+            "localize": 120,
+            "explore": 23,
+            "withdraw": 23,
+            "retract": 294,
+            "transport": 46
+          },
+          "beta": 1.0
+        }
+      ],
+      "last_diagnostic": {
+        "episode": 0,
+        "step": 590,
+        "phase": "retract",
+        "contacts": 25,
+        "recoveries": 0,
+        "palm": [
+          0.45360812544822693,
+          -0.2766045331954956,
+          0.8729992508888245
+        ],
+        "estimate": [
+          0.5992317216671235,
+          0.015756477491083613,
+          0.7009274995864742
+        ],
+        "localize_stage": 2,
+        "contact_fingers": [
+          0
+        ],
+        "arm_tracking_error": [
+          -1.1444091796875e-05,
+          -0.02587270736694336,
+          -0.021136999130249023,
+          -0.0007014274597167969,
+          6.508827209472656e-05,
+          0.0017800331115722656
+        ],
+        "object_position_diagnostic": [
+          0.48042869567871094,
+          -0.20633453130722046,
+          0.8455203771591187
+        ],
+        "object_speed_diagnostic": 0.05598688870668411
+      }
+    },
+    {
+      "job": 8156480,
+      "directory": "data/full-bc-smoke-8156480",
+      "complete": false,
+      "last_diagnostic": {
+        "episode": 0,
+        "step": 120,
+        "phase": "localize",
+        "contacts": 22,
+        "recoveries": 0,
+        "palm": [
+          0.5709540843963623,
+          -0.037751454859972,
+          0.758510947227478
+        ],
+        "estimate": [
+          0.5992317216671235,
+          0.015756477491083613,
+          0.7009274995864742
+        ],
+        "localize_stage": 2,
+        "contact_fingers": [
+          0,
+          1
+        ],
+        "arm_tracking_error": [
+          0.014300704002380371,
+          0.06259453296661377,
+          0.052228569984436035,
+          0.019860178232192993,
+          -0.0028221607208251953,
+          -0.01366889476776123
+        ],
+        "object_position_diagnostic": [
+          0.5953936576843262,
+          0.0011516488157212734,
+          0.700874388217926
+        ],
+        "object_speed_diagnostic": 0.05898672342300415
+      }
+    }
+  ],
+  "repair_status": "Testing physical wrist unloading for released placement; initial pipeline not yet submitted"
+}

@@ -1,0 +1,156 @@
+{
+  "source": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/",
+  "assets": {
+    "Props/YCB/Axis_Aligned/061_foam_brick.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/061_foam_brick.usd",
+      "sha256": "117a5ea3afcf370730ad92a864aa89c7bca4c161753ac59d2eea13eb603e550d",
+      "bytes": 464249
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/061_foam_brick_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/061_foam_brick_COLOR.png",
+      "sha256": "c038d62fdc96a0a4ab34fde765b6e81b1a632b80cf08503e10e2f54ba8bfdf98",
+      "bytes": 6495191
+    },
+    "Props/YCB/Axis_Aligned/036_wood_block.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/036_wood_block.usd",
+      "sha256": "8d4fa24d16ed45451122fe12be24a66de7043a8a3e3be9c0ac58d197c776f525",
+      "bytes": 462608
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/036_wood_block_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/036_wood_block_COLOR.png",
+      "sha256": "d8cd6a69ad41c26da2e7608d5aaf8bbf1970fe02933dbe45182d692b1e690990",
+      "bytes": 14005254
+    },
+    "Props/YCB/Axis_Aligned/025_mug.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/025_mug.usd",
+      "sha256": "923c7034200de93a233ea3a223e90e032336342ec6974c47223cefa1ed8d88c3",
+      "bytes": 556368
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/025_mug_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/025_mug_COLOR.png",
+      "sha256": "c0cd34ec9a0eb023173e0a8adbaa3e24dc9129780592e134adbc811e08a20a9f",
+      "bytes": 8282618
+    },
+    "Props/YCB/Axis_Aligned/021_bleach_cleanser.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/021_bleach_cleanser.usd",
+      "sha256": "46e71250bb9574c7b3cad9a99864a78d6b59931365dfad26c90428629b5860a7",
+      "bytes": 457749
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/021_bleach_cleanser_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/021_bleach_cleanser_COLOR.png",
+      "sha256": "c83c683196429aff67497514bfedd732d4bed4abdfe5ae22daf2ef5fbf3076d5",
+      "bytes": 12843013
+    },
+    "Props/YCB/Axis_Aligned/019_pitcher_base.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/019_pitcher_base.usd",
+      "sha256": "369dff6efbbdadc86703e478dedd8cfe2467cefacb25bd69f8f8b7826eba753f",
+      "bytes": 467001
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/019_pitcher_base_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/019_pitcher_base_COLOR.png",
+      "sha256": "34ed9da0e4bebd59691e9a9b263792e7ecf01656e626aaa2e700e18cb6019db7",
+      "bytes": 7645626
+    },
+    "Props/YCB/Axis_Aligned/010_potted_meat_can.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/010_potted_meat_can.usd",
+      "sha256": "50472367ec0e026b2fb0372da279ef6f6f354225c4eb84a76fad307f132d8ada",
+      "bytes": 464493
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/010_potted_meat_can_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/010_potted_meat_can_COLOR.png",
+      "sha256": "543eeb94ba7f6ad15c9f6eff3dbb5f4b947415f5258e001ef94eef8994f9407e",
+      "bytes": 11030261
+    },
+    "Props/YCB/Axis_Aligned/008_pudding_box.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/008_pudding_box.usd",
+      "sha256": "e833edb71290afc24a4bea5ffc06714b5b07b26242d315dd796c001e6ea7b9b2",
+      "bytes": 460744
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/008_pudding_box_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/008_pudding_box_COLOR.png",
+      "sha256": "19bbe4971d72cb11c36ea74a924224f6cae7e0da08b4d50bf9b438ff3c31143d",
+      "bytes": 11774885
+    },
+    "Props/YCB/Axis_Aligned/007_tuna_fish_can.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/007_tuna_fish_can.usd",
+      "sha256": "da22c2bec9851089ef8d3047515e2b36e22d685290c5ec6f319206f338c4a90b",
+      "bytes": 458117
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/007_tuna_fish_can_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/007_tuna_fish_can_COLOR.png",
+      "sha256": "b3ee1e690cfc825e22fd998a6c844607043e02fe36650206066555526f55ca37",
+      "bytes": 10319795
+    },
+    "Props/YCB/Axis_Aligned/006_mustard_bottle.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/006_mustard_bottle.usd",
+      "sha256": "cf833351d1a4ad5c3a1861536cb2192f4a5cf12e6cf80bd08609be2f0aec7a48",
+      "bytes": 458920
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/006_mustard_bottle_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/006_mustard_bottle_COLOR.png",
+      "sha256": "f9fac6799af122d8457651ac8a9d3df779547f467920023ae8e30714c8fae582",
+      "bytes": 13059413
+    },
+    "Props/YCB/Axis_Aligned/005_tomato_soup_can.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/005_tomato_soup_can.usd",
+      "sha256": "e16f7533402d465535042d8ddf3a8e401b4e3c1821d34c6e5cb8993e13d5381e",
+      "bytes": 467128
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/005_tomato_soup_can_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/005_tomato_soup_can_COLOR.png",
+      "sha256": "c6e19d89d60c65f702ed789742e488bc15125db3ee2c4bcbb6a7e3c433a3abf1",
+      "bytes": 12416459
+    },
+    "Props/YCB/Axis_Aligned/004_sugar_box.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/004_sugar_box.usd",
+      "sha256": "abbf30b1b20585ba36f677c744a4dd7500d84b6fa77e5bd720e9e56bcc0e5201",
+      "bytes": 459153
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/004_sugar_box_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/004_sugar_box_COLOR.png",
+      "sha256": "28b350366d308d139f2259c5c1e4f1b5fa11d16396b36cee77fd476cfa2e1558",
+      "bytes": 15511838
+    },
+    "Props/YCB/Axis_Aligned/002_master_chef_can.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/002_master_chef_can.usd",
+      "sha256": "f5bd7d98fb23d777b0aa4710bcc93d3077b8e06cefaafe5863b11eb23f2c4175",
+      "bytes": 628309
+    },
+    "Props/YCB/Axis_Aligned/Materials/Textures/002_master_chef_can_COLOR.png": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned/Materials/Textures/002_master_chef_can_COLOR.png",
+      "sha256": "15501e1de0c3aa45443710d248368bba3a259c5e23c45fae936fabe01dae3651",
+      "bytes": 13635419
+    },
+    "Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd",
+      "sha256": "f0d454d8f42b518a7cd378adf0a43b45e9222ea60dc14d703192b7f5eda2f1b0",
+      "bytes": 10533
+    },
+    "Robots/UniversalRobots/ur5e/ur5e.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/UniversalRobots/ur5e/ur5e.usd",
+      "sha256": "d7a290e94f3de151fdf660007f6a53448cbda8cf558d83fd04a91c00eda5bbc7",
+      "bytes": 4830
+    },
+    "Robots/UniversalRobots/ur5e/configuration/ur5e_sensor.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/UniversalRobots/ur5e/configuration/ur5e_sensor.usd",
+      "sha256": "3d589a64b5a80d8fe923fd29ca1cba8c9c37468e026ef7f39f37913797c78dfe",
+      "bytes": 602
+    },
+    "Robots/UniversalRobots/ur5e/configuration/ur5e_physics.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/UniversalRobots/ur5e/configuration/ur5e_physics.usd",
+      "sha256": "4d1a1045809d2d2abd9f0dc88922a7bbcfc84b731f96baf986d0959546fd054b",
+      "bytes": 6197
+    },
+    "Robots/UniversalRobots/ur5e/configuration/ur5e_base.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/UniversalRobots/ur5e/configuration/ur5e_base.usd",
+      "sha256": "12347912499e3ead2c0fa1ba782dee8b87fa9255397baeba94d99480b01e3ea8",
+      "bytes": 6422847
+    },
+    "Robots/UniversalRobots/ur5e/configuration/ur5e_robot_schema.usd": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/UniversalRobots/ur5e/configuration/ur5e_robot_schema.usd",
+      "sha256": "1bee266ccaa15fc78bfca1ecd5aa740e1823ad8731000746124d93920287c226",
+      "bytes": 2268
+    }
+  },
+  "note": "Original NVIDIA assets; consult upstream asset licenses before redistribution. Unused Robotiq variant omitted."
+}

@@ -1,0 +1,46 @@
+{
+  "original-jepa-episode-0": {
+    "decoded_frames": 74,
+    "duration_seconds": 9.87,
+    "resolution": [
+      960,
+      720
+    ],
+    "bytes": 8787251,
+    "success": false,
+    "final_error_degrees": 71.76636867530999
+  },
+  "original-jepa-episode-1": {
+    "decoded_frames": 74,
+    "duration_seconds": 9.87,
+    "resolution": [
+      960,
+      720
+    ],
+    "bytes": 8755750,
+    "success": true,
+    "final_error_degrees": 3.1145627470183572
+  },
+  "action-jepa-episode-0": {
+    "decoded_frames": 74,
+    "duration_seconds": 9.87,
+    "resolution": [
+      960,
+      720
+    ],
+    "bytes": 8770840,
+    "success": false,
+    "final_error_degrees": 69.44440964373811
+  },
+  "action-jepa-episode-1": {
+    "decoded_frames": 74,
+    "duration_seconds": 9.87,
+    "resolution": [
+      960,
+      720
+    ],
+    "bytes": 8753306,
+    "success": true,
+    "final_error_degrees": 2.65050123622759
+  }
+}
