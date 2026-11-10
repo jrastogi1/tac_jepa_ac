@@ -7,3 +7,12 @@ runs/**
 tactile_jepa_outputs/**
 IsaacGym_Preview_TacSL_Package/
 predictor_data/
+
+# rl_games / pipeline outputs inside the submodule checkout (its own .gitignore
+# also lists runs/; the superproject never tracks files under a submodule anyway)
+manifeel-isaacgymenvs/runs/
+
+# Videos are ignored everywhere EXCEPT the curated demo clips in demo_videos/,
+# which we DO want committed (videos.sbatch copies tiled.mp4 there when COPY_DEMOS=1).
+*.mp4
+!demo_videos/*.mp4
