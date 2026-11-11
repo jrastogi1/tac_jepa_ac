@@ -138,5 +138,9 @@ Gym/PyTorch GPU tensor interoperability on an RTX 3070. See
 [`jai-runtime-validation.json`](jai-runtime-validation.json) for exact versions,
 source pins, test scope, and the status of Jai's native Xela task test.
 
-The older JEPA Isaac Lab scenes are still unported. This validation does not
-establish that those scenes run, or reproduce their previous policy results.
+A native fixed-wrist reorientation adapter now supports frozen PPO+JEPA
+evaluation. Its held-out success was 5/132 (3.8%); matched validation was
+13/128 (10.2%), versus the recorded Isaac Lab 92/128 (71.9%). See
+[the evaluation report](ppo-jepa-isaacgym-evaluation.md) for protocol, checks,
+and asset-port limitations. The broader Isaac Lab training, grasp, door, valve,
+and rendering pipelines remain unported.

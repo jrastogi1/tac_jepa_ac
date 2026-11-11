@@ -1,0 +1,217 @@
+{
+  "rows": {
+    "test": {
+      "episodes": 132,
+      "independent_grasps": 11,
+      "successes": 5,
+      "success_rate": 0.03787878787878788,
+      "success_grasp_cluster_bootstrap_95": [
+        0.0,
+        0.08333333333333331
+      ],
+      "mean_error_degrees": 20.186174392700195,
+      "drop_rate": 0.022727272727272728,
+      "reset_warmup_displacement_max_m": 0.07553032040596008,
+      "reset_warmup_beyond_drop_radius": 0,
+      "goals": {
+        "15.0": {
+          "episodes": 33,
+          "successes": 2,
+          "success_rate": 0.06060606060606061,
+          "mean_error_degrees": 21.10279655456543,
+          "drop_rate": 0.09090909090909091
+        },
+        "-15.0": {
+          "episodes": 33,
+          "successes": 0,
+          "success_rate": 0.0,
+          "mean_error_degrees": 13.918197631835938,
+          "drop_rate": 0.0
+        },
+        "30.0": {
+          "episodes": 33,
+          "successes": 3,
+          "success_rate": 0.09090909090909091,
+          "mean_error_degrees": 20.58343505859375,
+          "drop_rate": 0.0
+        },
+        "-30.0": {
+          "episodes": 33,
+          "successes": 0,
+          "success_rate": 0.0,
+          "mean_error_degrees": 25.140270233154297,
+          "drop_rate": 0.0
+        }
+      }
+    },
+    "validation": {
+      "episodes": 128,
+      "independent_grasps": 10,
+      "successes": 13,
+      "success_rate": 0.1015625,
+      "success_grasp_cluster_bootstrap_95": [
+        0.0,
+        0.2125
+      ],
+      "mean_error_degrees": 22.84008026123047,
+      "drop_rate": 0.0078125,
+      "reset_warmup_displacement_max_m": 0.058787181973457336,
+      "reset_warmup_beyond_drop_radius": 0,
+      "goals": {
+        "15.0": {
+          "episodes": 32,
+          "successes": 5,
+          "success_rate": 0.15625,
+          "mean_error_degrees": 14.499363899230957,
+          "drop_rate": 0.0
+        },
+        "-15.0": {
+          "episodes": 32,
+          "successes": 8,
+          "success_rate": 0.25,
+          "mean_error_degrees": 15.054393768310547,
+          "drop_rate": 0.0
+        },
+        "30.0": {
+          "episodes": 32,
+          "successes": 0,
+          "success_rate": 0.0,
+          "mean_error_degrees": 32.369415283203125,
+          "drop_rate": 0.03125
+        },
+        "-30.0": {
+          "episodes": 32,
+          "successes": 0,
+          "success_rate": 0.0,
+          "mean_error_degrees": 29.437149047851562,
+          "drop_rate": 0.0
+        }
+      }
+    }
+  },
+  "checkpoint_sha256": "6ca864579b3a392e3d3585e740f49d829a9a1fc55f69d488f4600722b5077c98",
+  "actor_state_sha256": "5e2d279911aa492b14566446fdad9359270f42ac53a19d07bf971288f9d45299",
+  "actor_weights_unchanged": true,
+  "checkpoint_file_unchanged": true,
+  "bank_file_unchanged": true,
+  "restore_state_max_error": {
+    "joint_pos": 0.0,
+    "joint_vel": 0.0,
+    "object_state": 0.0
+  },
+  "coordinate_contract": {
+    "root_tensor_frame": "environment-local",
+    "identical_initial_hand_root_max_difference": 0.0
+  },
+  "asset": {
+    "source_usd": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/assets/vendor/isaac/Robots/WonikRobotics/AllegroHand/allegro_hand_instanceable.usd",
+    "source_usd_sha256": "edc12a991d080730f78da83ea6ef0363e6dc997bff5861449e582e3e336a5bc8",
+    "source_urdf_sha256": "4aefbc8d8737cdf436a27bf6375b4d40689b90097297a15e27229832cb9843e8",
+    "prepared_urdf_sha256": "da2e5cd33904fee952457ce6266f540d28b027068c947452e5b48097562fbf93",
+    "moving_joints": 16,
+    "max_joint_position_difference_m": 1.8239021334909289e-09,
+    "max_joint_rotation_matrix_difference": 1.227046487208255e-07,
+    "description": "Joint frames verified against original USD; collision convex hulls and authored mass/inertia copied from USD; automatic COM/axes resolved from hull volumes using uniform density; native Gym importer",
+    "limitation": "Automatic principal-axis inference and collision cooking differ between PhysX versions; this port does not establish bitwise physical equivalence"
+  },
+  "seconds": 16.256417226977646,
+  "settings": {
+    "seed": 1,
+    "num_envs": 128,
+    "jepa_weight": 0.1,
+    "action_scale": 0.3,
+    "decision_interval": 5,
+    "bc_data": "runs/autoresearch-v1/rotation-paths/train/counterfactuals.npz",
+    "bc_updates": 0,
+    "warm_log_std": -0.9,
+    "bc_anchor": 1.0,
+    "bc_goals": "all",
+    "bc_retained_only": false,
+    "initialization": {
+      "source": "runs/autoresearch-v1/frozen-students/anchor-iteration-550.pt",
+      "source_sha256": "52cabff0e01a894fa005783be6f65ca082765ca44191ab92dad420b9385ab2e4",
+      "source_iterations": 550,
+      "source_online_transitions": 3520000,
+      "exact_module_matches": {
+        "actor": true,
+        "critic": true,
+        "teacher": true,
+        "predictor": true
+      },
+      "optimizer": "fresh Adam",
+      "rng": "fresh declared seed"
+    },
+    "bc_data_sha256": "a4e66f4275f27e408c7bcea1d3ff6e2e7ff21adc8d2bfeb131cc11aa7b090aca",
+    "encoder": "/workspace/runs/autoresearch-v1/replication/seed-1/terminal-residual/pretraining.pt",
+    "encoder_sha256": "46d00ed8e218a93e6bd02ba6f6fc12195f26816d33b1fca72b6c4d603d0799e6",
+    "actor_inputs": [
+      "normal force history",
+      "previous executed command",
+      "explicit relative goal"
+    ],
+    "privileged_state": "Reward/training critic/evaluation only; never actor input",
+    "physics": {
+      "physics_dt": 0.008333333333333333,
+      "decimation": 4,
+      "history": 10,
+      "size": [
+        0.045,
+        0.035,
+        0.055
+      ],
+      "density": 400.0,
+      "friction": 1.0,
+      "action_scale": 0.3,
+      "goal_angle_degrees": 15.0,
+      "success_error_degrees": 5.0,
+      "max_control_steps": 50,
+      "drop_distance": 0.1,
+      "seed": 1100,
+      "observation": "10 frames of 16 object-filtered hand-link resultant XYZ contact forces; no object state or proprioception",
+      "physics_source": "Isaac Lab 2.3.2 AllegroHandEnvCfg and ALLEGRO_HAND_CFG",
+      "protocol": "Fixed wrist; asymmetric cuboid replaces stock DexCube; four absolute position synergies around a saved stable grasp"
+    }
+  },
+  "smoke": false,
+  "actor_inputs": [
+    "16-link normal-force history",
+    "previous executed action",
+    "relative goal"
+  ],
+  "limitations": "One training seed; test interval clusters by saved grasp, not repeated episodes. Initial states originated in Isaac Lab. Convex collision cooking, automatic mass-property inference and solver behavior differ in the native port. No retraining or policy selection on native test results.",
+  "selection": {
+    "original_checkpoint": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/autoresearch-v1/tactile-ppo/fork550-jepa-seed-1/best.pt",
+    "sha256": "6ca864579b3a392e3d3585e740f49d829a9a1fc55f69d488f4600722b5077c98",
+    "selected_before_native_test": true,
+    "recorded_best_validation": 0.71875,
+    "jepa_weight": 0.1,
+    "selection_scope": "best.pt under autoresearch-v1/tactile-ppo, positive JEPA auxiliary weight; tied inherited policies use fork550-jepa-seed-1",
+    "note": "The best fork checkpoint is iteration zero of the fork and inherits the 550-iteration PPO+JEPA actor; no native retraining"
+  },
+  "independent_audit": {
+    "passed": true,
+    "independent_scipy_success_and_drop_counts_match": true,
+    "correct_world_y_goal_rotations": true,
+    "matched_validation_assignments": true,
+    "max_torch_scipy_error_difference_degrees": 0.0007547743330444945,
+    "max_old_trace_action_error": 5.751848220825195e-06,
+    "old_trace_action_tolerance": 3e-05,
+    "initial_force_old_native_cosine_quantiles": [
+      0.06559240818023682,
+      0.6971269696950912,
+      0.975237101316452,
+      0.9888000339269638,
+      0.9987414479255676
+    ],
+    "initial_force_rms_old": 0.5182552933692932,
+    "initial_force_rms_native": 0.4386920928955078,
+    "all_initial_native_histories_have_force": true,
+    "interpretation": "The loaded actor reproduces old recorded actions on old observations; native rollout differences are not an actor-loading or scoring error. This does not isolate engine changes from asset-port differences."
+  },
+  "runtime_versions": {
+    "torch": "2.4.1",
+    "numpy": "1.23.3",
+    "isaacgym": "1.0rc4",
+    "gymnasium": "0.29.1"
+  }
+}
