@@ -9,12 +9,12 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--render-only",action="store_true")
 args=parser.parse_args()
 sys.path.insert(0,str(root))
-sys.path.append(str(root/".sim-site"))
 import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 from pxr import Usd,UsdGeom
 from jepa_tactile.layout import XelaLayout, SOURCE, origin
+from jepa_tactile.compat import remove_prefix
 
 layout=XelaLayout()
 source=layout.urdf
@@ -41,7 +41,7 @@ def check_mesh(src_link, src_element, dst_element, body_prim, mount, role):
     actual=np.asarray(UsdGeom.Mesh(found[0]).GetPointsAttr().Get(),dtype=float)
     transform=np.array(cache.ComputeRelativeTransform(found[0],body_prim)[0]).T
     actual=actual@transform[:3,:3].T+transform[:3,3]
-    cad_path=SOURCE/"assets/xela"/src_mesh.get("filename").removeprefix("package://xela_models/")
+    cad_path=SOURCE/"assets/xela"/remove_prefix(src_mesh.get("filename"),"package://xela_models/")
     cad=trimesh.load(cad_path,process=False)
     ref=np.asarray(cad.vertices)*np.fromstring(src_mesh.get("scale","1 1 1"),sep=" ")
     transform=mount@origin(src_element.find("origin"))

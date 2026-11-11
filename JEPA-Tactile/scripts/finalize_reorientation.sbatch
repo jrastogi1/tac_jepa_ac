@@ -10,5 +10,5 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 export MPLCONFIGDIR="/tmp/reorientation-final-${SLURM_JOB_ID}"
-.venv/bin/python scripts/audit_reorientation_budgets.py --data data/reorientation-shared-v1/transitions.npz --models runs/reorientation-v3
-.venv/bin/python scripts/summarize_reorientation.py --experiment runs/reorientation-v3
+.venv-jai/bin/python scripts/audit_reorientation_budgets.py --data data/reorientation-shared-v1/transitions.npz --models runs/reorientation-v3
+.venv-jai/bin/python scripts/summarize_reorientation.py --experiment runs/reorientation-v3

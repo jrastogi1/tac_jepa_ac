@@ -10,7 +10,7 @@
 #SBATCH --output=logs/door-check-%j.log
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the JEPA-Tactile project root}"
-.venv/bin/python scripts/validate_door_contract.py
+.venv-jai/bin/python scripts/validate_door_contract.py
 timeout 300 bash scripts/sim_python.sh scripts/validate_door_sim.py
 timeout 300 bash scripts/sim_python.sh scripts/validate_door_touch.py
 timeout 240 bash scripts/sim_python.sh scripts/run_door.py --steps 30

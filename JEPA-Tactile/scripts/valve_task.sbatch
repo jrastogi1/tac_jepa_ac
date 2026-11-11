@@ -10,7 +10,7 @@
 #SBATCH --output=logs/valve-check-%j.log
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the JEPA-Tactile project root}"
-.venv/bin/python scripts/validate_valve_contract.py
+.venv-jai/bin/python scripts/validate_valve_contract.py
 timeout 300 bash scripts/sim_python.sh scripts/validate_valve_sim.py
 timeout 300 bash scripts/sim_python.sh scripts/validate_valve_touch.py
 timeout 240 bash scripts/sim_python.sh scripts/run_valve.py --steps 30

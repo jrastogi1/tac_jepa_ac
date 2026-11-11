@@ -12,4 +12,4 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 bash scripts/sim_python.sh scripts/capture_progress_policy_rollouts.py
 bash scripts/render_python.sh scripts/render_progress_policy_rollouts.py
-.venv/bin/python scripts/render_progress_policy_rollouts.py --encode
+.venv-jai/bin/python scripts/render_progress_policy_rollouts.py --encode

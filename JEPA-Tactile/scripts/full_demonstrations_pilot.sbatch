@@ -12,7 +12,7 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 RUN="${FULL_BC_RUN:-full-bc-${SLURM_JOB_ID}}"
 if [[ -n "${FULL_BC_SMOKE:-}" ]]; then
-  .venv/bin/python - "$FULL_BC_SMOKE" <<'PYSMOKE'
+  .venv-jai/bin/python - "$FULL_BC_SMOKE" <<'PYSMOKE'
 import json,sys
 from pathlib import Path
 p=Path('data')/f'full-bc-smoke-{sys.argv[1]}'/'results.json'
@@ -22,7 +22,7 @@ PYSMOKE
 fi
 # Fifty-attempt teacher pilot, followed by independent validation collection.
 bash scripts/sim_python.sh scripts/collect_full_demonstrations.py --output "data/$RUN/train" --attempts 50 --target 40 --steps 600 --seed 41000
-.venv/bin/python - "$RUN" <<'PYGATE'
+.venv-jai/bin/python - "$RUN" <<'PYGATE'
 import json,sys
 from pathlib import Path
 path=Path('data')/sys.argv[1]/'train/results.json'
@@ -31,7 +31,7 @@ if report['accepted']<10:
     raise SystemExit(f"Teacher pilot accepted {report['accepted']}/{len(report['attempts'])}; stop and repair teacher before BC/DAgger")
 PYGATE
 bash scripts/sim_python.sh scripts/collect_full_demonstrations.py --output "data/$RUN/validation" --attempts 12 --target 10 --steps 600 --seed 51000 --split validation
-.venv/bin/python scripts/train_recurrent_bc.py --data "data/$RUN/train" "data/$RUN/validation" --output "runs/$RUN/bc"
+.venv-jai/bin/python scripts/train_recurrent_bc.py --data "data/$RUN/train" "data/$RUN/validation" --output "runs/$RUN/bc"
 bash scripts/sim_python.sh scripts/collect_full_demonstrations.py --output "data/$RUN/eval-bc" --attempts 10 --target 10 --steps 600 --seed 61000 --split test --policy "runs/$RUN/bc/bc.pt" --beta 0
 for ROUND in 1 2; do
   PREVIOUS="runs/$RUN/bc/bc.pt"
@@ -39,6 +39,6 @@ for ROUND in 1 2; do
   bash scripts/sim_python.sh scripts/collect_full_demonstrations.py --output "data/$RUN/dagger-$ROUND" --attempts 20 --target 15 --steps 600 --seed "$((71000+1000*ROUND))" --policy "$PREVIOUS" --beta .7
   SOURCES=("data/$RUN/train" "data/$RUN/validation" "data/$RUN/dagger-1")
   if [[ "$ROUND" == 2 ]]; then SOURCES+=("data/$RUN/dagger-2"); fi
-  .venv/bin/python scripts/train_recurrent_bc.py --data "${SOURCES[@]}" --output "runs/$RUN/dagger-$ROUND"
+  .venv-jai/bin/python scripts/train_recurrent_bc.py --data "${SOURCES[@]}" --output "runs/$RUN/dagger-$ROUND"
   bash scripts/sim_python.sh scripts/collect_full_demonstrations.py --output "data/$RUN/eval-dagger-$ROUND" --attempts 10 --target 10 --steps 600 --seed 61000 --split test --policy "runs/$RUN/dagger-$ROUND/bc.pt" --beta 0
 done

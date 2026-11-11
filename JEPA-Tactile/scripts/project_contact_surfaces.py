@@ -3,16 +3,17 @@ import json
 from pathlib import Path
 import sys
 root=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(root));sys.path.append(str(root/'.sim-site'))
+sys.path.insert(0,str(root))
 import numpy as np
 import trimesh
 from scipy.spatial import ConvexHull
 from jepa_tactile.layout import XelaLayout,SOURCE,origin
+from jepa_tactile.compat import remove_prefix
 layout=XelaLayout();patches={}
 for p in layout.patches:
     link=next(v for v in layout.urdf.findall('link') if v.get('name')==p.name)
     collision=link.find('collision'); mesh=collision.find('geometry/mesh')
-    source=SOURCE/'assets/xela'/mesh.get('filename').removeprefix('package://xela_models/')
+    source=SOURCE/'assets/xela'/remove_prefix(mesh.get('filename'),'package://xela_models/')
     raw=trimesh.load(source,process=False)
     vertices=raw.vertices*np.fromstring(mesh.get('scale','1 1 1'),sep=' ')
     t=p.body_from_patch@origin(collision.find('origin'))

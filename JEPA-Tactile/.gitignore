@@ -1,8 +1,8 @@
 .venv/
 .cache/
 .sim-site/
-external/
-checkpoints/
+/external
+/checkpoints
 data/
 runs/
 logs/

@@ -30,7 +30,7 @@ while True:
  if time.time()-start>2*3600:raise TimeoutError('Collection finalizer exceeded two hours')
  time.sleep(20)
 # Validate the current completed files before stopping collection.
-python=ROOT/'.venv/bin/python'
+python=ROOT/'.venv-jai/bin/python'
 def run(script,*args):
  result=subprocess.run([str(python),str(ROOT/'scripts'/script),*map(str,args)],cwd=ROOT,capture_output=True,text=True,check=True)
  print(result.stdout,flush=True);return result

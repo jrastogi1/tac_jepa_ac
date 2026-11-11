@@ -13,4 +13,4 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 bash scripts/render_python.sh scripts/render_reorientation_videos.py
-.venv/bin/python scripts/render_reorientation_videos.py --encode
+.venv-jai/bin/python scripts/render_reorientation_videos.py --encode

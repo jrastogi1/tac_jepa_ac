@@ -9,6 +9,6 @@
 #SBATCH --output=logs/data-finalize-%j.log
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from JEPA-Tactile}"
-.venv/bin/python scripts/prepare_training_dataset.py audit
-.venv/bin/python scripts/prepare_training_dataset.py fusion-view
-.venv/bin/python scripts/validate_training_data.py
+.venv-jai/bin/python scripts/prepare_training_dataset.py audit
+.venv-jai/bin/python scripts/prepare_training_dataset.py fusion-view
+.venv-jai/bin/python scripts/validate_training_data.py

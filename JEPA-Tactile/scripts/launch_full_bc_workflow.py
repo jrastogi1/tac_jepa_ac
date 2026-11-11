@@ -43,9 +43,9 @@ def main():
     sources=train+validation
     data_dependencies=[s['name'] for s in stages]
     train_command=lambda output,paths,initial=None:command([
-        '.venv/bin/python','scripts/train_recurrent_bc.py','--data',*paths,'--output',output,
+        '.venv-jai/bin/python','scripts/train_recurrent_bc.py','--data',*paths,'--output',output,
         '--epochs',300,'--updates',32,*(['--init-checkpoint',initial] if initial else [])])
-    gate=command(['.venv/bin/python','scripts/audit_full_demonstrations.py','--data',*sources,
+    gate=command(['.venv-jai/bin/python','scripts/audit_full_demonstrations.py','--data',*sources,
                   '--min-train',20,'--min-validation',4,'--output',run/'dataset-audit.json'])
     stage('bc',gate+'\n'+train_command(run/'bc',sources),data_dependencies,gpu=False,hours=1)
     previous='bc';checkpoint=run/'bc/bc.pt'
@@ -63,19 +63,19 @@ def main():
             body=collect(primary,7,5,72000+1000*new_round+100*i,policy=checkpoint,beta=beta)
             # If mixed rollouts do not produce corrections that lead to success,
             # retry with more teacher execution; retain both sets for auditing.
-            check=command(['.venv/bin/python','-c',
+            check=command(['.venv-jai/bin/python','-c',
                 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1]))["accepted"]<2 else 1)',primary/'results.json'])
             body+='\nif '+check+'; then\n  '+collect(retry,7,5,82000+1000*new_round+100*i,policy=checkpoint,beta=.95)+'\nfi'
             workers.append(stage(f'dagger-data-{new_round}-{i}',body,[previous]))
         previous=f'dagger-{new_round}';output=run/previous
-        gate=command(['.venv/bin/python','scripts/audit_full_demonstrations.py','--data',*dagger[-4:],
+        gate=command(['.venv-jai/bin/python','scripts/audit_full_demonstrations.py','--data',*dagger[-4:],
                       '--min-train',1,'--min-validation',0,'--output',run/f'{previous}-corrections-audit.json'])
         # Audit is outside the training output directory, which the trainer
         # deliberately creates exclusively to prevent accidental overwrites.
         stage(previous,gate+'\n'+train_command(output,sources+dagger,checkpoint),workers,gpu=False,hours=1)
         checkpoint=output/'bc.pt'
     final_dependencies=[s['name'] for s in stages if s['name'].startswith('eval-')]
-    stage('report',command(['.venv/bin/python','scripts/summarize_full_bc_workflow.py','--experiment',run,
+    stage('report',command(['.venv-jai/bin/python','scripts/summarize_full_bc_workflow.py','--experiment',run,
                             '--data',data]),final_dependencies,gpu=False,hours=1)
     plan=dict(experiment=a.name,config=str(a.config),target_training_episodes=40,target_validation_episodes=10,
               max_simultaneous_collection_workers=6,stages=stages)

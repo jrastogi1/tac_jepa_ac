@@ -174,7 +174,7 @@ def main():
         f"Report complete: **{report['complete']}**. Full metrics: `runs/force-jepa-v2/improvement-results.json`.", '',
         'Reproduce: `sbatch scripts/train_force_improvements.sbatch`, then submit '
         '`scripts/evaluate_force_improvements.sbatch` with an `afterok` dependency on that training job. '
-        'Regenerate this report with `.venv/bin/python scripts/summarize_force_improvements.py`.', '']
+        'Regenerate this report with `.venv-jai/bin/python scripts/summarize_force_improvements.py`.', '']
     if 'gradient_separated_followup' in report:
         lines += ['The follow-up training/evaluation command is `sbatch scripts/train_force_separated.sbatch`. '
             'Its grasp evaluation uses the resulting `runs/force-jepa-v3/world.pt` with '

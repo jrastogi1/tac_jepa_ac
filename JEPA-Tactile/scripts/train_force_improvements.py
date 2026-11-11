@@ -39,8 +39,8 @@ def main():
                     transitions=np.abs(np.diff(e['contact']))
                     weights=np.convolve(.05+np.minimum(motion/.01,10)+2*transitions,np.ones(horizon)/horizon,'valid')
                     i=int(self.rng.choice(n,p=weights/weights.sum()))
-                rows.append({k:e[k][i:i+horizon+(k!='actions')] for k in ['history','proprio','contact','actions']}|{'bounds':e['bounds']})
-            return {k:torch.as_tensor(np.stack([r[k] for r in rows]),device=device,dtype=torch.float32) for k in rows[0]}|{'domain':'force'}
+                rows.append({**{k:e[k][i:i+horizon+(k!='actions')] for k in ['history','proprio','contact','actions']},'bounds':e['bounds']})
+            return {**{k:torch.as_tensor(np.stack([r[k] for r in rows]),device=device,dtype=torch.float32) for k in rows[0]},'domain':'force'}
 
     train=EventReplay(seed=20261101).load(ROOT/'data/proposal-v1/replay','train')
     augmentation=ROOT/'data/progress-v2'

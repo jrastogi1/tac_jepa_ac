@@ -71,8 +71,8 @@ class Replay:
         rows=[]
         for _ in range(batch_size):
             e=eligible[int(self.rng.integers(len(eligible)))];i=int(self.rng.integers(len(e['actions'])-horizon+1))
-            rows.append({k:e[k][i:i+horizon+(k!='actions')]for k in ('history','proprio','contact','actions')}
-                           |{'bounds':e['bounds']})
+            rows.append({**{k:e[k][i:i+horizon+(k!='actions')]for k in ('history','proprio','contact','actions')},
+                         'bounds':e['bounds']})
         batch={k:torch.as_tensor(np.stack([r[k]for r in rows]),device=device,dtype=torch.float32)for k in rows[0]}
         batch['domain']=next(iter(domains));return batch
     def contrastive(self,batch_size,device='cpu'):
@@ -100,6 +100,6 @@ def actor_packet(obs):
 
 
 def make_episode(packets,actions,terminated,truncated,bounds,metadata):
-    return validate_episode({k:np.asarray([p[k]for p in packets],dtype=np.float32)for k in ('history','proprio','contact')}
-        |{'actions':np.asarray(actions,dtype=np.float32),'terminated':np.asarray(terminated,dtype=bool),
-          'truncated':np.asarray(truncated,dtype=bool),'bounds':np.asarray(bounds,dtype=np.float32),'metadata':metadata})
+    return validate_episode({**{k:np.asarray([p[k]for p in packets],dtype=np.float32)for k in ('history','proprio','contact')},
+        'actions':np.asarray(actions,dtype=np.float32),'terminated':np.asarray(terminated,dtype=bool),
+        'truncated':np.asarray(truncated,dtype=bool),'bounds':np.asarray(bounds,dtype=np.float32),'metadata':metadata})

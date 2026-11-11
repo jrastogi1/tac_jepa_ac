@@ -1,6 +1,7 @@
 """Render measured rollouts from the two leading JEPA progress policies."""
 import argparse,json,sys,subprocess
 from pathlib import Path
+from matplotlib import get_data_path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));OUT=ROOT/'runs/jepa-best-evaluation-rollouts'
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--encode',action='store_true');a=p.parse_args()
 if a.encode:
@@ -8,7 +9,7 @@ if a.encode:
  from PIL import Image,ImageDraw,ImageFont
  for name in ['original-jepa-episode-0','original-jepa-episode-1','action-jepa-episode-0','action-jepa-episode-1']:
   data=np.load(OUT/(name+'-poses.npz'));n=len(data['poses']);destination=OUT/(name+'.mp4');metadata=json.loads((OUT/(name+'.json')).read_text())
-  font=ImageFont.truetype(str(ROOT/'.venv/lib/python3.11/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf'),18)
+  font=ImageFont.truetype(str(Path(get_data_path())/'fonts/ttf/DejaVuSans.ttf'),18)
   for frame in range(n):
    path=OUT/(name+'-frames')/f'{frame:04d}.png';picture=Image.open(path).convert('RGB');draw=ImageDraw.Draw(picture);draw.rectangle((0,0,960,91),fill=(20,23,29))
    if name=='training-data':
@@ -29,7 +30,7 @@ try:
  import omni.replicator.core as rep
  from pxr import UsdGeom,UsdLux,Gf
  from PIL import Image,ImageDraw,ImageFont
- fontpath=ROOT/'.venv/lib/python3.11/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf'
+ fontpath=Path(get_data_path())/'fonts/ttf/DejaVuSans.ttf'
  font=ImageFont.truetype(str(fontpath),19)if fontpath.exists()else ImageFont.load_default()
  for name in ['original-jepa-episode-0','original-jepa-episode-1','action-jepa-episode-0','action-jepa-episode-1']:
   metadata=json.loads((OUT/(name+'.json')).read_text());data=np.load(OUT/(name+'-poses.npz'));poses=data['poses'];paths=data['paths'];directory=OUT/(name+'-frames');directory.mkdir(exist_ok=True)

@@ -12,4 +12,4 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 bash scripts/render_python.sh scripts/record_scripted_pick.py --name successful-can-demonstration
-.venv/bin/python scripts/record_scripted_pick.py --name successful-can-demonstration --encode
+.venv-jai/bin/python scripts/record_scripted_pick.py --name successful-can-demonstration --encode

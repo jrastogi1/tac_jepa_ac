@@ -1,5 +1,15 @@
 # JEPA-Tactile
 
+The shared dependency target on `merged-shane-jai` is Jai's
+[`requirements.txt`](../requirements.txt), using Python 3.8 and the Isaac Gym
+Preview TacSL package. See [runtime setup and migration status](docs/jai-runtime.md).
+All top-level JEPA requirement profiles now select these same versions.
+
+The Isaac Lab simulation entry points below describe the previous backend.
+They have **not** been ported to Isaac Gym and must not be treated as validated
+with the new dependencies. Earlier experiment results were produced by the
+legacy runtime recorded in `configs/dependencies.json`.
+
 CMSC848X tactile-only manipulation project. Work and caches stay in this project;
 the existing `/cmlscratch/shane10j/.venv` is not modified.
 

@@ -10,4 +10,4 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 export MPLCONFIGDIR="/tmp/action-temporal-report-${SLURM_JOB_ID}"
-.venv/bin/python scripts/summarize_action_temporal_jepa.py
+.venv-jai/bin/python scripts/summarize_action_temporal_jepa.py

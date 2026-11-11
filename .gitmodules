@@ -3,10 +3,10 @@
 	url = https://github.com/real-stanford/diffusion_policy.git
 [submodule "manifeel"]
 	path = manifeel
-	url = git@github.com:jrastogi1/manifeel.git
+	url = https://github.com/jrastogi1/manifeel.git
 [submodule "manifeel-isaacgymenvs"]
 	path = manifeel-isaacgymenvs
-	url = git@github.com:jrastogi1/manifeel-isaacgymenvs.git
+	url = https://github.com/jrastogi1/manifeel-isaacgymenvs.git
 [submodule "tactile"]
 	path = tactile
-	url = git@github.com:jrastogi1/tactile.git
+	url = https://github.com/jrastogi1/tactile.git

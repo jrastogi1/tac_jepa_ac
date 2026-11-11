@@ -17,7 +17,7 @@ for task in grasp door valve; do
     timeout 480 bash scripts/sim_python.sh scripts/pipeline.py --config "$out/config.json" --device cuda:0 evaluate --task "$task" --episodes 1 --steps 60 --seed 10000 --checkpoint "$out/world.pt" --output "$out/cem-$task"
     timeout 480 bash scripts/sim_python.sh scripts/pipeline.py --config "$out/config.json" --device cuda:0 online --task "$task" --episodes 1 --steps 24 --seed 20000 --checkpoint "$out/world.pt" --replay data/proposal-v1/replay --updates-per-step 1 --output "$out/online-$task"
 done
-python - <<'PY'
+.venv-jai/bin/python - <<'PY'
 import json
 from pathlib import Path
 p=Path('runs/force-jepa-v1/status.json')

@@ -10,6 +10,7 @@ import re
 import shutil
 from pathlib import Path
 import xml.etree.ElementTree as ET
+from .compat import remove_prefix, remove_suffix
 
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -22,7 +23,7 @@ XACRO = SOURCE / "assets/xela/urdf/xela.xacro"
 
 def arithmetic(text):
     """Only numeric arithmetic is needed for the checked-in taxel definitions."""
-    text = text.removeprefix("${").removesuffix("}")
+    text = remove_suffix(remove_prefix(text, "${"), "}")
     node = ast.parse(text, mode="eval")
     allowed = (ast.Expression, ast.Constant, ast.BinOp, ast.UnaryOp,
                ast.Add, ast.Sub, ast.Mult, ast.Div, ast.USub, ast.UAdd)
@@ -124,7 +125,7 @@ class XelaLayout:
         return result
 
     def manifest(self):
-        meshes = {SOURCE / "assets/xela" / m.get("filename").removeprefix("package://xela_models/")
+        meshes = {SOURCE / "assets/xela" / remove_prefix(m.get("filename"), "package://xela_models/")
                   for m in self.urdf.iter("mesh")}
         return {
             "units": "metres", "rotation_convention": "column vectors, body_from_taxel; local +Z outward",
@@ -167,7 +168,7 @@ class XelaLayout:
         copied = {}
         for mesh_index, mesh in enumerate(tree.getroot().iter("mesh")):
             name = mesh.get("filename")
-            path = SOURCE / "assets/xela" / name.removeprefix("package://xela_models/")
+            path = SOURCE / "assets/xela" / remove_prefix(name, "package://xela_models/")
             if not path.is_file():
                 raise FileNotFoundError(path)
             # Importer 2.4.30 uses mesh basenames as USD prim names; leading

@@ -12,6 +12,6 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 name=ppo-grasp-privileged-parallel-6h-evaluation
 bash scripts/sim_python.sh scripts/record_ppo_rollout.py --name "$name" --checkpoint runs/ppo-grasp-privileged-staged-parallel-6h-8118763/train/policy.pt --env-config configs/grasp-ppo-staged.json --label "PPO grasp | staged reward | 43741 steps | six-hour run | privileged critic"
-.venv/bin/python scripts/prepare_render_scene.py "assets/generated/$name-scene.usd" "assets/generated/$name-display.usd"
+.venv-jai/bin/python scripts/prepare_render_scene.py "assets/generated/$name-scene.usd" "assets/generated/$name-display.usd"
 bash scripts/render_python.sh scripts/record_scripted_pick.py --name "$name"
-.venv/bin/python scripts/record_scripted_pick.py --name "$name" --encode
+.venv-jai/bin/python scripts/record_scripted_pick.py --name "$name" --encode

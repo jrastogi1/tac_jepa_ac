@@ -12,6 +12,6 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 name=bc-warmstart-ppo-10k-validation-rollout
 bash scripts/sim_python.sh scripts/record_ppo_rollout.py --name "$name" --checkpoint runs/bc-warmstart-ppo-v1/policy.pt --env-config configs/grasp-ppo-staged.json --pregrasp data/pregrasp-can-bc-v1/demonstrations/acfa0ad91c44-w02-t00000.npz --steps 60 --label "BC + PPO | 10000 steps | validation pregrasp 0"
-.venv/bin/python scripts/prepare_render_scene.py "assets/generated/$name-scene.usd" "assets/generated/$name-display.usd"
+.venv-jai/bin/python scripts/prepare_render_scene.py "assets/generated/$name-scene.usd" "assets/generated/$name-display.usd"
 bash scripts/render_python.sh scripts/record_scripted_pick.py --name "$name"
-.venv/bin/python scripts/record_scripted_pick.py --name "$name" --encode
+.venv-jai/bin/python scripts/record_scripted_pick.py --name "$name" --encode

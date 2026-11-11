@@ -10,6 +10,6 @@
 #SBATCH --output=logs/grasp-check-%j.log
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the JEPA-Tactile project root}"
-.venv/bin/python scripts/validate_manipulation_contract.py
+.venv-jai/bin/python scripts/validate_manipulation_contract.py
 timeout 240 bash scripts/sim_python.sh scripts/validate_grasp_transport.py
 timeout 240 bash scripts/sim_python.sh scripts/run_grasp_transport.py --steps 30

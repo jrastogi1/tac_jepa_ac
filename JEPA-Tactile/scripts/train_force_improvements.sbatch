@@ -13,7 +13,7 @@ cd "${SLURM_SUBMIT_DIR:?Submit from JEPA-Tactile}"
 bash scripts/sim_python.sh scripts/train_force_improvements.py
 bash scripts/sim_python.sh scripts/evaluate_force_pipeline.py --run runs/force-jepa-v1 --device cuda:0 --horizon 8 --extra-replay data/progress-v2 --skip-fusion-check --no-status --report runs/force-jepa-v2/prediction-v1-h8.json
 bash scripts/sim_python.sh scripts/evaluate_force_pipeline.py --run runs/force-jepa-v2 --device cuda:0 --horizon 8 --extra-replay data/progress-v2 --skip-fusion-check --no-status --report runs/force-jepa-v2/prediction-v2-h8.json
-python - <<'PY'
+.venv-jai/bin/python - <<'PY'
 import json
 from pathlib import Path
 r=Path('runs/force-jepa-v2');c=json.loads((r/'config.json').read_text());c['planner']['prior_only']=True

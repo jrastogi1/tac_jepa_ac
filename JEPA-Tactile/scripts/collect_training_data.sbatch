@@ -13,7 +13,7 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from JEPA-Tactile}"
 # Two independent scenes per GPU; replay files are saved after every episode.
 # Generate arguments as structured subprocess arguments, with no shell interpolation.
-.venv/bin/python - <<'PY'
+.venv-jai/bin/python - <<'PY'
 import json, os, subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -33,5 +33,5 @@ with ThreadPoolExecutor(max_workers=2) as pool:
     list(pool.map(collect, entries))
 PY
 if [[ -z "${SLURM_ARRAY_TASK_ID:-}" ]]; then
-    .venv/bin/python scripts/prepare_training_dataset.py audit
+    .venv-jai/bin/python scripts/prepare_training_dataset.py audit
 fi

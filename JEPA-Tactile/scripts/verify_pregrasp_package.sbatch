@@ -14,7 +14,7 @@ for i in $(seq 1 150); do
   if [ -f data/pregrasp-can-bc-v1/collection-report.json ]; then break; fi
   sleep 2
 done
-.venv/bin/python - <<'PY'
+.venv-jai/bin/python - <<'PY'
 import json,subprocess
 from pathlib import Path
 root=Path.cwd();dataset=root/'data/pregrasp-can-bc-v1'
