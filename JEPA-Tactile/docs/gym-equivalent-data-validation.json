@@ -1,0 +1,59 @@
+{
+  "native_grasps": 85,
+  "grasp_split_sizes": {
+    "train": 59,
+    "validation": 12,
+    "test": 14
+  },
+  "shared_split_transitions": {
+    "train": 20000,
+    "validation": 4000,
+    "test": 4000
+  },
+  "temporal": {
+    "aligned_episodes": 559,
+    "ambiguous_episodes": 1,
+    "ambiguity_policy": "Only one-step targets retained for ambiguous observable histories; longer horizons masked by original indexer"
+  },
+  "encoder": {
+    "backend": "native-isaacgym",
+    "fresh_encoder_initialization": true,
+    "seed": 1,
+    "training_transitions": 20000,
+    "updates": 1500,
+    "batch": 256,
+    "target": "terminal",
+    "residual": true,
+    "dataset_sha256": "b5b588609800301a6f5d2ffcfaad9cdb39896fdd0fa04c55f5a4f00275b65dc2",
+    "temporal_index_sha256": "8a0d0f199db463db26df9bc2b5e961fe1deac9ef1ae637fcc2c891d9412511ad"
+  },
+  "encoder_sha256": "666cc81240a118ec07485c9435bd1fb58d760d291b10f5283b2799d1e835fc0f",
+  "imitation": {
+    "train": {
+      "split": "train",
+      "path_policy": "teacher",
+      "prefixes": 2360,
+      "paths": 236,
+      "unique_grasps": 59,
+      "causal_history_shift": true,
+      "prefix_padding_zero": true,
+      "held_commands_aligned": true,
+      "overlapping_prefixes_identical": true,
+      "raw_dataset_sha256": "5550b5a509141342d7d41415b91bec2749046ae9b7351ff3b5caf57a78b10e7a"
+    },
+    "validation": {
+      "split": "validation",
+      "path_policy": "teacher",
+      "prefixes": 480,
+      "paths": 48,
+      "unique_grasps": 12,
+      "causal_history_shift": true,
+      "prefix_padding_zero": true,
+      "held_commands_aligned": true,
+      "overlapping_prefixes_identical": true,
+      "raw_dataset_sha256": "e38646c45212f98307ce9c3ef6a7fa5f2ab5964245102fa60e7fff7eb3061031"
+    }
+  },
+  "stage_completed": "native data collection, temporal indexing, fresh JEPA pretraining, new imitation datasets and causal audits",
+  "anchored_training_completion_verified": false
+}

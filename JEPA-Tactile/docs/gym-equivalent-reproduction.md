@@ -35,10 +35,10 @@ Mass-property inference, collision cooking and solver behavior can still differ 
 | Corrected native bootstrap | 8365268 | Completed |
 | Shared data, encoder, teacher data and audits | 8365073 | Successful bootstrap |
 | Native BC/anchor/resume/fork integration preflight | 8365307 | Successful data/pretraining stage |
-| Full BC + anchored PPO + exact continuation + evaluation | 8365075 | Successful integration preflight |
+| Full BC + anchored PPO + exact continuation + evaluation | 8365075 | Running after successful integration preflight |
 | Native iteration-550 fork + evaluation | 8365105 | Successful continued training |
 
-At setup, the bootstrap has passed; downstream completion and policy success are not yet established. The preflight uses a separate short run and does not initialize or train the full policy. Each stage is conditional on successful completion of its predecessor. The preparation stage audits genuine causal prefix histories, padding, held commands, split membership and dataset hashes. Native training checks that the new bank, encoder dataset and imitation dataset agree with the locked native protocol. Nonfinite losses/gradients stop training.
+The bootstrap, shared-data collection, fresh 1,500-update encoder pretraining, and both teacher-data collections have completed. All 2,360 train and 480 validation imitation prefixes passed the causal audits. See [data validation](gym-equivalent-data-validation.json) and [locked native protocol](gym-equivalent-locked-protocol.json). The short [native integration preflight](gym-equivalent-integration-validation.json) also passed: cloning, nonzero anchor loss, optimizer/model/RNG resume, inherited model-weight forking and subsequent actor updates were verified. Full anchored-training completion and policy success are not yet established. The preflight uses a separate short run and does not initialize or train the full policy. Each stage is conditional on successful completion of its predecessor. The preparation stage audits genuine causal prefix histories, padding, held commands, split membership and dataset hashes. Native training checks that the new bank, encoder dataset and imitation dataset agree with the locked native protocol. Nonfinite losses/gradients stop training.
 
 ## Local artifacts
 

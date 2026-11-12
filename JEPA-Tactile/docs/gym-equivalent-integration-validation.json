@@ -1,0 +1,117 @@
+{
+  "initial": {
+    "completion": {
+      "completed_iterations": 1,
+      "online_transitions": 400,
+      "best_validation": 0.0,
+      "initial_actor_sha256": "0aef520477aeefed3e5f28f601d3f41dc1dfde091d2a4f3e328af40b097ac39a",
+      "final_actor_sha256": "9c2a24403a9e0f9e75ba00debff69335a062c3b0b6e901e67f6776393f732a04",
+      "actor_weights_changed": true,
+      "finite_losses": true,
+      "reset_audit": {
+        "joint_pos": 0.0,
+        "joint_vel": 0.0,
+        "object_state": 0.0
+      },
+      "seconds": 5.65756918117404
+    },
+    "provenance": {
+      "legacy_encoder_reused": false,
+      "legacy_imitation_data_used": false,
+      "require_native_inputs": true
+    },
+    "final_losses": [
+      -0.03707108710659668,
+      0.44738297164440155,
+      0.32332271337509155,
+      0.048217738047242165
+    ]
+  },
+  "resumed": {
+    "completion": {
+      "completed_iterations": 2,
+      "online_transitions": 800,
+      "best_validation": 0.0,
+      "initial_actor_sha256": "9c2a24403a9e0f9e75ba00debff69335a062c3b0b6e901e67f6776393f732a04",
+      "final_actor_sha256": "a33b4964a6c34f0683e2168e9ff81c138838b5db6fb9f795b23d89c816241678",
+      "actor_weights_changed": true,
+      "finite_losses": true,
+      "reset_audit": {
+        "joint_pos": 0.0,
+        "joint_vel": 0.0,
+        "object_state": 0.0
+      },
+      "seconds": 3.399702490773052
+    },
+    "provenance": {
+      "legacy_encoder_reused": false,
+      "legacy_imitation_data_used": false,
+      "require_native_inputs": true
+    },
+    "final_losses": [
+      0.05361611023545265,
+      0.5212374478578568,
+      0.2428017519414425,
+      0.04524381458759308
+    ]
+  },
+  "fork": {
+    "completion": {
+      "completed_iterations": 1,
+      "online_transitions": 400,
+      "best_validation": 0.0,
+      "initial_actor_sha256": "a33b4964a6c34f0683e2168e9ff81c138838b5db6fb9f795b23d89c816241678",
+      "final_actor_sha256": "00cfe470fcf19f1dca835d287d780ca9fb3c280b8ad051000e194b61eb94d47c",
+      "actor_weights_changed": true,
+      "finite_losses": true,
+      "reset_audit": {
+        "joint_pos": 0.0,
+        "joint_vel": 0.0,
+        "object_state": 0.0
+      },
+      "seconds": 4.16861058678478
+    },
+    "provenance": {
+      "legacy_encoder_reused": false,
+      "legacy_imitation_data_used": false,
+      "require_native_inputs": true
+    },
+    "final_losses": [
+      0.02446353156119585,
+      0.2714931294322014,
+      0.27386314421892166,
+      0.049366204999387264
+    ]
+  },
+  "resume_audit": {
+    "source": "runs/gym-equivalent-v1/preflight/initial/latest.pt",
+    "source_sha256": "7687c089fe08636425cc71f12e7316bf1a2fde21fade543caedf7eda439f6f4b",
+    "completed_iterations": 1,
+    "exact_module_matches": {
+      "actor": true,
+      "critic": true,
+      "teacher": true,
+      "predictor": true
+    },
+    "optimizer_max_step": 4.0,
+    "numpy_rng_restored": true,
+    "torch_rng_restored": true,
+    "cuda_rng_restored": true,
+    "physical_replay": "New episodes reset normally; PhysX caches are not bitwise restored"
+  },
+  "fork_audit": {
+    "source": "runs/gym-equivalent-v1/preflight/resumed/iteration-2.pt",
+    "source_sha256": "5c9cdd3a7581cb8565e314c7dca3ecfd509171b7b7c3d5cbc8e4475be8836f34",
+    "source_iterations": 2,
+    "source_online_transitions": 800,
+    "exact_module_matches": {
+      "actor": true,
+      "critic": true,
+      "teacher": true,
+      "predictor": true
+    },
+    "optimizer": "fresh Adam",
+    "rng": "fresh declared seed"
+  },
+  "passed": true
+}
