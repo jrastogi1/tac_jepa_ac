@@ -61,3 +61,7 @@ tail -f logs/gym-equivalent-prepare-8365073.log
 ```
 
 The larger historical research effort also contains unrelated control and ablation experiments. This reproduction follows all ancestors of the selected seed-1 PPO+JEPA policy rather than using their unrelated checkpoints or conclusions as training inputs.
+
+## Completed run and deeper diagnosis
+
+The full 1,000-iteration continuation and 200-iteration fork completed. Their selected checkpoints scored 35.1% (59/168) and 46.4% (78/168) on the new native test bank, both with zero displacement drops. These are results for a regenerated cohort. A [controlled cross-simulator audit](physics-cause-audit.md) subsequently reproduced the old 71.9% reference, isolated validation-distribution drift and backend-dependent transfer loss, and corrected an invalid comparison of shared retained-label definitions. The 54.7% and 99.3% shared-data retained fractions describe different label semantics and must not be interpreted as a change in drop rate.

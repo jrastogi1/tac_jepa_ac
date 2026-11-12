@@ -1,0 +1,436 @@
+{
+  "training": false,
+  "checkpoints_unchanged": {
+    "old-policy.pt": "6ca864579b3a392e3d3585e740f49d829a9a1fc55f69d488f4600722b5077c98",
+    "native-policy.pt": "0a3c066c866f36bea58601905e7b84f8df7f2c72ddb037c57c2f0357b0dff49e",
+    "native-fork-policy.pt": "e3ed7102c62a750c437bea1d789c5533e3b049b2ad281785292e47ac8fbda7d8"
+  },
+  "policy_matrix": {
+    "old": {
+      "Isaac Lab": {
+        "old": {
+          "mean_success": 0.70703125,
+          "repeats": [
+            0.71875,
+            0.6953125
+          ]
+        },
+        "native": {
+          "mean_success": 0.5234375,
+          "repeats": [
+            0.515625,
+            0.53125
+          ]
+        }
+      },
+      "Isaac Gym": {
+        "old": {
+          "mean_success": 0.5390625,
+          "repeats": [
+            0.5625,
+            0.515625
+          ]
+        },
+        "native": {
+          "mean_success": 0.42578125,
+          "repeats": [
+            0.4375,
+            0.4140625
+          ]
+        }
+      }
+    },
+    "native": {
+      "Isaac Lab": {
+        "old": {
+          "mean_success": 0.4296875,
+          "repeats": [
+            0.421875,
+            0.4375
+          ]
+        },
+        "native": {
+          "mean_success": 0.43359375,
+          "repeats": [
+            0.4375,
+            0.4296875
+          ]
+        }
+      },
+      "Isaac Gym": {
+        "old": {
+          "mean_success": 0.453125,
+          "repeats": [
+            0.453125,
+            0.453125
+          ]
+        },
+        "native": {
+          "mean_success": 0.4765625,
+          "repeats": [
+            0.4765625,
+            0.4765625
+          ]
+        }
+      }
+    },
+    "native-fork": {
+      "Isaac Lab": {
+        "old": {
+          "mean_success": 0.640625,
+          "repeats": [
+            0.640625,
+            0.640625
+          ]
+        },
+        "native": {
+          "mean_success": 0.36328125,
+          "repeats": [
+            0.3671875,
+            0.359375
+          ]
+        }
+      },
+      "Isaac Gym": {
+        "old": {
+          "mean_success": 0.58203125,
+          "repeats": [
+            0.578125,
+            0.5859375
+          ]
+        },
+        "native": {
+          "mean_success": 0.421875,
+          "repeats": [
+            0.421875,
+            0.421875
+          ]
+        }
+      }
+    }
+  },
+  "variants": {
+    "mechanics-baseline": {
+      "mean_success": {
+        "old": {
+          "old": 0.55859375,
+          "native": 0.4375
+        },
+        "native": {
+          "old": 0.4609375,
+          "native": 0.5
+        },
+        "native-fork": {
+          "old": 0.57421875,
+          "native": 0.4296875
+        }
+      },
+      "generalized_mass_matrix_relative_error": 0.001235403969805431,
+      "unloaded_joint_configuration_max_error": 0.0,
+      "max_link_frame_position_difference_m": 6.94898918250892e-07,
+      "contact_probe": {
+        "index_link_1/palm_link": 0.0,
+        "middle_link_1/palm_link": 0.0,
+        "palm_link/ring_link_1": 0.0
+      }
+    },
+    "resolved-mass": {
+      "mean_success": {
+        "old": {
+          "old": 0.56640625,
+          "native": 0.4296875
+        },
+        "native": {
+          "old": 0.46484375,
+          "native": 0.5
+        },
+        "native-fork": {
+          "old": 0.61328125,
+          "native": 0.41015625
+        }
+      },
+      "generalized_mass_matrix_relative_error": 0.0005799692363426559,
+      "unloaded_joint_configuration_max_error": 0.0,
+      "max_link_frame_position_difference_m": 6.94000863151758e-07,
+      "contact_probe": {
+        "index_link_1/palm_link": 0.0,
+        "middle_link_1/palm_link": 0.0,
+        "palm_link/ring_link_1": 0.0
+      }
+    },
+    "body-frame-inertia": {
+      "mean_success": {
+        "old": {
+          "old": 0.54296875,
+          "native": 0.421875
+        },
+        "native": {
+          "old": 0.44921875,
+          "native": 0.46875
+        },
+        "native-fork": {
+          "old": 0.59375,
+          "native": 0.390625
+        }
+      },
+      "generalized_mass_matrix_relative_error": 2.805957781284257e-06,
+      "unloaded_joint_configuration_max_error": 0.0,
+      "max_link_frame_position_difference_m": 7.121543059173196e-07,
+      "contact_probe": {
+        "index_link_1/palm_link": 0.0,
+        "middle_link_1/palm_link": 0.0,
+        "palm_link/ring_link_1": 0.0
+      }
+    },
+    "exclude-adjacent": {
+      "mean_success": {
+        "old": {
+          "old": 0.55859375,
+          "native": 0.4375
+        },
+        "native": {
+          "old": 0.4609375,
+          "native": 0.5
+        },
+        "native-fork": {
+          "old": 0.57421875,
+          "native": 0.4296875
+        }
+      },
+      "generalized_mass_matrix_relative_error": 0.001235403969805431,
+      "unloaded_joint_configuration_max_error": 0.0,
+      "max_link_frame_position_difference_m": 6.94898918250892e-07,
+      "contact_probe": {
+        "index_link_1/palm_link": 0.0,
+        "middle_link_1/palm_link": 0.0,
+        "palm_link/ring_link_1": 0.0
+      }
+    },
+    "zero-joint-friction": {
+      "mean_success": {
+        "old": {
+          "old": 0.5703125,
+          "native": 0.41015625
+        },
+        "native": {
+          "old": 0.4765625,
+          "native": 0.5234375
+        },
+        "native-fork": {
+          "old": 0.58984375,
+          "native": 0.4609375
+        }
+      },
+      "generalized_mass_matrix_relative_error": 0.001235403969805431,
+      "unloaded_joint_configuration_max_error": 0.0,
+      "max_link_frame_position_difference_m": 6.94898918250892e-07,
+      "contact_probe": {
+        "index_link_1/palm_link": 0.0,
+        "middle_link_1/palm_link": 0.0,
+        "palm_link/ring_link_1": 0.0
+      }
+    }
+  },
+  "matched_dynamics": {
+    "initial_state_max_error": 2.384185791015625e-07,
+    "initial_joint_max_error": 0.0,
+    "old": {
+      "0": {
+        "episodes": 216,
+        "final_orientation_difference_degrees_quantiles": [
+          2.3398640495011738,
+          46.41501075075388,
+          178.3757565819828
+        ],
+        "final_position_difference_m_quantiles": [
+          0.0010302368318662047,
+          0.019324734807014465,
+          4.581696510314941
+        ],
+        "initial_orientation_difference_degrees_quantiles": [
+          0.0,
+          6.410612906129115e-15,
+          6.410612906129115e-15
+        ],
+        "initial_joint_max_difference": 0.0
+      },
+      "10": {
+        "episodes": 216,
+        "final_orientation_difference_degrees_quantiles": [
+          2.515336225340138,
+          61.91699895147496,
+          110.1414472111927
+        ],
+        "final_position_difference_m_quantiles": [
+          0.0010955578763969243,
+          0.034505040384829044,
+          0.05559351667761803
+        ],
+        "initial_orientation_difference_degrees_quantiles": [
+          1.4473313394843976,
+          7.704412138918078,
+          8.060591688056892
+        ],
+        "initial_joint_max_difference": 0.05041325092315674
+      }
+    },
+    "native": {
+      "0": {
+        "episodes": 240,
+        "final_orientation_difference_degrees_quantiles": [
+          1.9906243429164672,
+          52.29267310821295,
+          144.34218165352718
+        ],
+        "final_position_difference_m_quantiles": [
+          0.0008709680987522006,
+          0.027355683874338833,
+          4.436638832092285
+        ],
+        "initial_orientation_difference_degrees_quantiles": [
+          0.0,
+          1.6362165431316942e-15,
+          3.206847095524615e-15
+        ],
+        "initial_joint_max_difference": 0.0
+      },
+      "10": {
+        "episodes": 240,
+        "final_orientation_difference_degrees_quantiles": [
+          1.821858739556772,
+          50.35719946777654,
+          111.28699011201064
+        ],
+        "final_position_difference_m_quantiles": [
+          0.0007155001803766936,
+          0.02546016136184332,
+          6.677865028381348
+        ],
+        "initial_orientation_difference_degrees_quantiles": [
+          0.4840934124546976,
+          6.203132072217721,
+          53.72097012221591
+        ],
+        "initial_joint_max_difference": 0.15833896398544312
+      }
+    }
+  },
+  "independent_scipy_scoring_passed": true,
+  "controlled_effects_percentage_points": {
+    "bank_change_in_original_engine": 18.359375,
+    "engine_change_on_original_bank": 16.796875,
+    "engine_and_bank_change": 28.125
+  },
+  "limitations": "Validation only; one training seed; two physical repeats; finite grasp cohorts; effects interact and are not additive; no test-based model selection or retraining.",
+  "retention_semantics": {
+    "old": {
+      "recorded_retained_fraction": 0.5473571428571429,
+      "two_finger_contact_fraction": 0.5473571428571429,
+      "recorded_matches_two_finger_contact": 1.0,
+      "position_audited_transitions": 28000,
+      "position_retained_fraction": 0.9936071428571429,
+      "recorded_matches_position_retention": 0.55375
+    },
+    "native": {
+      "recorded_retained_fraction": 0.9926785714285714,
+      "two_finger_contact_fraction": 0.5609642857142857,
+      "recorded_matches_two_finger_contact": 0.5682857142857143,
+      "position_audited_transitions": 27950,
+      "position_retained_fraction": 0.992665474060823,
+      "recorded_matches_position_retention": 1.0
+    },
+    "interpretation": "Historical retained meant two-finger contact; native retained meant position within 0.1m. The 54.7%/99.3% figures are not comparable. Both position-based rates are about 99.3%.",
+    "learning_scope": "Selected terminal JEPA pretraining loads only forces/actions/splits/IDs, not these labels. PPO rewards compute position drops online. BC uses separate teacher-branch retention labels."
+  },
+  "cohort_overlap": {
+    "stable_candidate_overlap": 65,
+    "validation_candidate_overlap": 1,
+    "native_validation_candidates_previously_in_old_train": 6,
+    "common_candidate_settled_state_differences": {
+      "candidates": 65,
+      "object_position_difference_m_quantiles": [
+        0.0006988456007093191,
+        0.010081235133111467,
+        0.0195171982049942
+      ],
+      "object_orientation_difference_degrees_quantiles": [
+        1.7366457311863723,
+        18.559954616627333,
+        31.88403408244476
+      ],
+      "actual_joint_max_difference": 0.15868252515792847
+    }
+  },
+  "inference_replay": {
+    "passed": true,
+    "replay_runtime": "2.4.1+cu121",
+    "rows": [
+      {
+        "reference_runtime": "lab-policies",
+        "policy": "old",
+        "maximum_absolute_action_difference": 4.9173831939697266e-06,
+        "passed": true
+      },
+      {
+        "reference_runtime": "lab-policies",
+        "policy": "native",
+        "maximum_absolute_action_difference": 4.0531158447265625e-06,
+        "passed": true
+      },
+      {
+        "reference_runtime": "lab-policies",
+        "policy": "native-fork",
+        "maximum_absolute_action_difference": 3.67872416973114e-06,
+        "passed": true
+      },
+      {
+        "reference_runtime": "gym-v2",
+        "policy": "old",
+        "maximum_absolute_action_difference": 2.8312206268310547e-07,
+        "passed": true
+      },
+      {
+        "reference_runtime": "gym-v2",
+        "policy": "native",
+        "maximum_absolute_action_difference": 2.7567148208618164e-07,
+        "passed": true
+      },
+      {
+        "reference_runtime": "gym-v2",
+        "policy": "native-fork",
+        "maximum_absolute_action_difference": 2.7567148208618164e-07,
+        "passed": true
+      }
+    ]
+  },
+  "engine_effect_cluster_uncertainty": {
+    "old": {
+      "grasp_clusters": 10,
+      "difference": 0.16796875,
+      "paired_grasp_bootstrap_95": [
+        0.0,
+        0.34765625
+      ]
+    },
+    "native": {
+      "grasp_clusters": 12,
+      "difference": 0.09765625,
+      "paired_grasp_bootstrap_95": [
+        0.008064516129032258,
+        0.17916666666666667
+      ]
+    }
+  },
+  "experimental_urdf_sha256": {
+    "principal-axes": "4802dcf5e243242dfe3540f068fcac2a17f3c999255c147f8a802755da98d698",
+    "com-only": "a470e333a093bc53cd03683c043db3cccfb847b29edc65e13a3845a96328c838",
+    "resolved-mass": "8fb9cd54d8616472c186987e7a58af6cd23d51429fd65ced45802a701713ddcf",
+    "body-frame-inertia": "3a4e279e04601693a5bad2bff188f07c8f847c18575da8ec8a3a3f6a90651112"
+  },
+  "runtime_provenance": {
+    "original_env_sha256": "e6280b98065e70e1841888a0f22dd8bd6dfd6d45d6f2bbef20e59943d5fc4f8e",
+    "native_env_sha256": "56d2ff7ba527b194714f2a09ddfcdece6b991e83f308908dcce1c223efab95cb",
+    "original_torch": "2.7.0+cu128",
+    "native_torch": "2.4.1+cu121"
+  }
+}
