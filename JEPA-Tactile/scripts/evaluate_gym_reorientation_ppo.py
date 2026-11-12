@@ -12,6 +12,7 @@ p.add_argument('--checkpoint',type=Path,required=True)
 p.add_argument('--bank',type=Path,required=True)
 p.add_argument('--protocol',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True)
+p.add_argument('--selection',default='Highest recorded best_validation among PPO checkpoints with a positive JEPA auxiliary weight; selected before native evaluation')
 p.add_argument('--smoke',action='store_true')
 p.add_argument('--repeats',type=int,default=3)
 args = p.parse_args()
@@ -63,7 +64,7 @@ else:
     split = np.array(['validation']*len(valid_ids)+['test']*len(test_ids))
 manifest = dict(checkpoint=str(args.checkpoint),checkpoint_sha256=checkpoint_hash,
                 bank=str(args.bank),bank_sha256=bank_hash,protocol_sha256=digest(args.protocol),
-                selection='Highest recorded best_validation among PPO checkpoints with a positive JEPA auxiliary weight; selected before native evaluation',
+                selection=args.selection,
                 training=False,action_mode='deterministic actor mean; no optimizer',settings=settings,
                 episodes=len(ids),goal_degrees=[15,-15,30,-30],steps=10 if args.smoke else 50,
                 seed=9550,success='Final angular error <= 5 degrees and object displacement < 0.1 m throughout all control steps',

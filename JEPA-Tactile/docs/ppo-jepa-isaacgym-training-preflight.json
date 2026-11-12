@@ -1,0 +1,32 @@
+{
+  "completed_iterations": 1,
+  "online_transitions": 400,
+  "best_validation": 0.0,
+  "initial_actor_sha256": "b38ce462d1159fd4fee4c139107cc51a73dcd368f397f0cf7709e164faaf9497",
+  "final_actor_sha256": "c1f356897b453937708acd6761e4f8fa518eae3bab72e3a7d83d23896a93ac64",
+  "actor_weights_changed": true,
+  "finite_losses": true,
+  "reset_audit": {
+    "joint_pos": 0.0,
+    "joint_vel": 0.0,
+    "object_state": 0.0
+  },
+  "seconds": 5.323113746999297,
+  "full_job_id": 8361818,
+  "preflight_job_id": 8361804,
+  "full_job_completion_verified": false,
+  "inputs": {
+    "pretraining.pt": {
+      "original": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/autoresearch-v1/replication/seed-1/terminal-residual/pretraining.pt",
+      "sha256": "46d00ed8e218a93e6bd02ba6f6fc12195f26816d33b1fca72b6c4d603d0799e6"
+    },
+    "stable-grasps.pt": {
+      "original": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/reorientation-bootstrap-v2/stable-grasps.pt",
+      "sha256": "fbc94f086130491839c09657f31906c65ef72177650c416ff3fa11cc86e9110d"
+    },
+    "protocol.json": {
+      "original": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/reorientation-progress-v1/protocol.json",
+      "sha256": "1b32136b78b8f6a881d12f28f95ee435779a157950c39bf49ae88be6203d6f8e"
+    }
+  }
+}
