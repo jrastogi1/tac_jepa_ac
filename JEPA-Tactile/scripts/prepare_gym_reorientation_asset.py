@@ -82,11 +82,17 @@ def prepare(usd, package, output):
         principal = mass_api.GetPrincipalAxesAttr().Get()
         rotation = transform([0, 0, 0], principal)[:3, :3]
         colliders = []
+        collision_settings = []
         for prim in Usd.PrimRange(bodies[name], Usd.TraverseInstanceProxies()):
             if not prim.HasAPI(UsdPhysics.CollisionAPI):
                 continue
             if not prim.IsA(UsdGeom.Mesh):
                 raise ValueError(('Unsupported source collision primitive',name,prim.GetTypeName()))
+            contact = float(prim.GetAttribute('physxCollision:contactOffset').Get())
+            rest = float(prim.GetAttribute('physxCollision:restOffset').Get())
+            if abs(contact-.002)>1e-8 or abs(rest)>1e-8:
+                raise ValueError(('Unexpected source hand collision offsets',prim.GetPath(),contact,rest))
+            collision_settings.append(dict(contact_offset=contact,rest_offset=rest))
             mesh = UsdGeom.Mesh(prim)
             vertices = np.asarray(mesh.GetPointsAttr().Get(),dtype=float)
             indices = np.asarray(mesh.GetFaceVertexIndicesAttr().Get(),dtype=int)
@@ -143,7 +149,7 @@ def prepare(usd, package, output):
         masses[name] = dict(mass=mass, diagonal_inertia=diagonal.tolist(), center_of_mass=center.tolist(),
                             center_computed_from_colliders=bool(auto_mass_properties and colliders),
                             principal_axes_computed_from_colliders=bool(auto_principal and colliders),
-                            collision_shapes=len(colliders))
+                            collision_shapes=len(colliders),collision_settings=collision_settings)
     asset_root = package / 'isaacgym/assets/urdf'
     for mesh in robot.iter('mesh'):
         path = (asset_root / mesh.get('filename')).resolve()

@@ -124,9 +124,11 @@ try:
     result = dict(rows=rows,checkpoint_sha256=checkpoint_hash,actor_state_sha256=actor_hash,
                   actor_weights_unchanged=True,checkpoint_file_unchanged=True,bank_file_unchanged=True,
                   restore_state_max_error=env.restore_audit,coordinate_contract=env.coordinate_contract,asset=env.asset_manifest,
+                  hand_collision_contract=env.hand_collision_contract,
+                  initial_state_provenance='native Isaac Gym grasp bank' if protocol.get('backend')=='native-isaacgym' else 'legacy Isaac Lab grasp bank',
                   seconds=time.monotonic()-started,settings=settings,smoke=args.smoke,
                   actor_inputs=['16-link normal-force history','previous executed action','relative goal'],
-                  limitations='One training seed; test interval clusters by saved grasp, not repeated episodes. Initial states originated in Isaac Lab. Convex collision cooking, automatic mass-property inference and solver behavior differ in the native port. No retraining or policy selection on native test results.')
+                  limitations='One training seed; test interval clusters by saved grasp, not repeated episodes. Initial-state provenance is recorded separately. Convex collision cooking, automatic mass-property inference and solver behavior differ in the native port. No retraining or policy selection on native test results.')
     (args.output/'results.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k not in ('asset','settings')},indent=2),flush=True)
 finally:

@@ -22,6 +22,8 @@ p.add_argument('--protocol',type=Path,required=True)
 p.add_argument('--seed',type=int,default=1)
 p.add_argument('--num-envs',type=int,default=128)
 p.add_argument('--iterations',type=int,default=200)
+p.add_argument('--archive-iterations',type=int,nargs='*',default=[])
+p.add_argument('--require-native-inputs',action='store_true')
 p.add_argument('--jepa-weight',type=float,default=.1)
 p.add_argument('--action-scale',type=float,default=.3)
 p.add_argument('--resume',type=Path)
@@ -61,7 +63,21 @@ try:
     assert not (set(groups['train']) & set(groups['validation']))
     assert not (set(groups['test']) & (set(groups['train'])|set(groups['validation'])))
     bank=torch.load(a.bank,map_location='cpu',weights_only=False)
-    source,_=load(a.encoder,'cuda:0')
+    source,source_checkpoint=load(a.encoder,'cuda:0')
+    encoder_is_native=source_checkpoint.get('metrics',{}).get('backend')=='native-isaacgym'
+    imitation_metadata=json.loads(a.bc_data.with_name('results.json').read_text()) if a.bc_data else {}
+    native_inputs_required=a.require_native_inputs or protocol.get('backend')=='native-isaacgym'
+    if native_inputs_required:
+        assert protocol.get('backend')=='native-isaacgym' and encoder_is_native
+        bank_hash=hashlib.sha256(a.bank.read_bytes()).hexdigest()
+        assert bank_hash==protocol['hashes']['bootstrap/stable-grasps.pt']
+        assert source_checkpoint['metrics']['dataset_sha256']==protocol['hashes']['shared/transitions.npz']
+        if a.bc_data:
+            assert imitation_metadata['backend']=='native-isaacgym'
+            assert imitation_metadata['bank_sha256']==bank_hash
+            assert imitation_metadata['protocol_sha256']==hashlib.sha256(a.protocol.read_bytes()).hexdigest()
+            audit=json.loads(a.bc_data.with_name('audit.json').read_text())
+            assert audit['raw_dataset_sha256']==hashlib.sha256(a.bc_data.read_bytes()).hexdigest()
     actor=TactileActor(source).cuda()
     critic=PrivilegedCritic().cuda()
     teacher=copy.deepcopy(actor.encoder).eval().requires_grad_(False)
@@ -75,12 +91,15 @@ try:
             actor.log_std.fill_(a.warm_log_std)
     initial_actor_hash=hashlib.sha256(b''.join(v.detach().cpu().numpy().tobytes() for v in actor.state_dict().values())).hexdigest()
     manifest=dict(backend='native TacSL Isaac Gym',fresh_policy=not (a.resume or a.initialize_from),
-        pretrained_encoder_reused=True,legacy_imitation_data_used=bool(a.bc_data),
+        encoder_loaded_from_pretraining=True,legacy_encoder_reused=not encoder_is_native,
+        imitation_data_used=bool(a.bc_data),legacy_imitation_data_used=bool(a.bc_data) and imitation_metadata.get('backend')!='native-isaacgym',
+        require_native_inputs=native_inputs_required,
         original_trainer_sha256='217e30615c26931c8b73918200d0b69228e17d8f02e0589dd05bd199d23a9247',
         invocation=sys.argv,bank_sha256=hashlib.sha256(a.bank.read_bytes()).hexdigest(),
         protocol_sha256=hashlib.sha256(a.protocol.read_bytes()).hexdigest(),
         encoder_sha256=hashlib.sha256(a.encoder.read_bytes()).hexdigest(),
         config=config,asset=env.asset_manifest,coordinate_contract=env.coordinate_contract,
+        hand_collision_contract=env.hand_collision_contract,
         initial_actor_sha256=initial_actor_hash,selection='validation only; test grasps excluded from training',
         runtime_versions={name:__import__('importlib.metadata',fromlist=['version']).version(name) for name in ('torch','numpy','isaacgym','gymnasium')})
     (a.output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
@@ -153,6 +172,9 @@ try:
             exact_module_matches=exact,optimizer_max_step=max(float(v['step']) for v in optimizer.state.values()),
             numpy_rng_restored=True,torch_rng_restored=True,cuda_rng_restored=True,
             physical_replay='New episodes reset normally; PhysX caches are not bitwise restored'),indent=2)+'\n')
+    initial_actor_hash=hashlib.sha256(b''.join(v.detach().cpu().numpy().tobytes() for v in actor.state_dict().values())).hexdigest()
+    manifest['initial_actor_sha256']=initial_actor_hash
+    (a.output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     started=time.monotonic()
     (a.output/'source.py').write_text(Path(__file__).read_text())
     (a.output/'actor-source.py').write_text((ROOT/'jepa_tactile/reorientation/tactile_ppo.py').read_text())
@@ -401,6 +423,8 @@ try:
                 best=validation['success']
                 save('best.pt',iteration+1)
             save('latest.pt',iteration+1)
+            if iteration+1 in a.archive_iterations:
+                save(f'iteration-{iteration+1}.pt',iteration+1)
             (a.output/'history.json').write_text(json.dumps(history,indent=2)+'\n')
         else:
             history.append(record)

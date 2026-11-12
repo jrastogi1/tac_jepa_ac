@@ -1,5 +1,7 @@
 # Native PPO+JEPA retraining
 
+> Historical setup: the first native port used 20 mm hand contact offsets and 1 mm rest offsets. The source USD authors 2 mm and zero. These were corrected during the [complete native reproduction](gym-equivalent-reproduction.md). Results on this page describe the earlier port; use its recorded commit for exact reproduction. Current scripts use the corrected physics.
+
 Full training job **8361818** was submitted on November 11, 2026, gated on successful GPU preflight job **8361804**. The scheduler launches the full job automatically after that check passes. The preflight passed: one iteration over eight environments completed 400 online transitions, finite PPO/critic/JEPA losses, validation and checkpoint saving, and verified changed actor weights. This does not establish full-run completion.
 
 The existing `autoresearch_train_tactile_ppo.py` training loop was adapted to `GymReorientationEnv` in `scripts/train_gym_reorientation_ppo.py`; its former Isaac Sim startup cannot run under Jai's pinned native runtime. The native trainer preserves the recurrent actor, privileged training critic, reward, generalized advantage estimation, PPO clipping, four optimization epochs, EMA teacher, and residual JEPA objective. Explicit transfers connect the CPU normal-contact reports to GPU learning. The existing strict runtime launcher checks package versions and submodule sources.

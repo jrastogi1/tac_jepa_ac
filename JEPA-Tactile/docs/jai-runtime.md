@@ -144,3 +144,9 @@ evaluation. Its held-out success was 5/132 (3.8%); matched validation was
 [the evaluation report](ppo-jepa-isaacgym-evaluation.md) for protocol, checks,
 and asset-port limitations. The broader Isaac Lab training, grasp, door, valve,
 and rendering pipelines remain unported.
+
+The complete seed-1 PPO+JEPA lineage now has native data-generation, encoder
+pretraining, imitation warm-start and anchored-PPO launchers. See
+[complete native reproduction](gym-equivalent-reproduction.md) for the recipe,
+corrected hand collision settings, verified grasp gate and scheduled stages.
+Scheduled stages do not establish completed training or recovered success.

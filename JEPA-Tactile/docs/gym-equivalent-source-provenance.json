@@ -1,0 +1,7 @@
+{
+  "scripts/reorientation_physics.py": "a0a15e1ba50529cca3a4b078d07913044bb715d0d260ee5ec91540d860eac6e6",
+  "scripts/autoresearch_collect_rotation_paths.py": "6c7d83836a795c7c4f385b18bda04edbb7ca137c1e60614b80d3546519a8c6b2",
+  "scripts/autoresearch_terminal_jepa.py": "98d4e5ee26efaa4bcc626b96dc401f3721ff55508b9b9fb41b1162854a57b0d9",
+  "scripts/autoresearch_train_tactile_ppo.py": "217e30615c26931c8b73918200d0b69228e17d8f02e0589dd05bd199d23a9247",
+  "scripts/build_reorientation_temporal_index.py": "d64b7e433523db376568578815f9ba6e7d7ab21ae074e962313255e4543a8fa5"
+}

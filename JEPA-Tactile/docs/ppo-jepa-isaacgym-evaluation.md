@@ -1,5 +1,7 @@
 # Frozen PPO+JEPA evaluation in native Isaac Gym
 
+> Historical setup: the first native port used 20 mm hand contact offsets and 1 mm rest offsets. The source USD authors 2 mm and zero. These were corrected during the [complete native reproduction](gym-equivalent-reproduction.md). Results on this page describe the earlier port; use its recorded commit for exact reproduction. Current scripts use the corrected physics.
+
 The selected policy achieved **3.8% success (5/132 held-out episodes)** in the native TacSL Isaac Gym port of the fixed-wrist reorientation task. The grasp-cluster bootstrap 95% interval is 0–8.3%. There are 11 independent test grasps; repeated episodes are not independent samples. Drop rate was 2.3% (3/132), and mean final angular error was 20.2 degrees.
 
 | Split | Successes | Success rate | Drops |

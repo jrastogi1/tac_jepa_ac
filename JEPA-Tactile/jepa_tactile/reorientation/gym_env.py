@@ -55,6 +55,7 @@ class GymReorientationEnv:
         self.asset_manifest = json.loads(asset.with_name('manifest.json').read_text())
         options = gymapi.AssetOptions()
         options.fix_base_link = True
+        options.thickness = 0.
         options.collapse_fixed_joints = False
         options.disable_gravity = True
         options.angular_damping = .01
@@ -83,7 +84,14 @@ class GymReorientationEnv:
             properties['friction'].fill(.01)
         self.bounds = torch.tensor(np.stack((properties['lower'][self.ids], properties['upper'][self.ids]), axis=1).copy())
         hand_shapes = self.gym.get_asset_rigid_shape_properties(hand_asset)
+        self.hand_collision_contract = dict(native_asset_filters=[int(p.filter) for p in hand_shapes],
+            native_contact_offsets=[float(p.contact_offset) for p in hand_shapes],
+            native_rest_offsets=[float(p.rest_offset) for p in hand_shapes],
+            applied_contact_offset=.002,applied_rest_offset=0.,actor_filter=-1,
+            provenance='USD authored hand collider contactOffset=0.002 and restOffset=0; preserve asset-loader filters as in Jai native Allegro tasks')
         for shape in hand_shapes:
+            shape.contact_offset = .002
+            shape.rest_offset = 0.
             shape.friction = self.cfg['friction']
             shape.restitution = 0.
         self.gym.set_asset_rigid_shape_properties(hand_asset, hand_shapes)
@@ -115,7 +123,7 @@ class GymReorientationEnv:
             pose = gymapi.Transform()
             pose.p = gymapi.Vec3(0, 0, .5)
             pose.r = gymapi.Quat(*quaternion[[1,2,3,0]].tolist())
-            hand = self.gym.create_actor(env, hand_asset, pose, 'hand', i, 0)
+            hand = self.gym.create_actor(env, hand_asset, pose, 'hand', i, -1)
             self.gym.set_actor_dof_properties(env, hand, properties)
             pose = gymapi.Transform(); pose.p = gymapi.Vec3(0, -.17, .56)
             obj = self.gym.create_actor(env, box, pose, 'object', i, 0)
@@ -207,6 +215,20 @@ class GymReorientationEnv:
 
     def observe(self):
         return self.history.clone()
+
+    def reset_open(self):
+        """Reset the free object and open hand before native grasp search."""
+        self.roots.copy_(self.default_roots)
+        self.dofs[:,:,0] = self.default_q
+        self.dofs[:,:,1].zero_()
+        self.base = self.default_q[:,self.ids].clone()
+        self.targets = self.base.clone()
+        self.gym.set_actor_root_state_tensor(self.sim,gymtorch.unwrap_tensor(self.roots.view(-1,13)))
+        self.gym.set_dof_state_tensor_indexed(self.sim,gymtorch.unwrap_tensor(self.dofs.view(-1,2)),
+                                            gymtorch.unwrap_tensor(self.hand_indices),self.n)
+        self._set_targets()
+        self.history.zero_(); self.last_force.zero_()
+        self.initial_position = self.roots[:,1,:3].clone()
 
     def snapshot(self):
         state = wxyz(self.roots[:,1])
