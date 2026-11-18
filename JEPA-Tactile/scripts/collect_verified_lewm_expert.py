@@ -46,9 +46,22 @@ def search(task, ids, goals, rng, repeats):
     previous = torch.zeros(count,task.actions)
     kept = torch.ones(count,dtype=torch.bool)
     actions = []
+    reanchor_steps = {8,16,20,22,23}
     for t in range(task.decisions):
-        snapshot = {k:v[canonical] for k,v in env.snapshot().items()}
-        env.restore(snapshot,repeat,warmup=0,record_tactile=False)
+        prefix_drop = ~kept[repeat]
+        if t in reanchor_steps:
+            # PhysX solver caches are rebuilt by replaying the selected prefix.
+            fresh = task.restore(repeated_ids,record_tactile=False)
+            start_position = fresh[:,:3]
+            target = goal_quaternion(fresh[group,3:7],torch.from_numpy(goals)/30.)
+            wanted = target[repeat]
+            prefix_drop = torch.zeros(env.n,dtype=torch.bool)
+            for prefix in actions:
+                _,lost = task.step(prefix[repeat],start_position,record_tactile=False)
+                prefix_drop |= lost
+        elif t:
+            snapshot = {k:v[canonical] for k,v in env.snapshot().items()}
+            env.restore(snapshot,repeat,warmup=0,record_tactile=False)
         variants = rng.uniform(-1,1,(count,repeats,task.actions)).astype('float32')
         n_local = repeats//2
         variants[:,:n_local] = np.clip(previous[:,None].numpy()+.3*variants[:,:n_local],-1,1)
