@@ -3,11 +3,20 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import torch
 
 from .gym_env import GymReorientationEnv
 from .lewm_rgb import ReorientationRGB
-from .tactile_ppo import quaternion_error
+from .lewm_control import goal_panel
+
+
+def vision_goal_panel(grasps, seed):
+    ids, goals, labels = goal_panel(grasps,seed)
+    near = np.concatenate([np.zeros((1,3)),5*np.eye(3),-5*np.eye(3)]).astype('float32')
+    return (np.concatenate([ids,np.repeat(grasps,len(near))]),
+            np.concatenate([goals,np.tile(near,(len(grasps),1))]),
+            labels + [('near_identity','small',0.)]*(len(grasps)*len(near)))
 
 
 class VisionTask:

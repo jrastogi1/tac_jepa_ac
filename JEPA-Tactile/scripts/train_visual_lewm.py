@@ -9,9 +9,9 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from jepa_tactile.reorientation.lewm_control import goal_panel, sample_goals
+from jepa_tactile.reorientation.lewm_control import sample_goals
 from jepa_tactile.reorientation.lewm_vision import GoalImageActor, VisualLeWM
-from jepa_tactile.reorientation.lewm_vision_task import VisionTask
+from jepa_tactile.reorientation.lewm_vision_task import VisionTask, vision_goal_panel
 from jepa_tactile.reorientation.tactile_ppo import goal_quaternion, quaternion_error, relative_rotvec
 from train_tactile_lewm import digest, save
 
@@ -214,13 +214,7 @@ class Training:
         return float(loss.detach())
 
     def evaluate(self,split,tag):
-        ids,goals,groups = goal_panel(self.task.groups[split],7123 if split=='validation' else 8383)
-        # Add identity and signed five-degree goals to the broad SO(3) panel.
-        grasps = self.task.groups[split]
-        near = np.concatenate([np.zeros((1,3)),5*np.eye(3),-5*np.eye(3)]).astype('float32')
-        ids = np.concatenate([ids,np.repeat(grasps,len(near))])
-        goals = np.concatenate([goals,np.tile(near,(len(grasps),1))])
-        groups += [('near_identity','small',0.)]*(len(grasps)*len(near))
+        ids,goals,groups = vision_goal_panel(self.task.groups[split],7123 if split=='validation' else 8383)
         if self.args.fast_eval:
             ids,goals,groups = ids[:self.task.env.n],goals[:self.task.env.n],groups[:self.task.env.n]
         labels = np.array([g[0] for g in groups])

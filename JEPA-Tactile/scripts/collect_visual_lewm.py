@@ -13,7 +13,7 @@ from jepa_tactile.reorientation.progress import restore_causal
 from jepa_tactile.reorientation.tactile_ppo import goal_quaternion, quaternion_error
 
 
-def collect(task, rng, split, search, batch):
+def collect(task, rng, split, search, batch, mpc_labels=False):
     env = task.env
     repeats = 24 if search else 1
     count = env.n//repeats
@@ -33,11 +33,15 @@ def collect(task, rng, split, search, batch):
     dropped = torch.zeros(count,dtype=torch.bool)
     init_error = quaternion_error(initial[:,3:7],target)
     images, tactile, actions, anchors = [], [], [], []
+    states, retention = [], []
     goal_rgb = task.rgb.goal(initial.to(task.device),target.to(task.device)).cpu()
     for decision in range(task.decisions+1):
         image, force = task.frames(canonical)
         images.append(image.cpu())
         tactile.append(force.cpu())
+        if mpc_labels:
+            states.append(task.state()[canonical])
+            retention.append((~dropped).clone())
         if decision == task.decisions:
             break
         before = quaternion_error(task.state()[canonical,3:7],target)
@@ -73,8 +77,11 @@ def collect(task, rng, split, search, batch):
     info = dict(split=split, search=search, episodes=count, success=int(success.sum()),
                 anchor_steps=int(anchor.sum()), mean_final_error=float(after.mean()),
                 mean_initial_error=float(init_error.mean()))
-    return dict(rgb=torch.stack(images,1), tactile=torch.stack(tactile,1), actions=torch.stack(actions,1),
-                goal=goal_rgb, anchor=anchor, grasp_id=selection.tolist(), info=info)
+    result = dict(rgb=torch.stack(images,1), tactile=torch.stack(tactile,1), actions=torch.stack(actions,1),
+                  goal=goal_rgb, anchor=anchor, grasp_id=selection.tolist(), info=info)
+    if mpc_labels:
+        result.update(state=torch.stack(states,1), retained=torch.stack(retention,1))
+    return result
 
 
 def main():
@@ -84,6 +91,7 @@ def main():
     p.add_argument('--random-batches',type=int,default=24)
     p.add_argument('--search-batches',type=int,default=60)
     p.add_argument('--validation-batches',type=int,default=3)
+    p.add_argument('--mpc-labels',action='store_true')
     a = p.parse_args()
     a.out.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(2)
@@ -95,7 +103,7 @@ def main():
                                          ('validation',False,a.validation_batches,7283)]:
             rng = np.random.default_rng(seed)
             for batch in range(batches):
-                rows = collect(task,rng,split,search,batch)
+                rows = collect(task,rng,split,search,batch,a.mpc_labels)
                 path = a.out/f'{split}-{"search" if search else "random"}-{batch:03d}.pt'
                 torch.save(rows,path)
                 entries.append(dict(path=path.name,**rows['info']))
@@ -103,7 +111,7 @@ def main():
     finally:
         task.close()
     (a.out/'manifest.json').write_text(json.dumps(dict(entries=entries,bank_sha256=task.bank_hash,
-        decisions=task.decisions,hold=task.hold,actions=task.actions),indent=2))
+        decisions=task.decisions,hold=task.hold,actions=task.actions,mpc_labels=a.mpc_labels),indent=2))
 
 
 if __name__ == '__main__':
