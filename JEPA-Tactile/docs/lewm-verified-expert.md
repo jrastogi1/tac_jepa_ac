@@ -17,3 +17,5 @@ The first allocation, 8466523, published 23 verified trajectories. It was stoppe
 Allocation 8466534 stopped on an uninitialized prefix-drop flag. Allocation 8466535 resumes the same verified manifest with the fix.
 
 The corrected single collector published 27 additional trajectories, bringing the starting set to 50. The three workers are assigned 984, 983 and 983 new trajectories with independent seeds. The CPU publisher appends only atomically published worker shards and enforces the combined 3,000 count. The GPU quota permits two collection workers alongside the separately running PPO expert and the MPC retraining job. Slurm schedules the third as a GPU slot frees.
+
+Job 8466567 can resume manifest publication if job 8466560 reaches its time limit. If the original retraining allocation ends before writing the final evaluation, job 8466569 starts the full-data schedule from the most recent saved model and optimizer in `train-recovery/`.

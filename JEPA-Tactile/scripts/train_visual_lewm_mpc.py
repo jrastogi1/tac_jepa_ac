@@ -42,6 +42,11 @@ class Campaign:
         self.expert_entries = []
         self.expert_labels = []
         self.optimizer = torch.optim.AdamW(self.world.parameters(),lr=2e-4,weight_decay=.001)
+        if args.bootstrap_init:
+            carried = torch.load(args.bootstrap_init,map_location='cpu',weights_only=True)
+            assert carried['settings']['mode']==args.mode and carried['settings']['bank_sha256']==task.bank_hash
+            self.world.load_state_dict(carried['model'])
+            self.optimizer.load_state_dict(carried['optimizer'])
         self.settings = dict(mode=args.mode,seed=args.seed,horizon=args.horizon,rounds=args.rounds,
             candidates=args.candidates,stages=args.stages,updates_per_stage=args.updates,
             online_batches=args.online_batches,decisions=task.decisions,hold=task.hold,envs=task.env.n,
@@ -50,7 +55,8 @@ class Campaign:
             bank_sha256=task.bank_hash,device=torch.cuda.get_device_name(),
             goal_image_training=len(self.goals[0]),goal_image_validation=len(self.goal_val[0]),
             solve_overall=args.solve_overall,solve_each_group=args.solve_each_group,
-            verified_expert_replay=str(args.expert_replay) if args.expert_replay else None)
+            verified_expert_replay=str(args.expert_replay) if args.expert_replay else None,
+            bootstrap_initialization_sha256=digest(args.bootstrap_init) if args.bootstrap_init else None)
         (args.out/'manifest.json').write_text(json.dumps(self.settings,indent=2))
         print(json.dumps(self.settings),flush=True)
 
@@ -356,6 +362,7 @@ def main():
     p.add_argument('--expert-replay',type=Path)
     p.add_argument('--expert-bootstrap-updates',type=int,default=1000)
     p.add_argument('--init',type=Path,required=True)
+    p.add_argument('--bootstrap-init',type=Path)
     p.add_argument('--source',type=Path,default=Path('runs/gym-equivalent-v1'))
     p.add_argument('--envs',type=int,default=16)
     p.add_argument('--batch',type=int,default=64)
