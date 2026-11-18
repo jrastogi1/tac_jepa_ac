@@ -7,6 +7,7 @@
 [submodule "manifeel-isaacgymenvs"]
 	path = manifeel-isaacgymenvs
 	url = https://github.com/jrastogi1/manifeel-isaacgymenvs.git
+	branch = merged-valve-task
 [submodule "tactile"]
 	path = tactile
 	url = https://github.com/jrastogi1/tactile.git
