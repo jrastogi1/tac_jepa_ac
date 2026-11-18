@@ -39,8 +39,8 @@ class VisionTask:
         center = self.bank['object_state'][self.groups['train'],:3].mean(0)
         self.rgb = ReorientationRGB(self.env, center, device)
 
-    def restore(self, ids):
-        self.env.restore(self.bank,ids)
+    def restore(self, ids, *, record_tactile=True):
+        self.env.restore(self.bank,ids,record_tactile=record_tactile)
         initial = self.env.score_state()['state']
         render_pose = self.rgb.observed_poses()[:,0].cpu()
         if (render_pose[:,:3]-initial[:,:3]).abs().max() > 1e-4:
@@ -54,12 +54,12 @@ class VisionTask:
         tactile = self.env.last_force if ids is None else self.env.last_force[ids]
         return self.rgb.render(self.rgb.observed_poses(ids)), tactile.to(self.device)
 
-    def step(self, action, position):
+    def step(self, action, position, *, record_tactile=True):
         action = action.detach().cpu().clamp(-1,1)
         target = self.env.base + .3*(action[:,:4]@self.env.synergies.T) + .15*action[:,4:]
         dropped = torch.zeros(len(action),dtype=torch.bool)
         for _ in range(self.hold):
-            self.env.command(target)
+            self.env.command(target,record_tactile=record_tactile)
             state = self.state()
             dropped |= (state[:,:3]-position).norm(dim=-1) >= self.env.cfg['drop_distance']
         return state,dropped

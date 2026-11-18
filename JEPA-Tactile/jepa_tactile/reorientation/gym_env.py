@@ -192,7 +192,7 @@ class GymReorientationEnv:
                 result[i,channel] += sign*float(contact['lambda'])*normal
         return torch.from_numpy(result)
 
-    def command(self, q):
+    def command(self, q, *, record_tactile=True):
         q = torch.as_tensor(q,dtype=torch.float32,device='cpu')
         if q.shape != (self.n,16) or not torch.isfinite(q).all():
             raise ValueError('Expected finite [N,16] joint targets')
@@ -203,15 +203,18 @@ class GymReorientationEnv:
             self.gym.fetch_results(self.sim,True)
         self.gym.refresh_actor_root_state_tensor(self.sim)
         self.gym.refresh_dof_state_tensor(self.sim)
-        self.last_force = self._normal_forces()
-        self.history = torch.cat((self.history[:,1:],self.last_force[:,None]),dim=1)
-        return self.observe()
+        if record_tactile:
+            self.last_force = self._normal_forces()
+            self.history = torch.cat((self.history[:,1:],self.last_force[:,None]),dim=1)
+            return self.observe()
+        return None
 
-    def step(self, action):
+    def step(self, action, *, record_tactile=True):
         action = torch.as_tensor(action,dtype=torch.float32,device='cpu')
         if action.shape != (self.n,4) or not torch.isfinite(action).all():
             raise ValueError('Expected finite [N,4] synergy actions')
-        return self.command(self.base+self.cfg['action_scale']*(action.clamp(-1,1)@self.synergies.T))
+        return self.command(self.base+self.cfg['action_scale']*(action.clamp(-1,1)@self.synergies.T),
+                            record_tactile=record_tactile)
 
     def observe(self):
         return self.history.clone()
@@ -235,7 +238,7 @@ class GymReorientationEnv:
         return dict(joint_pos=self.dofs[:,self.ids,0].clone(),joint_vel=self.dofs[:,self.ids,1].clone(),
                     object_state=state,targets=self.targets.clone(),base=self.base.clone(),history=self.history.clone())
 
-    def restore(self, bank, indices=None, warmup=10):
+    def restore(self, bank, indices=None, warmup=10, *, record_tactile=True):
         ix = torch.arange(self.n) if indices is None else torch.as_tensor(indices,dtype=torch.long)
         if len(ix) != self.n:
             raise ValueError('One snapshot index is required per environment')
@@ -255,7 +258,7 @@ class GymReorientationEnv:
             raise AssertionError(('Snapshot state transfer mismatch',self.restore_audit))
         self.history.zero_(); self.last_force.zero_()
         for _ in range(warmup):
-            self.step(torch.zeros(self.n,4))
+            self.step(torch.zeros(self.n,4),record_tactile=record_tactile)
         self.initial_position = self.roots[:,1,:3].clone()
 
     def score_state(self):

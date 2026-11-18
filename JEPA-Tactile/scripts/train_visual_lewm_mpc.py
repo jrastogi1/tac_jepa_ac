@@ -1,6 +1,7 @@
 """Train and refine multiview LeWM with closed-loop CEM instead of a policy network."""
 import argparse
 import json
+import time
 from pathlib import Path
 
 from isaacgym import gymapi
@@ -36,6 +37,10 @@ class Campaign:
         self.train,self.validation,self.library = self.read_replay()
         self.goals,self.goal_val = self.goal_replay()
         self.online = []
+        self.experts = []
+        self.expert_weights = np.empty(0)
+        self.expert_entries = []
+        self.expert_labels = []
         self.optimizer = torch.optim.AdamW(self.world.parameters(),lr=2e-4,weight_decay=.001)
         self.settings = dict(mode=args.mode,seed=args.seed,horizon=args.horizon,rounds=args.rounds,
             candidates=args.candidates,stages=args.stages,updates_per_stage=args.updates,
@@ -44,7 +49,8 @@ class Campaign:
             training_episodes=len(self.train['rgb']),validation_episodes=len(self.validation['rgb']),
             bank_sha256=task.bank_hash,device=torch.cuda.get_device_name(),
             goal_image_training=len(self.goals[0]),goal_image_validation=len(self.goal_val[0]),
-            solve_overall=args.solve_overall,solve_each_group=args.solve_each_group)
+            solve_overall=args.solve_overall,solve_each_group=args.solve_each_group,
+            verified_expert_replay=str(args.expert_replay) if args.expert_replay else None)
         (args.out/'manifest.json').write_text(json.dumps(self.settings,indent=2))
         print(json.dumps(self.settings),flush=True)
 
@@ -60,9 +66,16 @@ class Campaign:
             rows = torch.load(path/entry['path'],map_location='cpu',weights_only=True)
             split = entry['split']
             assert set(rows['grasp_id']).issubset(task.groups[split])
+            if self.args.expert_replay and entry['search']:
+                continue
             shards[split].append({k:rows[k] for k in keys})
             if split=='train' and entry['search']:
                 demos.append({k:rows[k] for k in ['state','retained','actions','anchor']})
+        train,val = [{k:v.to(self.device) for k,v in merge(shards[split]).items()} for split in ('train','validation')]
+        return train,val,self.make_library(demos) if demos else {}
+
+    def make_library(self,demos):
+        task = self.task
         labels = merge(demos)
         library = {}
         for h in range(1,self.args.horizon+1):
@@ -73,8 +86,74 @@ class Campaign:
             keep = labels['retained'][:,start+h] & labels['anchor'][:,start]
             library[h] = action[keep].to(self.device),quaternion_multiply(end[keep],conjugate(current[keep])).to(self.device)
             assert len(library[h][0])>0
-        train,val = [{k:v.to(self.device) for k,v in merge(shards[split]).items()} for split in ('train','validation')]
-        return train,val,library
+        return library
+
+    def refresh_experts(self):
+        root = self.args.expert_replay
+        path = root/'manifest.json'
+        if not path.exists():
+            return False,False
+        manifest = json.loads(path.read_text())
+        task = self.task
+        assert manifest['mpc_labels'] and manifest['bank_sha256']==task.bank_hash
+        assert (manifest['actions'],manifest['decisions'],manifest['hold'])==(task.actions,task.decisions,task.hold)
+        entries = manifest['entries']
+        assert self.expert_entries == entries[:len(self.expert_entries)]
+        new = entries[len(self.expert_entries):]
+        for entry in new:
+            assert entry['verified'] and entry['split']=='train'
+            data = torch.load(root/entry['path'],map_location='cpu',weights_only=True)
+            assert set(data['grasp_id']).issubset(task.groups['train'])
+            assert len(data['rgb'])==entry['episodes'] and data['retained'].all()
+            goal = goal_quaternion(data['state'][:,0,3:7],data['goals_deg']/30.)
+            assert (quaternion_error(data['state'][:,-1,3:7],goal)<=5.).all()
+            self.experts.append({k:data[k].to(self.device) for k in self.train})
+            self.expert_labels.append({k:data[k] for k in ('state','retained','actions','anchor')})
+        self.expert_entries = entries
+        if new:
+            counts = np.asarray([entry['episodes'] for entry in entries],dtype=float)
+            self.expert_weights = counts/counts.sum()
+            self.log('experts',dict(ingested=int(counts.sum()),target=manifest['target'],
+                                   complete=manifest['complete'],angle_counts=manifest['angle_counts']))
+        if manifest['complete']:
+            assert sum(entry['episodes'] for entry in entries)==manifest['target']
+            self.library = self.make_library(self.expert_labels)
+            self.settings['verified_expert_count'] = manifest['target']
+            self.settings['verified_expert_sha256'] = digest(path)
+            self.settings['verified_expert_angle_counts'] = manifest['angle_counts']
+            (self.args.out/'manifest.json').write_text(json.dumps(self.settings,indent=2))
+        return bool(new),manifest['complete']
+
+    def training_replay(self):
+        if self.online and self.rng.random()<(.25 if self.experts else .45):
+            return self.online[self.rng.integers(len(self.online))]
+        if self.experts and self.rng.random()<.65:
+            return self.experts[self.rng.choice(len(self.experts),p=self.expert_weights)]
+        return self.train
+
+    def bootstrap_experts(self):
+        # Only published, verified shards participate in collection-time
+        # updates. The full comparison starts after loading the final manifest.
+        deadline = time.monotonic()+3600.
+        block = 0
+        print('Waiting for published uninterrupted expert replays',flush=True)
+        while True:
+            new,complete = self.refresh_experts()
+            if complete:
+                return
+            if new:
+                deadline = time.monotonic()+3600.
+                block += 1
+                for step in range(self.args.expert_bootstrap_updates):
+                    loss = self.train_step(self.training_replay(),min(3,self.args.horizon),self.args.batch)
+                    if step==0 or step+1==self.args.expert_bootstrap_updates:
+                        self.log('expert-training',dict(block=block,step=step+1,loss=loss))
+                save(dict(model=self.world.state_dict(),optimizer=self.optimizer.state_dict(),settings=self.settings),
+                     self.args.out/'expert-bootstrap.pt')
+            elif time.monotonic()>deadline:
+                raise RuntimeError('No new verified expert shards published for one hour')
+            else:
+                time.sleep(20.)
 
     @torch.no_grad()
     def goal_replay(self):
@@ -236,13 +315,13 @@ class Campaign:
 
     def run(self):
         a = self.args
+        if a.expert_replay:
+            self.bootstrap_experts()
         checkpoint = a.out/'best.pt'
         best = (-1.,-float('inf'))
         for stage in range(1,a.stages+1):
             for step in range(1,a.updates+1):
-                replay = self.train
-                if self.online and self.rng.random()<.45:
-                    replay = self.online[self.rng.integers(len(self.online))]
+                replay = self.training_replay()
                 h = min(a.horizon,1+(step-1)//max(1,a.updates//5)) if stage==1 else a.horizon
                 loss = self.train_step(replay,h,a.batch)
                 if step==1 or step%2000==0 or step==a.updates:
@@ -274,6 +353,8 @@ def main():
     p.add_argument('--mode',choices=('vision','vision-tactile'),required=True)
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--replay',type=Path,required=True)
+    p.add_argument('--expert-replay',type=Path)
+    p.add_argument('--expert-bootstrap-updates',type=int,default=1000)
     p.add_argument('--init',type=Path,required=True)
     p.add_argument('--source',type=Path,default=Path('runs/gym-equivalent-v1'))
     p.add_argument('--envs',type=int,default=16)
@@ -289,7 +370,7 @@ def main():
     p.add_argument('--solve-each-group',type=float,default=.80)
     p.add_argument('--fast-eval',action='store_true')
     a = p.parse_args()
-    if a.candidates<12 or min(a.rounds,a.updates,a.stages,a.online_batches,a.horizon,a.batch,a.envs)<1 or a.horizon>VisionTask.decisions:
+    if a.candidates<12 or min(a.rounds,a.updates,a.stages,a.online_batches,a.horizon,a.batch,a.envs,a.expert_bootstrap_updates)<1 or a.horizon>VisionTask.decisions:
         p.error('Require positive budgets, at least 12 CEM candidates, and a horizon within the episode')
     a.out.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(2)
