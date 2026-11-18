@@ -1,0 +1,55 @@
+{
+  "physics_dt": 0.008333333333333333,
+  "tactile_dt": 0.01,
+  "decimation": 12,
+  "episode_seconds": 20.0,
+  "table_height": 0.65,
+  "robot_base_height": 0.0,
+  "table_size_xy": [
+    0.45,
+    0.8
+  ],
+  "table_center_xy": [
+    0.6,
+    0.0
+  ],
+  "spawn_center": [
+    0.6,
+    0.0
+  ],
+  "spawn_half_range": [
+    0.3,
+    0.15
+  ],
+  "spawn_axis_order": [
+    1,
+    0
+  ],
+  "goal_position": [
+    0.2,
+    -0.25,
+    0.12
+  ],
+  "goal_tolerance": 0.05,
+  "lift_height": 0.1,
+  "success_hold_seconds": 0.0,
+  "lift_reference": "origin",
+  "action_mode": "position",
+  "observation_mode": "xela",
+  "reward_mode": "paper",
+  "reward_reach_weight": 1.0,
+  "reward_pick_weight": 1.0,
+  "reward_goal_weight": 1.0,
+  "reward_picked_bonus": 1.0,
+  "reward_velocity_weight": 0.001,
+  "action_arm_scale": 0.05,
+  "action_hand_scale": 0.1,
+  "object_id": "008_pudding_box",
+  "object_mass": 0.187,
+  "skin_stiffness": 2000.0,
+  "skin_damping": 10.0,
+  "friction": 0.8,
+  "contact_offset": 0.002,
+  "rest_offset": 0.0,
+  "seed": 0
+}

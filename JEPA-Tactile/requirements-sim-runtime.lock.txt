@@ -1,0 +1,3 @@
+# Compatibility entry point; shared versions come from ../requirements.txt.
+# Install from JEPA-Tactile. See docs/jai-runtime.md.
+-r requirements-jai.txt

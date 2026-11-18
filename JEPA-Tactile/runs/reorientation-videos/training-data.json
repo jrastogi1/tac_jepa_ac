@@ -1,0 +1,18 @@
+{
+  "title": "Training data replay",
+  "source": "data/reorientation-shared-v1/transitions.npz",
+  "episode_id": 7,
+  "grasp_id": 27,
+  "split": "train",
+  "phase": "constant micro-rotation",
+  "selection": "First complete constant-action training episode by episode ID",
+  "replay_mean_position_error_m": 0.0,
+  "replay_mean_angle_error_degrees": 0.0357620649843377,
+  "replay_max_angle_error_degrees": 0.07912936529690494,
+  "scope": "Physical replay of recorded actions; contact solver caches are not restored bitwise",
+  "success": null,
+  "frames": 51,
+  "control_dt": 0.03333333333333333,
+  "playback_speed": 0.25,
+  "physics_poses": true
+}

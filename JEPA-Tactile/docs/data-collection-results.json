@@ -1,0 +1,131 @@
+{
+  "version": "proposal-collection-v1",
+  "episodes": 68,
+  "transitions": 8996,
+  "contact_episodes": 52,
+  "counts": {
+    "train/door": 9,
+    "validation/door": 3,
+    "train/grasp": 27,
+    "validation/grasp": 9,
+    "train/valve": 6,
+    "validation/valve": 2,
+    "test/grasp": 12
+  },
+  "coverage": [
+    {
+      "split": "train",
+      "task": "grasp",
+      "episodes": 27,
+      "contact_episodes": 21,
+      "transitions": 3925,
+      "contact_fraction": 0.19180161943319837,
+      "successes": 0
+    },
+    {
+      "split": "train",
+      "task": "door",
+      "episodes": 9,
+      "contact_episodes": 3,
+      "transitions": 987,
+      "contact_fraction": 0.06124497991967871,
+      "successes": 0
+    },
+    {
+      "split": "train",
+      "task": "valve",
+      "episodes": 6,
+      "contact_episodes": 4,
+      "transitions": 746,
+      "contact_fraction": 0.24867021276595744,
+      "successes": 1
+    },
+    {
+      "split": "validation",
+      "task": "grasp",
+      "episodes": 9,
+      "contact_episodes": 8,
+      "transitions": 1173,
+      "contact_fraction": 0.12436548223350254,
+      "successes": 0
+    },
+    {
+      "split": "validation",
+      "task": "door",
+      "episodes": 3,
+      "contact_episodes": 2,
+      "transitions": 190,
+      "contact_fraction": 0.17616580310880828,
+      "successes": 0
+    },
+    {
+      "split": "validation",
+      "task": "valve",
+      "episodes": 2,
+      "contact_episodes": 2,
+      "transitions": 184,
+      "contact_fraction": 0.3172043010752688,
+      "successes": 1
+    },
+    {
+      "split": "test",
+      "task": "grasp",
+      "episodes": 12,
+      "contact_episodes": 12,
+      "transitions": 1791,
+      "contact_fraction": 0.19689406544647808,
+      "successes": 0
+    }
+  ],
+  "quality_warnings": [
+    "validation/021_bleach_cleanser: no measured tactile contact"
+  ],
+  "stage_readiness": {
+    "force_native_fusion_minimum_four_contact_groups": true,
+    "force_native_dynamics_contact_in_each_task_split": true,
+    "primary_pretrained_magnetic_encoder": false
+  },
+  "fusion_counts": {
+    "train": 28,
+    "validation": 12
+  },
+  "fusion_frames": 968,
+  "fusion_contact_frames": 894,
+  "training_compatibility": {
+    "domain": "force",
+    "model": "force_native",
+    "training_performed": false,
+    "magnetic_calibration_available": false,
+    "splits": {
+      "train": {
+        "dynamics_episodes": 42,
+        "dynamics_batch_shape": [
+          4,
+          4,
+          22
+        ],
+        "fusion_episodes": 28,
+        "latent_shape": [
+          4,
+          128
+        ]
+      },
+      "validation": {
+        "dynamics_episodes": 14,
+        "dynamics_batch_shape": [
+          4,
+          4,
+          22
+        ],
+        "fusion_episodes": 12,
+        "latent_shape": [
+          4,
+          128
+        ]
+      }
+    },
+    "held_out_object_episodes": 12
+  },
+  "finalizer_exit": "COMPLETED 0:0",
+  "shutdown_check_exit": "COMPLETED 0:0"
+}

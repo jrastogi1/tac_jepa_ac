@@ -1,0 +1,411 @@
+{
+  "arm_source": "assets/vendor/isaac/Robots/UniversalRobots/ur5e/ur5e.usd",
+  "hand_source": "assets/generated/xela-hand.usd",
+  "object_source": "assets/vendor/isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd",
+  "mount_wrist_from_palm": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.11
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "arm_joints": [
+    {
+      "name": "shoulder_pan_joint",
+      "parent": "base_link",
+      "child": "shoulder_link",
+      "parent_from_joint": [
+        [
+          -0.9999999999999963,
+          8.74227765734757e-08,
+          0.0,
+          0.0
+        ],
+        [
+          -8.74227765734757e-08,
+          -0.9999999999999963,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0000000000000002,
+          0.16249999403953552
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "child_from_joint": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": "Z"
+    },
+    {
+      "name": "shoulder_lift_joint",
+      "parent": "shoulder_link",
+      "child": "upper_arm_link",
+      "parent_from_joint": [
+        [
+          0.9999999999999998,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.9999999999999998,
+          0.0
+        ],
+        [
+          0.0,
+          0.9999999999999998,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "child_from_joint": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": "Z"
+    },
+    {
+      "name": "elbow_joint",
+      "parent": "upper_arm_link",
+      "child": "forearm_link",
+      "parent_from_joint": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.42500001192092896
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "child_from_joint": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": "Z"
+    },
+    {
+      "name": "wrist_1_joint",
+      "parent": "forearm_link",
+      "child": "wrist_1_link",
+      "parent_from_joint": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3921999931335449
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.13330000638961792
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "child_from_joint": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": "Z"
+    },
+    {
+      "name": "wrist_2_joint",
+      "parent": "wrist_1_link",
+      "child": "wrist_2_link",
+      "parent_from_joint": [
+        [
+          0.9999999999999998,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.9999999999999998,
+          -0.09969999641180038
+        ],
+        [
+          0.0,
+          0.9999999999999998,
+          0.0,
+          -2.0448811047235615e-11
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "child_from_joint": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": "Z"
+    },
+    {
+      "name": "wrist_3_joint",
+      "parent": "wrist_2_link",
+      "child": "wrist_3_link",
+      "parent_from_joint": [
+        [
+          0.9999999999999922,
+          8.74227797414646e-08,
+          -8.74227797414646e-08,
+          0.0
+        ],
+        [
+          8.74227797414646e-08,
+          3.83026943495679e-15,
+          0.999999999999996,
+          0.09960000216960907
+        ],
+        [
+          8.74227797414646e-08,
+          -0.999999999999996,
+          -3.774758283725532e-15,
+          -2.0428301411579142e-11
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "child_from_joint": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "axis": "Z"
+    }
+  ],
+  "initial_arm_joint_positions": [
+    -0.4961821331567464,
+    -2.1857578647735214,
+    2.2348294488624454,
+    -1.619867910880834,
+    1.570796239364434,
+    -1.0746141936401525
+  ],
+  "object_half_extents_m": [
+    0.0338296894618193,
+    0.03385712905547478,
+    0.050927499586474134
+  ],
+  "object_source_mass_kg": 0.3490000069141388,
+  "object_collision": {
+    "approximation": "watertight convex hull of the source visual mesh",
+    "vertices": 709,
+    "triangles": 1414,
+    "volume_m3": 0.0003573512206535599
+  },
+  "assumptions": [
+    "110 mm axial flange spacer; mounting calibration unavailable",
+    "Source YCB mass retained; configurable friction/compliance are development values",
+    "Hand self collisions disabled; all hand-object and object-table collisions enabled"
+  ],
+  "source_sha256": {
+    "assets/vendor/isaac/Robots/UniversalRobots/ur5e/ur5e.usd": "d7a290e94f3de151fdf660007f6a53448cbda8cf558d83fd04a91c00eda5bbc7",
+    "assets/generated/xela-hand.usd": "54e342f0a22aeaea9ee910e90f31023697197c34eba7f9d81cb7136f99b029ab",
+    "assets/vendor/isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd": "f0d454d8f42b518a7cd378adf0a43b45e9222ea60dc14d703192b7f5eda2f1b0"
+  }
+}

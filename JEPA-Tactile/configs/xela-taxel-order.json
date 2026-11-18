@@ -1,0 +1,124 @@
+{
+  "input_axes": [
+    "batch",
+    "time",
+    "taxel",
+    "magnetic_channel"
+  ],
+  "history_frames": 10,
+  "sample_hz": 100,
+  "taxels": 368,
+  "channels": 3,
+  "patches": [
+    {
+      "sensor_link": "3aftc_palm_link",
+      "start": 0,
+      "stop": 30,
+      "taxels": 30
+    },
+    {
+      "sensor_link": "link_15_4x4_palm_link",
+      "start": 30,
+      "stop": 46,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "link_14_4x4_palm_link",
+      "start": 46,
+      "stop": 62,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "0aftc_palm_link",
+      "start": 62,
+      "stop": 92,
+      "taxels": 30
+    },
+    {
+      "sensor_link": "link_2_4x4_palm_link",
+      "start": 92,
+      "stop": 108,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "link_1A_4x4_palm_link",
+      "start": 108,
+      "stop": 124,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "link_1B_4x4_palm_link",
+      "start": 124,
+      "stop": 140,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "1aftc_palm_link",
+      "start": 140,
+      "stop": 170,
+      "taxels": 30
+    },
+    {
+      "sensor_link": "link_6_4x4_palm_link",
+      "start": 170,
+      "stop": 186,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "link_5A_4x4_palm_link",
+      "start": 186,
+      "stop": 202,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "link_5B_4x4_palm_link",
+      "start": 202,
+      "stop": 218,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "2aftc_palm_link",
+      "start": 218,
+      "stop": 248,
+      "taxels": 30
+    },
+    {
+      "sensor_link": "link_10_4x4_palm_link",
+      "start": 248,
+      "stop": 264,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "link_9A_4x4_palm_link",
+      "start": 264,
+      "stop": 280,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "link_9B_4x4_palm_link",
+      "start": 280,
+      "stop": 296,
+      "taxels": 16
+    },
+    {
+      "sensor_link": "ahr_palm_2_4x6_palm_link",
+      "start": 296,
+      "stop": 320,
+      "taxels": 24
+    },
+    {
+      "sensor_link": "ahr_palm_1_4x6_palm_link",
+      "start": 320,
+      "stop": 344,
+      "taxels": 24
+    },
+    {
+      "sensor_link": "ahr_palm_3_4x6_palm_link",
+      "start": 344,
+      "stop": 368,
+      "taxels": 24
+    }
+  ],
+  "source": "external/tactile-jepa/tactile_ssl/data/xela/utils.py:XELA_FLATTEN_ORDER",
+  "note": "Ordering only. Geometry, local frames, and force-to-magnetic calibration remain to be validated."
+}

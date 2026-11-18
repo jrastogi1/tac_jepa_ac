@@ -1,0 +1,49 @@
+{
+  "tactile_jepa": {
+    "repository": "https://github.com/jrastogi1/tactile.git",
+    "commit": "7879f994245d092360fbf1ec770f2562ec12eab1"
+  },
+  "xela_checkpoint": {
+    "repository": "Tactile-JEPA/tactile-jepa-xela",
+    "revision": "1d68f0f5eee367888fa3c97a39546ad101a9b847"
+  },
+  "vjepa2": {
+    "repository": "https://github.com/facebookresearch/vjepa2.git",
+    "commit": "204698b45b3712590f06245fbfba32d3be539812"
+  },
+  "target_runtime": {
+    "requirements": "../requirements.txt",
+    "python": "3.8",
+    "simulator": "Isaac Gym",
+    "isaacgym": "1.0rc4",
+    "package": "IsaacGym_Preview_TacSL_Package",
+    "migration_status": "Dependency and source pins aligned; native GPU runtime verified; legacy Isaac Lab task port incomplete",
+    "tacsl_archive": {
+      "url": "https://drive.usercontent.google.com/download?id=13dFRF9EXpzIWaJF2Z6f7BsuPUGQkPE8v&export=download&confirm=t",
+      "sha256": "532517b65aaa98141f8fed501c703990120b2f4c85315e092ace1c92dd2e7edf",
+      "source": "https://github.com/purdue-mars/manifeel#1-installation"
+    },
+    "isaacgymenvs_commit": "c2c34de5e21e83e169dc5bcf0cdb6390d0b1bce5",
+    "native_asset_loading": {
+      "task": "AllegroKukaXela",
+      "robot_asset": "kuka_allegro_xela.urdf",
+      "inertia": "override_inertia=True; computed from collision geometry with original body masses",
+      "registration": "scripts/run_jai_task.py"
+    }
+  },
+  "legacy_isaaclab_runtime": {
+    "isaac_lab": {
+      "repository": "https://github.com/isaac-sim/IsaacLab.git",
+      "tag": "v2.3.2",
+      "commit": "37ddf626871758333d6ed89cf64ad702aef127d0"
+    },
+    "isaac_sim": "5.1.0",
+    "isaac_sim_standalone_renderer": {
+      "version": "6.0.0",
+      "container": "nvcr.io/nvidia/isaac-sim@sha256:a9d06fb72cc2b39b2bf1cacc002e9f7cd1a5bbe3c3cfbbcf2e6de3a1d726d101",
+      "python": "3.12",
+      "purpose": "Standalone RTX rendering; isolated from the Lab 2.3.2 / Python 3.11 force-simulation environment"
+    },
+    "isaac_sim_container": "nvcr.io/nvidia/isaac-sim@sha256:93b0f99635ab126fb5b33298d513c11520f119f0ee60ff8414ccef67ea977829"
+  }
+}
