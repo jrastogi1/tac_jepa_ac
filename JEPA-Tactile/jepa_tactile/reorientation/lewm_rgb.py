@@ -33,6 +33,7 @@ class ReorientationRGB:
     def __init__(self, env, center, device):
         self.env = env
         self.device = torch.device(device)
+        self.fused = self.device.type == 'cuda' and torch.cuda.get_device_capability(self.device)[0] >= 7
         urdf = ROOT/'assets/generated/gym-reorientation/allegro.urdf'
         links = {link.attrib['name']: link for link in ET.parse(urdf).getroot().findall('link')}
         bounds = [(np.zeros(3), np.asarray(env.cfg['size']) / 2)]
@@ -76,9 +77,9 @@ class ReorientationRGB:
 
     @torch.no_grad()
     def render(self, pose):
-        return torch.cat([self._render(batch) for batch in pose.split(32)])
+        return torch.cat([self._render(batch, fused=self.fused) for batch in pose.split(32)])
 
-    def _render(self, pose):
+    def _render(self, pose, fused=False):
         n, bodies = pose.shape[:2]
         mat = rotation_matrix(pose[...,3:7])
         centers = self.centers[:bodies]
@@ -88,6 +89,9 @@ class ReorientationRGB:
         origin = torch.einsum('nbvpi,nbij->nbvpj',sample,mat)-centers[None,:,None,None,:]
         ray = torch.einsum('vi,nbij->nbvj', self.direction,mat)[:,:,:,None]
         ray = torch.where(ray.abs()<1e-8,torch.where(ray<0,-1e-8,1e-8),ray)
+        if fused:
+            from .lewm_rgb_cuda import shade
+            return shade(origin,ray,half,self.colors,self.size)
         distances1 = (-half[None,:,None,None]-origin)/ray
         distances2 = (half[None,:,None,None]-origin)/ray
         enter, face = torch.minimum(distances1,distances2).max(-1)

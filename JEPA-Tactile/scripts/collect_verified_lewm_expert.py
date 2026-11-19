@@ -1,5 +1,6 @@
 """Search for rotations and keep only trajectories verified by continuous replay."""
 import argparse
+import fcntl
 import json
 from pathlib import Path
 
@@ -134,35 +135,65 @@ def main():
     p.add_argument('--max-batches',type=int,default=1600)
     p.add_argument('--seed',type=int,default=31127)
     p.add_argument('--resume',action='store_true')
+    p.add_argument('--backfill',action='store_true',
+                   help='Collect on a shared allocation until the dedicated worker takes over.')
     a = p.parse_args()
     if a.target<1 or a.candidates<8 or a.envs<a.candidates or a.envs%a.candidates or a.max_batches<1:
         p.error('Require positive budgets and an environment count divisible by the candidate count')
+    # Independent Slurm steps can cover the same worker serially. Only the
+    # lock owner opens its simulator or writes to its manifest and shard files.
+    lock_path = a.out.with_name(a.out.name+'.backfill.lock')
+    handoff = a.out.with_name(a.out.name+'.dedicated')
+    a.out.parent.mkdir(parents=True,exist_ok=True)
+    shared = a.out.with_name(a.out.name+'.shared')
+    if not a.backfill:
+        handoff.touch()
+    with lock_path.open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        if a.backfill:
+            if handoff.exists():
+                return
+            if not a.out.exists() or a.resume:
+                shared.touch()
+        if shared.exists():
+            a.resume = (a.out/'manifest.json').is_file()
+        collect(a,handoff if a.backfill else None,shared.exists())
+
+
+def collect(a,handoff,shared):
     manifest_path = a.out/'manifest.json'
     saved = json.loads(manifest_path.read_text()) if a.resume else None
+    if saved:
+        if (saved['target'],saved['seed'],saved['candidates']) != (a.target,a.seed,a.candidates):
+            raise ValueError('Collector target, seed or candidate count differs from the saved worker')
+        if 'envs' in saved and saved['envs'] != a.envs:
+            raise ValueError('Environment count differs from the saved worker')
     if saved and saved['complete']:
         print('All requested expert demonstrations are already verified',flush=True)
         return
-    a.out.mkdir(parents=True,exist_ok=a.resume)
+    a.out.mkdir(parents=True,exist_ok=a.resume or shared)
     torch.set_num_threads(2)
     task = VisionTask(a.envs,a.source)
     entries, pending = [], []
     accepted, replayed, branch_pass = 0,0,0
     angles = np.zeros(6,dtype=int)
     manifest = dict(bank_sha256=task.bank_hash,decisions=task.decisions,hold=task.hold,
-                    actions=task.actions,mpc_labels=True,entries=entries,seed=a.seed,
+                    actions=task.actions,mpc_labels=True,entries=entries,seed=a.seed,envs=a.envs,
                     target=a.target,candidates=a.candidates,verification='uninterrupted commanded replay',
                     search_prefix_replay_decisions=[8,16,20,22,23],
                     angle_edges_deg=EDGES.tolist(),complete=False)
     n = a.envs//a.candidates
     first = 1
     if saved:
-        for key in ('bank_sha256','decisions','hold','actions','target','candidates','seed','angle_edges_deg'):
+        for key in ('bank_sha256','decisions','hold','actions','angle_edges_deg'):
             assert saved[key]==manifest[key]
         accepted,replayed,branch_pass = (saved[key] for key in ('accepted','replayed','branch_successes'))
         entries.extend(saved['entries'])
         angles = np.asarray(saved['angle_counts'],dtype=int)
         first = saved['attempted']//n+1
     rng = np.random.default_rng(a.seed if first==1 else np.random.SeedSequence([a.seed,first]))
+    if saved and 'numpy_rng' in saved:
+        rng.bit_generator.state = saved['numpy_rng']
     last = a.max_batches+first-1
     try:
         for batch in range(first,last+1):
@@ -191,10 +222,14 @@ def main():
                 angles += np.bincount(np.searchsorted(EDGES[1:-1],theta),minlength=len(angles))
             manifest.update(accepted=accepted,attempted=batch*n,branch_successes=branch_pass,
                             replayed=replayed,angle_counts=angles.tolist(),complete=accepted>=a.target)
+            manifest['numpy_rng'] = rng.bit_generator.state
             write_manifest(manifest_path,manifest)
-            print(json.dumps(dict({k:v for k,v in manifest.items() if k not in ('entries','replayed')},**info,total_replayed=replayed)),flush=True)
+            print(json.dumps(dict({k:v for k,v in manifest.items() if k not in ('entries','replayed','numpy_rng')},**info,total_replayed=replayed)),flush=True)
             if manifest['complete']:
                 break
+            if handoff is not None and handoff.exists():
+                print('Dedicated allocation requested handoff at a published shard',flush=True)
+                return
     finally:
         task.close()
     if accepted<a.target:

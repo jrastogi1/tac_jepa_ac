@@ -41,14 +41,14 @@ class VisionTask:
 
     def restore(self, ids, *, record_tactile=True):
         self.env.restore(self.bank,ids,record_tactile=record_tactile)
-        initial = self.env.score_state()['state']
+        initial = self.env.object_state()
         render_pose = self.rgb.observed_poses()[:,0].cpu()
         if (render_pose[:,:3]-initial[:,:3]).abs().max() > 1e-4:
             raise RuntimeError('Renderer and simulator positions use different coordinates')
         return initial
 
     def state(self):
-        return self.env.score_state()['state']
+        return self.env.object_state()
 
     def frames(self, ids=None):
         tactile = self.env.last_force if ids is None else self.env.last_force[ids]
@@ -59,7 +59,7 @@ class VisionTask:
         target = self.env.base + .3*(action[:,:4]@self.env.synergies.T) + .15*action[:,4:]
         dropped = torch.zeros(len(action),dtype=torch.bool)
         for _ in range(self.hold):
-            self.env.command(target,record_tactile=record_tactile)
+            self.env.command(target,record_tactile=record_tactile,return_history=False)
             state = self.state()
             dropped |= (state[:,:3]-position).norm(dim=-1) >= self.env.cfg['drop_distance']
         return state,dropped

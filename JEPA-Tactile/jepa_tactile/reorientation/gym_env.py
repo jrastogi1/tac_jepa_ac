@@ -8,6 +8,7 @@ and normals separately. Their units/sign are tested with a known resting mass.
 import json
 from pathlib import Path
 from isaacgym import gymapi, gymtorch
+from numba import njit
 import numpy as np
 import torch
 
@@ -26,6 +27,29 @@ def xyzw(state):
     result = state.clone()
     result[..., 3:7] = state[..., [4, 5, 6, 3]]
     return result
+
+
+@njit
+def _sum_link_forces(contacts, channels, object_id, result):
+    # Normal-only force in N. Keep report order and float32 addition for
+    # repeated contacts on the same link, excluding friction impulses.
+    for contact in contacts:
+        a,b = contact.body0,contact.body1
+        if a == object_id:
+            body,sign = b,np.float32(1.)
+        elif b == object_id:
+            body,sign = a,np.float32(-1.)
+        else:
+            continue
+        if body < 0 or body >= len(channels):
+            continue
+        channel = channels[body]
+        if channel < 0:
+            continue
+        magnitude = sign * contact['lambda']
+        result[channel,0] += magnitude * contact.normal.x
+        result[channel,1] += magnitude * contact.normal.y
+        result[channel,2] += magnitude * contact.normal.z
 
 
 class GymReorientationEnv:
@@ -136,6 +160,8 @@ class GymReorientationEnv:
                 raise ValueError('Imported hand is missing a tactile contact link')
             self.envs.append(env); self.hand_handles.append(hand); self.object_handles.append(obj)
         self.origins = torch.tensor(origins, dtype=torch.float32)
+        self.contact_channels = np.full((num_envs,max(max(row) for row in self.contact_ids)+1),-1,dtype=np.int32)
+        self.contact_channels[np.arange(num_envs)[:,None],self.contact_ids] = np.arange(16)
         self.gym.prepare_sim(self.sim)
         self.roots = gymtorch.wrap_tensor(self.gym.acquire_actor_root_state_tensor(self.sim)).view(num_envs,2,13)
         self.dofs = gymtorch.wrap_tensor(self.gym.acquire_dof_state_tensor(self.sim)).view(num_envs,16,2)
@@ -174,25 +200,10 @@ class GymReorientationEnv:
         result = np.zeros((self.n,16,3),dtype=np.float32)
         for i, env in enumerate(self.envs):
             contacts = self.gym.get_env_rigid_contacts(env)
-            if not len(contacts):
-                continue
-            mapping = {body:channel for channel,body in enumerate(self.contact_ids[i])}
-            obj = self.object_ids[i]
-            for contact in contacts:
-                a,b = int(contact['body0']),int(contact['body1'])
-                if a == obj and b in mapping:
-                    channel,sign = mapping[b],1.
-                elif b == obj and a in mapping:
-                    channel,sign = mapping[a],-1.
-                else:
-                    continue
-                # The resting-mass contract verifies lambda is N, not impulse,
-                # and normal points toward body0. Exclude lambdaFriction.
-                normal = np.array([contact['normal'][k] for k in ('x','y','z')])
-                result[i,channel] += sign*float(contact['lambda'])*normal
+            _sum_link_forces(contacts,self.contact_channels[i],self.object_ids[i],result[i])
         return torch.from_numpy(result)
 
-    def command(self, q, *, record_tactile=True):
+    def command(self, q, *, record_tactile=True, return_history=True):
         q = torch.as_tensor(q,dtype=torch.float32,device='cpu')
         if q.shape != (self.n,16) or not torch.isfinite(q).all():
             raise ValueError('Expected finite [N,16] joint targets')
@@ -206,7 +217,8 @@ class GymReorientationEnv:
         if record_tactile:
             self.last_force = self._normal_forces()
             self.history = torch.cat((self.history[:,1:],self.last_force[:,None]),dim=1)
-            return self.observe()
+            if return_history:
+                return self.observe()
         return None
 
     def step(self, action, *, record_tactile=True):
@@ -261,10 +273,14 @@ class GymReorientationEnv:
             self.step(torch.zeros(self.n,4),record_tactile=record_tactile)
         self.initial_position = self.roots[:,1,:3].clone()
 
-    def score_state(self):
+    def object_state(self):
         state = wxyz(self.roots[:,1])
         if not torch.isfinite(state).all() or not torch.isfinite(self.history).all():
             raise RuntimeError('Nonfinite native simulator state or tactile forces')
+        return state
+
+    def score_state(self):
+        state = self.object_state()
         force = self.last_force.reshape(self.n,4,4,3).sum(2)
         contacts = (force.norm(dim=-1)>.05).sum(1)
         retained = (self.roots[:,1,:3]-self.initial_position).norm(dim=-1) < self.cfg['drop_distance']
