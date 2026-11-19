@@ -10,4 +10,5 @@
 #SBATCH --output=logs/privileged-expert-%j.log
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
+export JEPA_PPO_START_EPOCH="$(date +%s)"
 bash scripts/jai_gpu_python.sh scripts/train_privileged_expert.py "$@"
