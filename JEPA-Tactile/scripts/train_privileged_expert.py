@@ -61,6 +61,7 @@ class Trainer:
         self.streak = 0
         self.settings = dict(seed=a.seed,envs=task.env.n,iterations=a.iterations,lr=a.lr,
             bank_sha256=task.bank_hash,decisions=task.decisions,hold=task.hold,actions=task.actions,
+            physics_dt=task.env.cfg['physics_dt'],simulate_calls_per_tick=task.env.sim_calls_per_tick,
             init='random',method='on-policy PPO',smoke=a.smoke,angle_bands=BANDS.tolist(),
             success_degrees=5.,max_displacement_m=.1,validation_goal=.90,min_family_goal=.80,
             device=torch.cuda.get_device_name(),torch=str(torch.__version__))
@@ -247,7 +248,7 @@ def main():
     a.out.mkdir(parents=True,exist_ok=a.resume)
     torch.set_num_threads(2)
     torch.manual_seed(a.seed)
-    task = VisionTask(a.envs,a.source)
+    task = VisionTask(a.envs,a.source,batch_substeps=True)
     try:
         Trainer(a,task).run()
     finally:

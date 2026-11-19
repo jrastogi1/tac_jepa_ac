@@ -53,14 +53,18 @@ def _sum_link_forces(contacts, channels, object_id, result):
 
 
 class GymReorientationEnv:
-    def __init__(self, num_envs, config, asset=None):
+    def __init__(self, num_envs, config, asset=None, *, batch_substeps=False):
         self.cfg = dict(config)
         self.n = num_envs
         self.device = torch.device('cpu')
         self.gym = gymapi.acquire_gym()
         params = gymapi.SimParams()
-        params.dt = self.cfg['physics_dt']
-        params.substeps = 1
+        # PhysX integrates at dt/substeps. Contact collection reads the last
+        # substep, exactly where a control tick samples the normal forces.
+        decimation = self.cfg['decimation']
+        params.substeps = decimation if batch_substeps else 1
+        params.dt = self.cfg['physics_dt'] * params.substeps
+        self.sim_calls_per_tick = decimation // params.substeps
         params.up_axis = gymapi.UP_AXIS_Z
         params.gravity = gymapi.Vec3(0, 0, -9.81)
         params.use_gpu_pipeline = False
@@ -209,7 +213,7 @@ class GymReorientationEnv:
             raise ValueError('Expected finite [N,16] joint targets')
         self.targets = q.clamp(min=self.bounds[:,0],max=self.bounds[:,1]).contiguous()
         self._set_targets()
-        for _ in range(self.cfg['decimation']):
+        for _ in range(self.sim_calls_per_tick):
             self.gym.simulate(self.sim)
             self.gym.fetch_results(self.sim,True)
         self.gym.refresh_actor_root_state_tensor(self.sim)

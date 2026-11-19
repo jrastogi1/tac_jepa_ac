@@ -77,18 +77,25 @@ class ReorientationRGB:
 
     @torch.no_grad()
     def render(self, pose):
-        return torch.cat([self._render(batch, fused=self.fused) for batch in pose.split(32)])
+        # The fused projection uses FP32 fused multiply-add. Preserve PyTorch's
+        # configured projection when reduced-precision matrix products are enabled.
+        project = self.fused and torch.get_float32_matmul_precision() == 'highest' and not torch.is_autocast_enabled()
+        chunk = 256 if project else 32
+        return torch.cat([self._render(batch, fused=self.fused, project=project) for batch in pose.split(chunk)])
 
-    def _render(self, pose, fused=False):
+    def _render(self, pose, fused=False, project=False):
         n, bodies = pose.shape[:2]
         mat = rotation_matrix(pose[...,3:7])
         centers = self.centers[:bodies]
         half = self.half[:bodies]
         # Slab intersections in each link's own reference frame.
-        sample = self.origins[None,None] - pose[:,:,:3,None,None].permute(0,1,3,4,2)
-        origin = torch.einsum('nbvpi,nbij->nbvpj',sample,mat)-centers[None,:,None,None,:]
         ray = torch.einsum('vi,nbij->nbvj', self.direction,mat)[:,:,:,None]
         ray = torch.where(ray.abs()<1e-8,torch.where(ray<0,-1e-8,1e-8),ray)
+        if project:
+            from .lewm_rgb_cuda import shade_scene
+            return shade_scene(self.origins,pose[..., :3],mat,centers,ray,half,self.colors,self.size)
+        sample = self.origins[None,None] - pose[:,:,:3,None,None].permute(0,1,3,4,2)
+        origin = torch.einsum('nbvpi,nbij->nbvpj',sample,mat)-centers[None,:,None,None,:]
         if fused:
             from .lewm_rgb_cuda import shade
             return shade(origin,ray,half,self.colors,self.size)

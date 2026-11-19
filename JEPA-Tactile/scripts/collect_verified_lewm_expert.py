@@ -173,7 +173,7 @@ def collect(a,handoff,shared):
         return
     a.out.mkdir(parents=True,exist_ok=a.resume or shared)
     torch.set_num_threads(2)
-    task = VisionTask(a.envs,a.source)
+    task = VisionTask(a.envs,a.source,batch_substeps=True)
     entries, pending = [], []
     accepted, replayed, branch_pass = 0,0,0
     angles = np.zeros(6,dtype=int)
@@ -181,6 +181,7 @@ def collect(a,handoff,shared):
                     actions=task.actions,mpc_labels=True,entries=entries,seed=a.seed,envs=a.envs,
                     target=a.target,candidates=a.candidates,verification='uninterrupted commanded replay',
                     search_prefix_replay_decisions=[8,16,20,22,23],
+                    physics_dt=task.env.cfg['physics_dt'],simulate_calls_per_tick=task.env.sim_calls_per_tick,
                     angle_edges_deg=EDGES.tolist(),complete=False)
     n = a.envs//a.candidates
     first = 1
@@ -205,6 +206,11 @@ def collect(a,handoff,shared):
             # Smaller early shards let LeWM get started while the remaining
             # search runs on its own allocation.
             flush = min(a.envs,32 if accepted<128 else 160)
+            # Near the quota, verify the pending commands as soon as their
+            # observed pass rate predicts enough successes for the last shard.
+            if accepted and replayed:
+                needed = int(np.ceil((a.target-accepted) * replayed / accepted))
+                flush = min(flush,needed)
             if len(pending)<flush and not (batch%24==0 or batch==last):
                 continue
             if not pending:

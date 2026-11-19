@@ -24,7 +24,7 @@ class VisionTask:
     hold = 5
     actions = 20
 
-    def __init__(self, envs, source, device='cuda'):
+    def __init__(self, envs, source, device='cuda', *, batch_substeps=False):
         self.device = torch.device(device)
         protocol = json.loads((source/'protocol.json').read_text())
         bank_path = source/'bootstrap/stable-grasps.pt'
@@ -35,7 +35,7 @@ class VisionTask:
         self.bank = torch.load(bank_path, map_location='cpu', weights_only=False)
         config = json.loads(Path('configs/reorientation-v1.json').read_text())
         config['action_scale'] = .3
-        self.env = GymReorientationEnv(envs, config)
+        self.env = GymReorientationEnv(envs, config, batch_substeps=batch_substeps)
         center = self.bank['object_state'][self.groups['train'],:3].mean(0)
         self.rgb = ReorientationRGB(self.env, center, device)
 
