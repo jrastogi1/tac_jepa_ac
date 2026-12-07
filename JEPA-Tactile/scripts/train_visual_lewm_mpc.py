@@ -200,7 +200,7 @@ class Campaign:
         ix = torch.randint(len(self.goals[0]),(batch,),device=self.device)
         goal = rotation_error(self.world.target(self.goals[0][ix]),self.goals[1][ix]).mean()
         # Keep the base LeWM objective and train for the longer rollouts used by CEM.
-        from jepa_tactile.reorientation.lewm import sigreg
+        from jepa_tactile.reorientation.lewm_jai import sigreg
         prediction = F.mse_loss(pred[:,:1],z[:,3:4]) + .5*F.mse_loss(pred,z[:,3:])
         loss = prediction+.09*sigreg(z[:,:4],256)+1.5*pose+.5*risk+2.*goal
         update(loss,self.optimizer,self.world.parameters())

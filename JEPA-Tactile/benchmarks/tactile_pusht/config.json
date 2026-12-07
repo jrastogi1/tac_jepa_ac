@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "model": {"latent_dim": 192, "history": 8, "taxels": 32, "image_size": 224, "patch_size": 14},
+  "data": {"train": 500, "reserve_train": 2000, "validation": 100, "test": 150,
+           "max_position_error": 30.0, "max_angular_error": 0.35},
+  "prediction": {"action_dim": 2, "block_size": 5, "blocks": 5},
+  "training": {
+    "batch_size": 64, "microbatch_size": 8, "workers": 4, "gradient_clip": 1.0,
+    "new_lr": 0.0001, "dynamics_lr": 0.00001, "vision_lr": 0.000003,
+    "alignment_weight": 0.5, "teacher_sigreg": 0.09, "student_sigreg": 0.0,
+    "adapt_steps": 2000, "joint_steps": 3000, "student_steps": 12000,
+    "validate_every": 250, "save_every": 250
+  },
+  "curriculum": [
+    {"spatial": 0.0, "drop": 0.0, "fraction": 0.15},
+    {"spatial": 0.25, "drop": 0.10, "fraction": 0.15},
+    {"spatial": 0.50, "drop": 0.25, "fraction": 0.15},
+    {"spatial": 0.75, "drop": 0.50, "fraction": 0.15},
+    {"spatial": 0.90, "drop": 0.75, "fraction": 0.15},
+    {"spatial": 0.0, "drop": 1.0, "fraction": 0.10},
+    {"spatial": 0.0, "drop": 1.0, "fraction": 0.15}
+  ],
+  "evaluation": {
+    "validation_episodes": 50, "test_episodes": 100, "budget": 50, "goal_offset": 25,
+    "samples": 300, "elites": 30, "iterations": 30, "execute": 25,
+    "consistency": 0.0, "baseline_min_success": 0.86, "teacher_max_drop": 0.05
+  }
+}

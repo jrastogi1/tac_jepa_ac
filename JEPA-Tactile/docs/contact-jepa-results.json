@@ -1,0 +1,6570 @@
+{
+  "completed_policies": 18,
+  "completed_physical": 90,
+  "missing": [],
+  "physical": [
+    {
+      "arm": "contact",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.03333333333333333,
+      "hold": 0.03333333333333333,
+      "error": 15.373997688293457,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.13333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.03333333333333333,
+      "hold": 0.03333333333333333,
+      "error": 15.583993911743164,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.025,
+      "hold": 0.025,
+      "error": 18.870830535888672,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.041666666666666664,
+      "hold": 0.025,
+      "error": 15.436432838439941,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.16666666666666666,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.16666666666666666
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.008333333333333333,
+      "hold": 0.008333333333333333,
+      "error": 18.391515731811523,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.06666666666666667,
+      "hold": 0.05,
+      "error": 15.159945487976074,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "28": {
+          "success": 0.16666666666666666,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.16666666666666666
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.0,
+      "hold": 0.0,
+      "error": 18.774660110473633,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.06666666666666667,
+      "hold": 0.041666666666666664,
+      "error": 16.962095260620117,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.25,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.05,
+      "hold": 0.025,
+      "error": 17.937774658203125,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.25,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.016666666666666666,
+      "hold": 0.016666666666666666,
+      "error": 16.975305557250977,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.980232238769531e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.016666666666666666,
+      "hold": 0.016666666666666666,
+      "error": 18.20248031616211,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.025,
+      "hold": 0.025,
+      "error": 16.390329360961914,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.008333333333333333,
+      "hold": 0.008333333333333333,
+      "error": 18.134057998657227,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.980232238769531e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.041666666666666664,
+      "hold": 0.041666666666666664,
+      "error": 18.522886276245117,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.058333333333333334,
+      "hold": 0.041666666666666664,
+      "error": 15.234518051147461,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.16666666666666666,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.23333333333333334
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.008333333333333333,
+      "hold": 0.008333333333333333,
+      "error": 18.137203216552734,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.041666666666666664,
+      "hold": 0.03333333333333333,
+      "error": 18.550045013427734,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.058333333333333334,
+      "hold": 0.05,
+      "error": 15.70590877532959,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.13333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.016666666666666666,
+      "hold": 0.008333333333333333,
+      "error": 18.45039939880371,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.06666666666666667,
+      "hold": 0.058333333333333334,
+      "error": 15.27889347076416,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.980232238769531e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.13333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.13333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.03333333333333333,
+      "hold": 0.03333333333333333,
+      "error": 18.10936737060547,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.016666666666666666,
+      "hold": 0.008333333333333333,
+      "error": 18.268733978271484,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.0,
+      "hold": 0.0,
+      "error": 18.364625930786133,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.041666666666666664,
+      "hold": 0.03333333333333333,
+      "error": 16.290742874145508,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.3333333333333333,
+          "hold": 0.3333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.13333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.03333333333333333,
+      "hold": 0.03333333333333333,
+      "error": 18.766891479492188,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 15.451631546020508,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.980232238769531e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.008333333333333333,
+      "hold": 0.0,
+      "error": 17.209062576293945,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.008333333333333333,
+      "hold": 0.008333333333333333,
+      "error": 18.600509643554688,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.016666666666666666,
+      "hold": 0.008333333333333333,
+      "error": 18.6254940032959,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 1,
+      "success": 0.025,
+      "hold": 0.025,
+      "error": 18.26751708984375,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.058333333333333334,
+      "hold": 0.058333333333333334,
+      "error": 15.628865242004395,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 17.38907814025879,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.041666666666666664,
+      "hold": 0.041666666666666664,
+      "error": 15.801152229309082,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.16666666666666666
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.03333333333333333,
+      "hold": 0.03333333333333333,
+      "error": 15.524650573730469,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.13333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 15.936515808105469,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.16666666666666666
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.0,
+      "hold": 0.0,
+      "error": 17.919511795043945,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.058333333333333334,
+      "hold": 0.058333333333333334,
+      "error": 16.75935173034668,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.3333333333333333,
+          "hold": 0.3333333333333333
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 17.53026580810547,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.025,
+      "hold": 0.025,
+      "error": 16.37849235534668,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 17.425582885742188,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 17.38214111328125,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 18.834440231323242,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 15.759298324584961,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.980232238769531e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.16666666666666666
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.075,
+      "hold": 0.06666666666666667,
+      "error": 16.40070915222168,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.3333333333333333,
+          "hold": 0.25
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 1.7881393432617188e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.26666666666666666
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 18.13966941833496,
+      "drops": 0.008333333767950535,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.980232238769531e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.008333333333333333,
+      "hold": 0.008333333333333333,
+      "error": 19.46541404724121,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.058333333333333334,
+      "hold": 0.05,
+      "error": 16.318387985229492,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 3.2782554626464844e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.23333333333333334
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 16.55660629272461,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.16666666666666666
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.041666666666666664,
+      "error": 15.446805000305176,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.2351741790771484e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.058333333333333334,
+      "hold": 0.041666666666666664,
+      "error": 15.433648109436035,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 16.774127960205078,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.058333333333333334,
+      "hold": 0.05,
+      "error": 17.654382705688477,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 17.892093658447266,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.041666666666666664,
+      "hold": 0.041666666666666664,
+      "error": 15.803695678710938,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.16666666666666666
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.075,
+      "hold": 0.075,
+      "error": 17.72852325439453,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.3
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.008333333333333333,
+      "hold": 0.008333333333333333,
+      "error": 19.296247482299805,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.041666666666666664,
+      "error": 16.980634689331055,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 19.698537826538086,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.10833333333333334,
+      "hold": 0.09166666666666666,
+      "error": 15.682184219360352,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.4166666666666667,
+          "hold": 0.25
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.3
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 2,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 17.48388671875,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.008333333333333333,
+      "hold": 0.008333333333333333,
+      "error": 17.39731216430664,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 21.323368072509766,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.016666666666666666,
+      "hold": 0.008333333333333333,
+      "error": 18.288265228271484,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.008333333333333333,
+      "hold": 0.0,
+      "error": 17.52066993713379,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.025,
+      "hold": 0.025,
+      "error": 15.636107444763184,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.016666666666666666,
+      "hold": 0.008333333333333333,
+      "error": 17.7672119140625,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.025,
+      "hold": 0.0,
+      "error": 16.70936393737793,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.03333333333333333,
+      "hold": 0.008333333333333333,
+      "error": 16.78734588623047,
+      "drops": 0.01666666753590107,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.08333333333333333
+        },
+        "24": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.13333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.025,
+      "hold": 0.025,
+      "error": 17.412105560302734,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.008333333333333333,
+      "hold": 0.008333333333333333,
+      "error": 15.49538803100586,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.025,
+      "hold": 0.025,
+      "error": 17.205888748168945,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.041666666666666664,
+      "hold": 0.03333333333333333,
+      "error": 18.200193405151367,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.25,
+          "hold": 0.16666666666666666
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.16666666666666666,
+          "hold": 0.16666666666666666
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.16666666666666666
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.03333333333333333,
+      "hold": 0.025,
+      "error": 17.18490982055664,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.03333333333333333,
+      "hold": 0.025,
+      "error": 16.87600326538086,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.016666666666666666,
+      "hold": 0.0,
+      "error": 17.685930252075195,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.16666666666666666,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.025,
+      "hold": 0.025,
+      "error": 18.391494750976562,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "contact",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.016666666666666666,
+      "hold": 0.0,
+      "error": 17.815231323242188,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.16666666666666666,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.06666666666666667
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.03333333333333333,
+      "hold": 0.025,
+      "error": 14.802157402038574,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "46": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.1,
+      "hold": 0.09166666666666666,
+      "error": 15.062422752380371,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.25,
+          "hold": 0.16666666666666666
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.25,
+          "hold": 0.25
+        }
+      },
+      "action_replay_max_error": 2.8312206268310547e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.4
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.0,
+      "hold": 0.0,
+      "error": 16.527830123901367,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.682209014892578e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.0,
+      "hold": 0.0,
+      "error": 16.389801025390625,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.03333333333333333,
+      "hold": 0.03333333333333333,
+      "error": 17.86634635925293,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.08333333333333333
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.13333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "mae",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.025,
+      "hold": 0.025,
+      "error": 18.085861206054688,
+      "drops": 0.008333333767950535,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.008333333333333333,
+      "hold": 0.0,
+      "error": 17.22119903564453,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "invariant",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.0,
+      "hold": 0.0,
+      "error": 17.060606002807617,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.980232238769531e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "random",
+      "condition": "delay_2",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.0,
+      "hold": 0.0,
+      "error": 16.817779541015625,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "gain_1.4",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.05,
+      "hold": 0.05,
+      "error": 17.823776245117188,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 1.7881393432617188e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.2
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "clean",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.025,
+      "hold": 0.0,
+      "error": 17.43543243408203,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.25,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.384185791015625e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "shuffled",
+      "condition": "dead_middle",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.008333333333333333,
+      "hold": 0.0,
+      "error": 15.290650367736816,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.08333333333333333,
+          "hold": 0.0
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 1.7881393432617188e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.03333333333333333
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "terminal",
+      "condition": "noise_0.02",
+      "repeat": false,
+      "seed": 3,
+      "success": 0.025,
+      "hold": 0.025,
+      "error": 17.76082992553711,
+      "drops": 0.0,
+      "per_grasp": {
+        "6": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "13": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "11": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "54": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "49": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "28": {
+          "success": 0.25,
+          "hold": 0.25
+        },
+        "46": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "36": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "24": {
+          "success": 0.0,
+          "hold": 0.0
+        },
+        "10": {
+          "success": 0.0,
+          "hold": 0.0
+        }
+      },
+      "action_replay_max_error": 2.086162567138672e-07,
+      "goals": [
+        {
+          "degrees": 15.0,
+          "success": 0.1
+        },
+        {
+          "degrees": -15.0,
+          "success": 0.0
+        },
+        {
+          "degrees": 30.0,
+          "success": 0.0
+        },
+        {
+          "degrees": -30.0,
+          "success": 0.0
+        }
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "treatment": "terminal",
+      "control": "mae",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "difference_pp": -0.4166666666666666,
+      "interval_pp": [
+        -3.3333333333333326,
+        2.083333333333333
+      ],
+      "per_seed_pp": [
+        -1.4583333333333333,
+        -1.3877787807814457e-16,
+        0.20833333333333343
+      ]
+    },
+    {
+      "treatment": "terminal",
+      "control": "random",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "difference_pp": -2.4305555555555562,
+      "interval_pp": [
+        -6.666666666666667,
+        1.0416666666666665
+      ],
+      "per_seed_pp": [
+        -4.791666666666667,
+        -2.708333333333334,
+        0.20833333333333354
+      ]
+    },
+    {
+      "treatment": "contact",
+      "control": "terminal",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "difference_pp": 0.34722222222222215,
+      "interval_pp": [
+        -1.7361111111111112,
+        2.7083333333333335
+      ],
+      "per_seed_pp": [
+        0.8333333333333334,
+        1.0416666666666667,
+        -0.8333333333333335
+      ]
+    },
+    {
+      "treatment": "contact",
+      "control": "mae",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "difference_pp": -0.06944444444444448,
+      "interval_pp": [
+        -2.708333333333334,
+        2.5
+      ],
+      "per_seed_pp": [
+        -0.625,
+        1.0416666666666665,
+        -0.6250000000000001
+      ]
+    },
+    {
+      "treatment": "contact",
+      "control": "random",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "difference_pp": -2.083333333333333,
+      "interval_pp": [
+        -6.180555555555555,
+        1.1805555555555554
+      ],
+      "per_seed_pp": [
+        -3.958333333333333,
+        -1.666666666666667,
+        -0.625
+      ]
+    },
+    {
+      "treatment": "invariant",
+      "control": "terminal",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "difference_pp": -0.763888888888889,
+      "interval_pp": [
+        -3.4045138888888875,
+        1.6666666666666667
+      ],
+      "per_seed_pp": [
+        0.8333333333333334,
+        -0.4166666666666666,
+        -2.708333333333334
+      ]
+    },
+    {
+      "treatment": "invariant",
+      "control": "mae",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "difference_pp": -1.1805555555555558,
+      "interval_pp": [
+        -3.75,
+        0.4861111111111111
+      ],
+      "per_seed_pp": [
+        -0.625,
+        -0.4166666666666667,
+        -2.5
+      ]
+    },
+    {
+      "treatment": "invariant",
+      "control": "random",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "difference_pp": -3.194444444444444,
+      "interval_pp": [
+        -6.250000000000002,
+        -0.9722222222222224
+      ],
+      "per_seed_pp": [
+        -3.958333333333333,
+        -3.125,
+        -2.5
+      ]
+    },
+    {
+      "treatment": "invariant",
+      "control": "shuffled",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "difference_pp": -1.0416666666666665,
+      "interval_pp": [
+        -3.5416666666666665,
+        0.48611111111111094
+      ],
+      "per_seed_pp": [
+        -1.4583333333333333,
+        -0.20833333333333334,
+        -1.4583333333333333
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 import torch
 from torch import nn
 
-from .lewm import ActionBlock, sigreg
+from .lewm_jai import ActionBlock, sigreg
 
 
 class VisualLeWM(nn.Module):

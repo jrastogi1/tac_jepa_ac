@@ -1,0 +1,83 @@
+{
+  "qualified": false,
+  "primary_geometry_deg": 22.158605575561523,
+  "initialization_geometry_deg": 26.027345021565754,
+  "raw_geometry_deg": 20.66639455159505,
+  "j1_geometry_deg": 13.816814104715982,
+  "e3_geometry_deg": 20.690977732340496,
+  "active_8_decision_deg": 9.095718701680502,
+  "initialized_active_8_decision_deg": 9.08299700419108,
+  "identity_8_decision_deg": 9.086917877197266,
+  "persistence_8_decision_deg": 5.692966461181641,
+  "gpu": {
+    "smoke": {
+      "samples": 54,
+      "utilization_percent": 28.0,
+      "memory_mib": 727.0
+    },
+    "production": {
+      "samples": 483,
+      "utilization_percent": 38.0,
+      "memory_mib": 649.0
+    }
+  },
+  "throughput_clips_per_second": 131.6837770243012,
+  "peak_cuda_gib": 0.36432313919067383,
+  "mask_group_frequencies": {
+    "small": {
+      "all": {
+        "14": 63656,
+        "15": 63232,
+        "16": 64704,
+        "17": 63440,
+        "18": 64968
+      },
+      "tactile": {
+        "11": 18664,
+        "12": 53850,
+        "13": 78145,
+        "14": 77946,
+        "15": 91395
+      },
+      "proprio": {
+        "1": 29949,
+        "2": 106828,
+        "3": 183223
+      }
+    },
+    "large": {
+      "all": {
+        "14": 159480,
+        "15": 160520
+      },
+      "tactile": {
+        "11": 159480,
+        "12": 160520
+      },
+      "proprio": {
+        "3": 320000
+      }
+    }
+  },
+  "cooldown": {
+    "run": false,
+    "criteria": {
+      "geometric_improvement": true,
+      "motion_improvement": false,
+      "beats_identity": false,
+      "temporal_discrimination": true
+    },
+    "initial": {
+      "geometry": 25.659737904866535,
+      "active_motion": 9.015857696533203,
+      "identity": 8.907526016235352
+    },
+    "final": {
+      "geometry": 22.53547541300456,
+      "active_motion": 9.079359690348307,
+      "identity": 8.907526016235352
+    },
+    "temporal_gap": 0.022303476929664612,
+    "temporal_rank": 6.57988541106829
+  }
+}

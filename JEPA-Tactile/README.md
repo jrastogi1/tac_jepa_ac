@@ -272,6 +272,7 @@ The fixed-wrist Allegro reorientation experiment compares raw tactile, random,
 AE, masked AE, JEPA, and shuffled-action JEPA on one shared force dataset.
 See the [protocol and reproduction commands](docs/reorientation-experiment.md)
 and the [measured results and figures](docs/reorientation-results.md).
+For pose-aware control through 180°, see the [MPC and LeWM experiment report](docs/lewm-reorientation.md).
 The 72-model comparison uses four data budgets and three training seeds;
 physical action ranking, 50-episode control tests, and held-out conditions are
 reported separately from the supervised goal-cost ablation. These use coarse

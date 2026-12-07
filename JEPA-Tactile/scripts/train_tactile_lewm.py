@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from jepa_tactile.reorientation.lewm import TactileLeWM, sigreg
+from jepa_tactile.reorientation.lewm_jai import TactileLeWM, sigreg
 
 
 def digest(path):

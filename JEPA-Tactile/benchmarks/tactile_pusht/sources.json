@@ -1,0 +1,15 @@
+{
+  "source_url": "https://github.com/Yuntian-Gao/Fast-LeWorldModel",
+  "source_commit": "2fc3bcafa4396804b0a747878dfe0ebcf14b3fcd",
+  "checkpoint_url": "https://huggingface.co/naiverer/fast-leworldmodel/resolve/f95379fe193c8bfc6a59c9d8437d5052bd72ff71/Fast-lewm_pusht_object.ckpt",
+  "checkpoint_revision": "f95379fe193c8bfc6a59c9d8437d5052bd72ff71",
+  "checkpoint_sha256": "7d2af06261610f0407283c5e812f2806d880448e2f680ede6ec62473393c0eca",
+  "dataset_url": "https://huggingface.co/datasets/quentinll/lewm-pusht/resolve/655cd446b9929369d7d406001da85c15d1457850/pusht_expert_train.h5.zst",
+  "dataset_revision": "655cd446b9929369d7d406001da85c15d1457850",
+  "dataset_archive_sha256": "7cfbd6d90fa2f27876379a5ff169715a36ed82edbda64f9e5b5bfa34d212f318",
+  "dataset_archive_bytes": 13136247974,
+  "simulator": "stable-worldmodel==0.0.6",
+  "paper": "https://arxiv.org/abs/2606.26217v2",
+  "simulator_wheel_sha256": "90601307b3430436d617a5134579089414a1f98eab1dfb6aeabf36ea7f46ff4d",
+  "dataset_hdf5_bytes": 46300921856
+}

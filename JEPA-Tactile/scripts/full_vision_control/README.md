@@ -1,0 +1,9 @@
+# Full-vision frozen representation control
+
+The two production arms load the 5,000-update S0 and J1 context checkpoints from multimodal representation qualification. The sensor adapter reuses the training rasterizer, F6 extractor, calibrated geometry, pre-action frame convention and normalized reset actuator target. Policy inputs contain 183 values. The native critic has 146 inputs and the original ELU widths. Normalization collects global sufficient statistics after each PPO update, so action likelihoods use the same normalization during sampling and optimization.
+
+Both arms use 256 global environments, 128 decisions per rollout, four global PPO minibatches and five epochs. J1 uses two separate simulator processes with NCCL-synchronized gradients and global advantage and normalization reductions. Its socket transport accommodates Slurm's per-task GPU isolation. PPO caches detached latents. Each vector lane resets its own history on termination. Cumulative checkpoints save optimizer and per-rank CUDA sampling states. A Slurm process restart resets physics and encoder histories at an episode boundary; no simulator snapshot is claimed.
+
+Ten iterations serve as an integration gate for both arms. The first feasibility phase ends at 160 total iterations. The dependent development jobs evaluate checkpoints including initialization and every twentieth training iteration. Each stage must pass the matched continuation gate for the 320- or 640-iteration jobs to train. The development bank selects the final policy checkpoints, which are scored once on a separate locked bank alongside the privileged B2/G0 control.
+
+The output directory contains resolved configurations, frozen encoder hashes, numeric logs, development and locked episode metrics, videos and staged decisions. The final CPU job generates the comparative report and curves.

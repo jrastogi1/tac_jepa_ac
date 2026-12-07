@@ -10,7 +10,7 @@ import torch
 from torch.nn import functional as F
 
 from jepa_tactile.reorientation.gym_env import GymReorientationEnv
-from jepa_tactile.reorientation.lewm import TactileLeWM
+from jepa_tactile.reorientation.lewm_jai import TactileLeWM
 from jepa_tactile.reorientation.lewm_control import AsymmetricTeacher, LeWMStudent, goal_panel, sample_goals
 from jepa_tactile.reorientation.lewm_planner import LatentPlanner
 from jepa_tactile.reorientation.tactile_ppo import goal_quaternion, quaternion_error
