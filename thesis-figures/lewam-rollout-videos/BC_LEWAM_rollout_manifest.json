@@ -1,0 +1,145 @@
+{
+  "description": "Non-DAgger LeWAM best-of-K on four matching episodes",
+  "episodes": [
+    {
+      "video": "BC_LEWAM_12k_expert_episode-017.mp4",
+      "reference_video": "FAILURE_int2k15k_expert_episode-017-incomplete-manipulation.mp4",
+      "checkpoint": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-lewam-curriculum/checkpoints/student/curriculum/step-12000.pt",
+      "model": "non-DAgger LeWAM",
+      "mode": "best_of_k",
+      "bank": "pusht-expert-heldout",
+      "episode": 17,
+      "initial_row": 1939,
+      "goal_row": 1963,
+      "initial_state": [
+        30.018856408413793,
+        415.08097092003214,
+        181.25813490279845,
+        481.2467156922023,
+        2.7508122125058696,
+        98.19499969482422,
+        137.9255828857422
+      ],
+      "goal_state": [
+        190.08549020987414,
+        470.77292508215317,
+        255.65588644321917,
+        428.2042131005761,
+        2.252159286438671,
+        95.43907165527344,
+        -84.54456329345703
+      ],
+      "success": false,
+      "object_only_success": true,
+      "final_block_position_error": 22.725992075109936,
+      "verified_against": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-expert-heldout/evaluations/expert/lewam-best_of_k-e5/episode-017.json",
+      "budget": 50,
+      "execute": 5
+    },
+    {
+      "video": "BC_LEWAM_12k_expert_episode-078.mp4",
+      "reference_video": "FAILURE_int2k15k_expert_episode-078-position-without-orientation.mp4",
+      "checkpoint": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-lewam-curriculum/checkpoints/student/curriculum/step-12000.pt",
+      "model": "non-DAgger LeWAM",
+      "mode": "best_of_k",
+      "bank": "pusht-expert-heldout",
+      "episode": 78,
+      "initial_row": 9420,
+      "goal_row": 9444,
+      "initial_state": [
+        443.54111573693797,
+        354.30906533450246,
+        390.1455122204981,
+        336.276275151663,
+        0.7540122418206465,
+        22.192428588867188,
+        68.35481262207031
+      ],
+      "goal_state": [
+        345.03139905450394,
+        356.06207109660227,
+        332.52939007094363,
+        298.55229856568656,
+        0.3158485325601701,
+        -65.18833923339844,
+        25.0836124420166
+      ],
+      "success": false,
+      "object_only_success": false,
+      "final_block_position_error": 21.834165224602554,
+      "verified_against": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-expert-heldout/evaluations/expert/lewam-best_of_k-e5/episode-078.json",
+      "budget": 50,
+      "execute": 5
+    },
+    {
+      "video": "BC_LEWAM_12k_expert_episode-063.mp4",
+      "reference_video": "SUCCESS_int2k15k_expert_episode-063-best_of_k.mp4",
+      "checkpoint": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-lewam-curriculum/checkpoints/student/curriculum/step-12000.pt",
+      "model": "non-DAgger LeWAM",
+      "mode": "best_of_k",
+      "bank": "pusht-expert-heldout",
+      "episode": 63,
+      "initial_row": 7360,
+      "goal_row": 7384,
+      "initial_state": [
+        63.580682290411815,
+        339.38634385224606,
+        112.00539673877421,
+        213.44877317637227,
+        5.796888075610311,
+        -87.3265609741211,
+        -74.79840850830078
+      ],
+      "goal_state": [
+        120.46725063643538,
+        211.64871624823823,
+        196.43272311737056,
+        196.19639376795712,
+        0.06731914546430584,
+        40.699195861816406,
+        -2.010288953781128
+      ],
+      "success": false,
+      "object_only_success": false,
+      "final_block_position_error": 86.1478516749865,
+      "verified_against": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-expert-heldout/evaluations/expert/lewam-best_of_k-e5/episode-063.json",
+      "budget": 50,
+      "execute": 5
+    },
+    {
+      "video": "BC_LEWAM_12k_ood_episode-070.mp4",
+      "reference_video": "SUCCESS_int2k15k_ood_ood-ep070-direct.mp4",
+      "checkpoint": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-lewam-curriculum/checkpoints/student/curriculum/step-12000.pt",
+      "model": "non-DAgger LeWAM",
+      "mode": "best_of_k",
+      "bank": "truly-heldout-eval",
+      "episode": 70,
+      "initial_row": 1750,
+      "goal_row": 1774,
+      "initial_state": [
+        199.88674926757812,
+        270.0857849121094,
+        258.1465148925781,
+        214.10159301757812,
+        0.23165033757686615,
+        0.0,
+        0.0
+      ],
+      "goal_state": [
+        312.1991882324219,
+        269.4095458984375,
+        256.0,
+        256.0,
+        0.7853981852531433,
+        0.0,
+        0.0
+      ],
+      "success": false,
+      "object_only_success": false,
+      "final_block_position_error": 190.41987191400955,
+      "verified_against": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/truly-heldout-eval/results/lewam-best_of_k-e5/measurements.json",
+      "budget": 50,
+      "execute": 5
+    }
+  ]
+}
