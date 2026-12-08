@@ -23,7 +23,7 @@ import numpy as np
 FIGURES = {
     "01": ("main", "main_imitation_comparison", "bars", "Matched-budget imitation comparison"),
     "02": ("main", "paired_performance_differences", "forest", "Paired performance differences"),
-    "03": ("main", "predictive_planning_ablation", "bars", "Predictive planning ablation"),
+    "03": ("main", "predictive_planning_ablation", "bars", "LeWAM Best-of-K performance"),
     "04": ("main", "manipulation_accuracy", "bars", "Manipulation accuracy"),
     "05": ("main", "generalization_across_banks", "lines", "Generalization across evaluation banks"),
     "06": ("main", "curriculum_representation_ablation", "bars", "Progressive masking ablation"),
@@ -183,6 +183,10 @@ def draw_panel(ax, rows, kind):
 
 def generate(data_path: Path, out: Path):
     rows = read_rows(data_path)
+    # Show Best-of-K only when comparing LeWAM inference modes.
+    import re
+    rows = [r for r in rows if not re.search(r'lewam\s+(?:direct|gradient)', (r['series']+' '+r['category']).lower())
+            and not (r['figure_id']=='05' and 'gain over direct' in r['panel'].lower())]
     out.mkdir(parents=True, exist_ok=True)
     manifest = []
     for fid, (folder, stem, kind, title) in FIGURES.items():

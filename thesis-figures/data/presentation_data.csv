@@ -1,47 +1,27 @@
 figure,series,category,percent,n,source
 1,Official,BC 17k,48.0,100,pusht-bc-17k/statistics.json
 1,Official,BC-Flow 17k,17.0,100,pusht-flow-imitation-baselines/statistics.json
-1,Official,LeWAM Direct,38.0,100,lewam-curriculum-dagger-12k/statistics.json
 1,Official,LeWAM Best-of-K,52.0,100,lewam-curriculum-dagger-12k/statistics.json
-1,Official,LeWAM Gradient,56.99999999999999,100,lewam-curriculum-dagger-12k/statistics.json
 2,Official,DAgger policy 17k,56.00000000000001,100,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-17000
 2,Official,DAgger-Flow 17k,39.0,100,pusht-flow-imitation-baselines/statistics.json
-2,Official,LeWAM + DAgger Direct,62.0,100,lewam-curriculum-dagger-12k/statistics.json
 2,Official,LeWAM + DAgger Best-of-K,61.0,100,lewam-curriculum-dagger-12k/statistics.json
-2,Official,LeWAM + DAgger Gradient,63.0,100,lewam-curriculum-dagger-12k/statistics.json
 3,Official,Standard BC 12k,4.0,100,pusht-heldout-diagnostics/statistics.json
 3,Official,Fast-LeWM CEM 12k,4.0,100,pusht-heldout-diagnostics/statistics.json
 3,Official,Fast-LeWM + BC 12k,5.0,100,pusht-heldout-diagnostics/statistics.json
 3,Official,Fast-LeWM + BC 21k,5.0,100,pusht-heldout-diagnostics/statistics.json
-3,Official,LeWAM direct 12k,9.0,100,pusht-heldout-diagnostics/statistics.json
 3,Official,LeWAM best-of-K 12k,11.0,100,pusht-heldout-diagnostics/statistics.json
-3,Official,LeWAM gradient 12k,5.0,100,pusht-heldout-diagnostics/statistics.json
 3,Official,Visual Fast-LeWM teacher,20.0,100,pusht-heldout-diagnostics/statistics.json
-3,Official,Visual LeWAM teacher,28.000000000000004,100,pusht-heldout-diagnostics/statistics.json
-3,Official,LeWAM DAgger Direct 12k,12.0,100,lewam-curriculum-dagger-12k/statistics.json
-3,Official,LeWAM DAgger Direct 17k,14.000000000000002,100,lewam-curriculum-dagger-27k/statistics.json
-3,Official,LeWAM DAgger Direct 27k,17.0,100,lewam-curriculum-dagger-27k/statistics.json
-3,Official,LeWAM DAgger Direct init-2k 15k,16.0,100,lewam-curriculum-dagger-integration2k-15k/statistics.json
+3,Official,Visual LeWAM teacher best-of-K,28.000000000000004,100,pusht-heldout-diagnostics/statistics.json
 3,Official,LeWAM DAgger Best-of-K 12k,11.0,100,lewam-curriculum-dagger-12k/statistics.json
 3,Official,LeWAM DAgger Best-of-K 17k,13.0,100,lewam-curriculum-dagger-27k/statistics.json
 3,Official,LeWAM DAgger Best-of-K 27k,17.0,100,lewam-curriculum-dagger-27k/statistics.json
 3,Official,LeWAM DAgger Best-of-K init-2k 15k,9.0,100,lewam-curriculum-dagger-integration2k-15k/statistics.json
-3,Official,LeWAM DAgger Gradient 12k,7.000000000000001,100,lewam-curriculum-dagger-12k/statistics.json
-3,Official,LeWAM DAgger Gradient 17k,17.0,100,lewam-curriculum-dagger-27k/statistics.json
-3,Official,LeWAM DAgger Gradient 27k,10.0,100,lewam-curriculum-dagger-27k/statistics.json
-3,Official,LeWAM DAgger Gradient init-2k 15k,11.0,100,lewam-curriculum-dagger-integration2k-15k/statistics.json
 4,DAgger deterministic policy,12,48.0,100,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-12000
 4,DAgger deterministic policy,17,56.0,100,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-17000
 4,DAgger deterministic policy,26,51.0,100,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-26000
-4,LeWAM DAgger Direct,12,62.0,100,lewam-curriculum-dagger-12k/statistics.json
-4,LeWAM DAgger Direct,17,67.0,100,lewam-curriculum-dagger-27k/statistics.json
-4,LeWAM DAgger Direct,27,68.0,100,lewam-curriculum-dagger-27k/statistics.json
 4,LeWAM DAgger Best-of-K,12,61.0,100,lewam-curriculum-dagger-12k/statistics.json
 4,LeWAM DAgger Best-of-K,17,62.0,100,lewam-curriculum-dagger-27k/statistics.json
 4,LeWAM DAgger Best-of-K,27,72.0,100,lewam-curriculum-dagger-27k/statistics.json
-4,LeWAM DAgger Gradient,12,63.0,100,lewam-curriculum-dagger-12k/statistics.json
-4,LeWAM DAgger Gradient,17,63.0,100,lewam-curriculum-dagger-27k/statistics.json
-4,LeWAM DAgger Gradient,27,70.0,100,lewam-curriculum-dagger-27k/statistics.json
 5,Progressive curriculum,12k,41.0,100,frozen-jepa-policy/REPORT.md
 5,Progressive curriculum,21k,43.0,100,frozen-jepa-policy/REPORT.md
 5,Abrupt removal,12k,28.0,100,frozen-jepa-policy/REPORT.md
@@ -54,9 +34,13 @@ figure,series,category,percent,n,source
 6,Contact initialized,Fast-LeWM + BC 12k,5.0,100,pusht-heldout-diagnostics/statistics.json
 6,Standard start,Fast-LeWM + BC 21k,5.0,100,pusht-heldout-diagnostics/statistics.json
 6,Contact initialized,Fast-LeWM + BC 21k,5.0,100,pusht-heldout-diagnostics/statistics.json
-6,Standard start,LeWAM direct,9.0,100,pusht-heldout-diagnostics/statistics.json
-6,Contact initialized,LeWAM direct,19.0,100,pusht-heldout-diagnostics/statistics.json
 6,Standard start,LeWAM best-of-K,11.0,100,pusht-heldout-diagnostics/statistics.json
 6,Contact initialized,LeWAM best-of-K,17.0,100,pusht-heldout-diagnostics/statistics.json
-6,Standard start,LeWAM gradient,5.0,100,pusht-heldout-diagnostics/statistics.json
-6,Contact initialized,LeWAM gradient,17.0,100,pusht-heldout-diagnostics/statistics.json
+6,Standard start,LeWAM DAgger best-of-K 12k,11.0,100,lewam-curriculum-dagger-12k/statistics.json
+6,Contact initialized,LeWAM DAgger best-of-K 12k,,,Not evaluated
+6,Standard start,LeWAM DAgger best-of-K 17k,13.0,100,lewam-curriculum-dagger-27k/statistics.json
+6,Contact initialized,LeWAM DAgger best-of-K 17k,,,Not evaluated
+6,Standard start,LeWAM DAgger best-of-K 27k,17.0,100,lewam-curriculum-dagger-27k/statistics.json
+6,Contact initialized,LeWAM DAgger best-of-K 27k,,,Not evaluated
+6,Standard start,LeWAM DAgger best-of-K init-2k 15k,9.0,100,lewam-curriculum-dagger-integration2k-15k/statistics.json
+6,Contact initialized,LeWAM DAgger best-of-K init-2k 15k,,,Not evaluated
