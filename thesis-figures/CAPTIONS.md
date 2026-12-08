@@ -21,3 +21,5 @@ Official success uses the full benchmark criterion, including pusher placement. 
 17. **Updated matched budget.** The generated expert-window episodes are matched against the 17k evaluation records by episode and goal row. LeWAM combines 5k adaptation updates with 21k student updates. Standard BC, BC-Flow and DAgger-Flow received 26k training updates. Each bar summarizes 100 episodes. Deterministic DAgger is omitted pending a complete comparable evaluation.
 
 Presentation figures show Best-of-K for each LeWAM model; hard OOD results are sorted by success. Contact-initialized OOD results include the 12k and 27k LeWAM DAgger models, the separately initialized 15k model, and the 26k deterministic DAgger policy; each uses 100 paired episodes.
+
+Bar charts rank categories by the first displayed performance series, except the progressive-masking comparison, which keeps its update order. For contact initialization, categories are ranked by standard-start official success. The integration-initialized 15k LeWAM DAgger model uses 2k initialization, 15k student updates and 5k teacher updates; its budget differs from the 17k downstream-update comparison.

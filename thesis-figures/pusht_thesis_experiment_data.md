@@ -21,6 +21,7 @@ LeWAM DAgger student steps exclude 5,000 teacher-adaptation updates. Equal downs
 | Official | DAgger policy 17k | 56% | 100 | `pusht-extended-training-dagger/evaluations/deterministic-dagger/step-17000` |
 | Official | DAgger-Flow 17k | 39% | 100 | `pusht-flow-imitation-baselines/statistics.json` |
 | Official | LeWAM + DAgger Best-of-K | 61% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| Official | LeWAM DAgger best-of-K init-2k 15k | 75% | 100 | `lewam-curriculum-dagger-integration2k-15k/statistics.json` |
 
 ### Random OOD bank: all methods with recorded results
 

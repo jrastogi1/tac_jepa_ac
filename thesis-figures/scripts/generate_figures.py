@@ -90,7 +90,7 @@ def style(ax):
     ax.tick_params(labelsize=8, length=2)
 
 
-def draw_panel(ax, rows, kind):
+def draw_panel(ax, rows, kind, sort_bars=True):
     style(ax)
     rows = [r for r in rows if num(r, "y") is not None or kind == "distribution"]
     if not rows:
@@ -101,6 +101,14 @@ def draw_panel(ax, rows, kind):
     if kind in ("bars", "lines", "points"):
         cats = list(dict.fromkeys(r["category"] for r in rows if r["category"]))
         if kind == "bars":
+            # Rank each category by its first available series; lower costs are better.
+            if sort_bars:
+                panel = rows[0].get("panel", "").lower()
+                lower_better = any(term in panel for term in ("latency", "inference", "gpu", "compute", "cost", "error")) and not any(term in panel for term in ("success", "official"))
+                def category_value(category):
+                    vals = [num(r, "y") for r in rows if r["category"] == category and num(r, "y") is not None]
+                    return vals[0] if vals else float("inf") if lower_better else -float("inf")
+                cats.sort(key=category_value, reverse=not lower_better)
             unique = all(r["series"] == r["category"] for r in rows)
             width = .68 if unique else .8 / max(1, len(series))
             for si, name in enumerate(series):
@@ -203,7 +211,7 @@ def generate(data_path: Path, out: Path):
             subset = [r for r in selected if (r["panel"] or "A") == panel]
             pkind = next((r["kind"] for r in subset if r["kind"]), kind)
             ax = axes.flat[i]
-            draw_panel(ax, subset, pkind)
+            draw_panel(ax, subset, pkind, sort_bars=(fid != "06"))
             ax.set_title(f"{chr(65+i)}  {panel}" if len(panels)>1 else panel,
                          loc="left", fontweight="bold", fontsize=10)
             if "(%)" in panel and pkind not in ("points",):

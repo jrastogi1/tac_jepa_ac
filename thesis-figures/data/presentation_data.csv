@@ -5,6 +5,7 @@ figure,series,category,percent,n,source
 2,Official,DAgger policy 17k,56.00000000000001,100,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-17000
 2,Official,DAgger-Flow 17k,39.0,100,pusht-flow-imitation-baselines/statistics.json
 2,Official,LeWAM + DAgger Best-of-K,61.0,100,lewam-curriculum-dagger-12k/statistics.json
+2,Official,LeWAM DAgger best-of-K init-2k 15k,75.0,100,lewam-curriculum-dagger-integration2k-15k/statistics.json
 3,Official,Standard BC 12k,4.0,100,pusht-heldout-diagnostics/statistics.json
 3,Official,Fast-LeWM CEM 12k,4.0,100,pusht-heldout-diagnostics/statistics.json
 3,Official,Fast-LeWM + BC 12k,5.0,100,pusht-heldout-diagnostics/statistics.json
