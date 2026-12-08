@@ -22,6 +22,13 @@ for fid,title in [(1,'BC and LeWAM on generated held-out bank'),(2,'DAgger polic
    n = r['n'] or "N/A"
    latest+=f"| {r['series']} | {r['category']} | {value} | {n} | `{r['source']}` |\n"
  latest+='\n'
+contact_file=P/'data/contact_ood_results.json'
+if contact_file.exists():
+ latest+='### New paired OOD contact evaluations\n\nEach row uses the same 100 OOD episodes and a seven-action contact approach. The confidence interval is a pointwise paired episode bootstrap, not uncertainty across training seeds.\n\n| Controller | Standard | Contact | Change (pp) | 95% paired CI (pp) |\n|---|---:|---:|---:|---:|\n'
+ for label, v in json.loads(contact_file.read_text()).items():
+  lo,hi=v['paired_bootstrap_95_pp']
+  latest+=f"| {label} | {v['standard_percent']:.0f}% | {v['contact_percent']:.0f}% | {v['difference_pp']:+.0f} | [{lo:.0f}, {hi:.0f}] |\n"
+ latest+='\nSource: `data/contact_ood_results.json`; episode outcomes and paths to original run files are included there.\n\n'
 for sub in ['lewam-curriculum-dagger-12k','lewam-curriculum-dagger-integration2k-15k']:
  x=json.loads((R/sub/'statistics.json').read_text())
  latest+=f'### {sub}: full reported evaluation summary\n\n'

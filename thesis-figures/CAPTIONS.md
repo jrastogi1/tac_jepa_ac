@@ -20,4 +20,4 @@ Official success uses the full benchmark criterion, including pusher placement. 
 16. **Analytical pusher-cost diagnostic.** Results on the separate fair-BC-variants bank. The fair-BC-variants held-out comparison contains 100 episodes.
 17. **Updated matched budget.** The generated expert-window episodes are matched against the 17k evaluation records by episode and goal row. LeWAM combines 5k adaptation updates with 21k student updates. Standard BC, BC-Flow and DAgger-Flow received 26k training updates. Each bar summarizes 100 episodes. Deterministic DAgger is omitted pending a complete comparable evaluation.
 
-Presentation figures show Best-of-K for each LeWAM model; hard OOD results are sorted by success. Missing DAgger contact-initialized evaluations are marked N/A.
+Presentation figures show Best-of-K for each LeWAM model; hard OOD results are sorted by success. Contact-initialized OOD results include the 12k and 27k LeWAM DAgger models, the separately initialized 15k model, and the 26k deterministic DAgger policy; each uses 100 paired episodes.

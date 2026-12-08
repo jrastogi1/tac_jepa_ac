@@ -37,10 +37,11 @@ figure,series,category,percent,n,source
 6,Standard start,LeWAM best-of-K,11.0,100,pusht-heldout-diagnostics/statistics.json
 6,Contact initialized,LeWAM best-of-K,17.0,100,pusht-heldout-diagnostics/statistics.json
 6,Standard start,LeWAM DAgger best-of-K 12k,11.0,100,lewam-curriculum-dagger-12k/statistics.json
-6,Contact initialized,LeWAM DAgger best-of-K 12k,,,Not evaluated
-6,Standard start,LeWAM DAgger best-of-K 17k,13.0,100,lewam-curriculum-dagger-27k/statistics.json
-6,Contact initialized,LeWAM DAgger best-of-K 17k,,,Not evaluated
+6,Contact initialized,LeWAM DAgger best-of-K 12k,19.0,100,thesis-contact-ood-2026-12-07/evaluations/contact/lewam-dagger-12k
 6,Standard start,LeWAM DAgger best-of-K 27k,17.0,100,lewam-curriculum-dagger-27k/statistics.json
-6,Contact initialized,LeWAM DAgger best-of-K 27k,,,Not evaluated
+6,Contact initialized,LeWAM DAgger best-of-K 27k,15.0,100,thesis-contact-ood-2026-12-07/evaluations/contact/lewam-dagger-27k
 6,Standard start,LeWAM DAgger best-of-K init-2k 15k,9.0,100,lewam-curriculum-dagger-integration2k-15k/statistics.json
-6,Contact initialized,LeWAM DAgger best-of-K init-2k 15k,,,Not evaluated
+6,Contact initialized,LeWAM DAgger best-of-K init-2k 15k,15.0,100,thesis-contact-ood-2026-12-07/evaluations/contact/lewam-dagger-integration-15k
+3,Official,Deterministic DAgger 26k,6.0,100,thesis-contact-ood-2026-12-07/evaluations/original/deterministic-dagger-26k
+6,Standard start,Deterministic DAgger 26k,6.0,100,thesis-contact-ood-2026-12-07/evaluations/original/deterministic-dagger-26k
+6,Contact initialized,Deterministic DAgger 26k,3.0,100,thesis-contact-ood-2026-12-07/evaluations/contact/deterministic-dagger-26k

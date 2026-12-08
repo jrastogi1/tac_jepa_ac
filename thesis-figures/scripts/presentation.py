@@ -41,9 +41,18 @@ for series,vals in [('Progressive curriculum',[41,43]),('Abrupt removal',[28,37]
 for k,name in [('standard-bc-e10','Standard BC'),('fastlewm-curriculum-12k-cem','Fast-LeWM CEM'),('fastlewm-curriculum-12k-bc-e10','Fast-LeWM + BC 12k'),('fastlewm-curriculum-21k-bc-e10','Fast-LeWM + BC 21k'),('lewam-best_of_k-e5','LeWAM best-of-K'),]:
     for condition,label in [('original','Standard start'),('contact','Contact initialized')]: row(6,label,name,100*d[f'{condition}/{k}']['success'],'pusht-heldout-diagnostics/statistics.json')
 # Newer Best-of-K checkpoints have no matched contact-initialized run.
-for label,value,src in [('LeWAM DAgger best-of-K 12k',new['summaries']['ood']['DAgger Best-of-K']['success'],'lewam-curriculum-dagger-12k/statistics.json'),('LeWAM DAgger best-of-K 17k',last['banks']['ood']['best_of_k']['17k']['success'],'lewam-curriculum-dagger-27k/statistics.json'),('LeWAM DAgger best-of-K 27k',last['banks']['ood']['best_of_k']['27k']['success'],'lewam-curriculum-dagger-27k/statistics.json'),('LeWAM DAgger best-of-K init-2k 15k',alt['summaries']['ood']['DAgger Best-of-K']['success'],'lewam-curriculum-dagger-integration2k-15k/statistics.json')]:
-    row(6,'Standard start',label,100*value,src)
-    row(6,'Contact initialized',label,None,'Not evaluated',n='')
+for label,value,src in [('LeWAM DAgger best-of-K 12k',new['summaries']['ood']['DAgger Best-of-K']['success'],'lewam-curriculum-dagger-12k/statistics.json'),('LeWAM DAgger best-of-K 27k',last['banks']['ood']['best_of_k']['27k']['success'],'lewam-curriculum-dagger-27k/statistics.json'),('LeWAM DAgger best-of-K init-2k 15k',alt['summaries']['ood']['DAgger Best-of-K']['success'],'lewam-curriculum-dagger-integration2k-15k/statistics.json')]:
+    contact_file=OUT/'data/contact_ood_results.json'
+    measured=json.loads(contact_file.read_text()).get(label) if contact_file.exists() else None
+    row(6,'Standard start',label,measured['standard_percent'] if measured else 100*value,src)
+    row(6,'Contact initialized',label,measured['contact_percent'] if measured else None,measured['contact_source'] if measured else 'Not evaluated',n=100 if measured else '')
+contact_file=OUT/'data/contact_ood_results.json'
+if contact_file.exists():
+    measured=json.loads(contact_file.read_text()).get('Deterministic DAgger 26k')
+    if measured:
+        row(3,'Official','Deterministic DAgger 26k',measured['standard_percent'],measured['standard_source'])
+        for condition,key,source_key in [('Standard start','standard_percent','standard_source'),('Contact initialized','contact_percent','contact_source')]:
+            row(6,condition,'Deterministic DAgger 26k',measured[key],measured[source_key])
 with (OUT/'data/presentation_data.csv').open('w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=['figure','series','category','percent','n','source'],lineterminator='\n'); w.writeheader(); w.writerows(records)
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.titleweight':'bold','svg.fonttype':'none'})
@@ -60,7 +69,7 @@ fig,ax=plt.subplots(figsize=(11,6));
 for idx,name in enumerate(dict.fromkeys(r['series'] for r in records if r['figure']==4)):
     a=[r for r in records if r['figure']==4 and r['series']==name]; x=[int(r['category']) for r in a]; y=[r['percent'] for r in a]; ax.plot(x,y,marker='o',label=name); 
     for xx,yy in zip(x,y): ax.annotate(f'{yy:.0f}%',(xx,yy),xytext=([(0,8),(0,8),(0,-16),(22,9)][idx]),textcoords='offset points',ha='center',fontsize=9)
-ax.set(xlabel='Student / policy updates (thousands)',ylabel='Official success (%)',ylim=(0,100)); ax.set_title('DAgger checkpoints: held-out performance',loc='left',pad=25); ax.text(0,1.01,'Held-out evaluations, not validation; LeWAM also has 5k teacher updates',transform=ax.transAxes,fontsize=9); ax.set_xticks([12,17,26,27]); ax.grid(alpha=.2); ax.legend(); save(fig,'04_dagger_training_curve')
+ax.set(xlabel='Student / policy updates',ylabel='Official success (%)',ylim=(0,100)); ax.set_title('DAgger checkpoints: held-out performance',loc='left',pad=25); ax.text(0,1.01,'Held-out evaluations, not validation; LeWAM also has 5k teacher updates',transform=ax.transAxes,fontsize=9); ax.set_xticks([12,17,26,27],['12k','17k','26k','27k']); ax.grid(alpha=.2); ax.legend(); save(fig,'04_dagger_training_curve')
 def grouped(fid,name,title,note):
     a=[r for r in records if r['figure']==fid]; cats=list(dict.fromkeys(r['category'] for r in a)); series=list(dict.fromkeys(r['series'] for r in a)); x=np.arange(len(cats)); fig,ax=plt.subplots(figsize=(max(9,len(cats)*1.35),6)); width=.36
     for i,s in enumerate(series):
@@ -70,4 +79,4 @@ def grouped(fid,name,title,note):
             if v is None: ax.text(x[j]+(i-.5)*width,1,'N/A',rotation=90,ha='center',va='bottom',fontsize=8,color='#555')
     ax.set_xticks(x,cats,rotation=25 if len(cats)>2 else 0,ha='right' if len(cats)>2 else 'center'); ax.set_ylim(0,max(r['percent'] for r in a if r['percent'] is not None)*1.35+3); ax.set_ylabel('Official success (%)'); ax.set_title(title,loc='left',pad=25); ax.text(0,1.01,note,transform=ax.transAxes,fontsize=9); ax.legend(); ax.grid(axis='y',alpha=.18); ax.set_axisbelow(True); save(fig,name)
 grouped(5,'05_progressive_vs_abrupt','Progressive masking vs abrupt removal','Frozen Fast-LeWM encoder + BC head; 100 held-out episodes; one training seed')
-grouped(6,'06_initial_contact_ood','Initial contact on hard OOD performance','N/A: contact run unavailable; other contact comparisons use 100 paired episodes')
+grouped(6,'06_initial_contact_ood','Initial contact on hard OOD performance','Contact initialization changes position and history as well as touch; 100 paired episodes')

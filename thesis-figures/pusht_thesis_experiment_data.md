@@ -37,6 +37,7 @@ LeWAM DAgger student steps exclude 5,000 teacher-adaptation updates. Equal downs
 | Official | LeWAM DAgger Best-of-K 17k | 13% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
 | Official | LeWAM DAgger Best-of-K 27k | 17% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
 | Official | LeWAM DAgger Best-of-K init-2k 15k | 9% | 100 | `lewam-curriculum-dagger-integration2k-15k/statistics.json` |
+| Official | Deterministic DAgger 26k | 6% | 100 | `thesis-contact-ood-2026-12-07/evaluations/original/deterministic-dagger-26k` |
 
 ### DAgger checkpoint learning curves (held-out, not validation)
 
@@ -73,13 +74,26 @@ LeWAM DAgger student steps exclude 5,000 teacher-adaptation updates. Equal downs
 | Standard start | LeWAM best-of-K | 11% | 100 | `pusht-heldout-diagnostics/statistics.json` |
 | Contact initialized | LeWAM best-of-K | 17% | 100 | `pusht-heldout-diagnostics/statistics.json` |
 | Standard start | LeWAM DAgger best-of-K 12k | 11% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
-| Contact initialized | LeWAM DAgger best-of-K 12k | N/A | N/A | `Not evaluated` |
-| Standard start | LeWAM DAgger best-of-K 17k | 13% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
-| Contact initialized | LeWAM DAgger best-of-K 17k | N/A | N/A | `Not evaluated` |
+| Contact initialized | LeWAM DAgger best-of-K 12k | 19% | 100 | `thesis-contact-ood-2026-12-07/evaluations/contact/lewam-dagger-12k` |
 | Standard start | LeWAM DAgger best-of-K 27k | 17% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
-| Contact initialized | LeWAM DAgger best-of-K 27k | N/A | N/A | `Not evaluated` |
+| Contact initialized | LeWAM DAgger best-of-K 27k | 15% | 100 | `thesis-contact-ood-2026-12-07/evaluations/contact/lewam-dagger-27k` |
 | Standard start | LeWAM DAgger best-of-K init-2k 15k | 9% | 100 | `lewam-curriculum-dagger-integration2k-15k/statistics.json` |
-| Contact initialized | LeWAM DAgger best-of-K init-2k 15k | N/A | N/A | `Not evaluated` |
+| Contact initialized | LeWAM DAgger best-of-K init-2k 15k | 15% | 100 | `thesis-contact-ood-2026-12-07/evaluations/contact/lewam-dagger-integration-15k` |
+| Standard start | Deterministic DAgger 26k | 6% | 100 | `thesis-contact-ood-2026-12-07/evaluations/original/deterministic-dagger-26k` |
+| Contact initialized | Deterministic DAgger 26k | 3% | 100 | `thesis-contact-ood-2026-12-07/evaluations/contact/deterministic-dagger-26k` |
+
+### New paired OOD contact evaluations
+
+Each row uses the same 100 OOD episodes and a seven-action contact approach. The confidence interval is a pointwise paired episode bootstrap, not uncertainty across training seeds.
+
+| Controller | Standard | Contact | Change (pp) | 95% paired CI (pp) |
+|---|---:|---:|---:|---:|
+| LeWAM DAgger best-of-K 12k | 11% | 19% | +8 | [-1, 17] |
+| LeWAM DAgger best-of-K 27k | 17% | 15% | -2 | [-12, 8] |
+| LeWAM DAgger best-of-K init-2k 15k | 9% | 15% | +6 | [-1, 14] |
+| Deterministic DAgger 26k | 6% | 3% | -3 | [-8, 2] |
+
+Source: `data/contact_ood_results.json`; episode outcomes and paths to original run files are included there.
 
 ### lewam-curriculum-dagger-12k: full reported evaluation summary
 
