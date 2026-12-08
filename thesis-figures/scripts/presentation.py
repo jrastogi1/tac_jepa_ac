@@ -71,7 +71,7 @@ for idx,name in enumerate(dict.fromkeys(r['series'] for r in records if r['figur
     for xx,yy in zip(x,y): ax.annotate(f'{yy:.0f}%',(xx,yy),xytext=([(0,8),(0,8),(0,-16),(22,9)][idx]),textcoords='offset points',ha='center',fontsize=9)
 ax.set(xlabel='Student / policy updates',ylabel='Official success (%)',ylim=(0,100)); ax.set_title('DAgger checkpoints: held-out performance',loc='left',pad=25); ax.text(0,1.01,'Held-out evaluations, not validation; LeWAM also has 5k teacher updates',transform=ax.transAxes,fontsize=9); ax.set_xticks([12,17,26,27],['12k','17k','26k','27k']); ax.grid(alpha=.2); ax.legend(); save(fig,'04_dagger_training_curve')
 def grouped(fid,name,title,note):
-    a=[r for r in records if r['figure']==fid]; cats=list(dict.fromkeys(r['category'] for r in a)); series=list(dict.fromkeys(r['series'] for r in a)); x=np.arange(len(cats)); fig,ax=plt.subplots(figsize=(max(9,len(cats)*1.35),6)); width=.36
+    a=[r for r in records if r['figure']==fid]; cats=list(dict.fromkeys(r['category'] for r in a)); cats = sorted(cats, key=lambda c: next(r['percent'] for r in a if r['category']==c and r['series']=='Standard start')) if fid==6 else cats; series=list(dict.fromkeys(r['series'] for r in a)); x=np.arange(len(cats)); fig,ax=plt.subplots(figsize=(max(9,len(cats)*1.35),6)); width=.36
     for i,s in enumerate(series):
         values=[next(r['percent'] for r in a if r['category']==c and r['series']==s) for c in cats]
         y=[v if v is not None else np.nan for v in values]; bars=ax.bar(x+(i-.5)*width,y,width,label=s); ax.bar_label(bars,labels=[f'{v:.0f}%' if v is not None else '' for v in values],padding=3,fontsize=9)
