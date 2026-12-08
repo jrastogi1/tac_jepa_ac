@@ -107,7 +107,10 @@ def draw_panel(ax, rows, kind):
                 vals = {r["category"]: r for r in rows if r["series"] == name}
                 pos = np.arange(len(cats)) + (0 if unique else (si - (len(series)-1)/2) * width)
                 yy = [num(vals[c], "y") if c in vals else np.nan for c in cats]
-                ax.bar(pos, yy, width, color=color(name, si), label=name, edgecolor="white", linewidth=.4)
+                bars = ax.bar(pos, yy, width, color=color(name, si), label=name, edgecolor="white", linewidth=.4)
+                panel = rows[0].get("panel", "").lower()
+                if "%" in panel or "success" in panel or "official" in panel or "object-only" in panel:
+                    ax.bar_label(bars, labels=[f"{v:g}%" if np.isfinite(v) else "" for v in yy], padding=2, fontsize=6)
                 for j, c in enumerate(cats):
                     r = vals.get(c)
                     lo, hi = (num(r, "lower"), num(r, "upper")) if r else (None, None)
@@ -200,7 +203,7 @@ def generate(data_path: Path, out: Path):
             ax.set_title(f"{chr(65+i)}  {panel}" if len(panels)>1 else panel,
                          loc="left", fontweight="bold", fontsize=10)
             if "(%)" in panel and pkind not in ("points",):
-                ax.set_ylim(0, 20 if fid == "10" else 100)
+                ax.set_ylim(0, 20 if fid == "10" else (110 if pkind == "bars" else 100))
             if fid == "05" and i == 2:
                 ax.axhline(0,color="#555",lw=.8)
             if fid == "11":

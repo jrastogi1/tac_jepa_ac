@@ -1,3 +1,187 @@
+# Push-T thesis experiment data — updated results
+
+This update incorporates the saved LeWAM DAgger 12k, 17k, 27k, and separate integration-initialized 15k runs, plus deterministic DAgger through 26k. The tables below are generated directly from experiment statistics and episode records. Percentages are official any-step success unless labeled otherwise. Each reported evaluation uses 100 episodes. The regular generated held-out bank and random OOD bank are distinct. These are single-seed experiments; repeated evaluations of the same held-out bank are not independent validation.
+
+LeWAM DAgger student steps exclude 5,000 teacher-adaptation updates. Equal downstream update counts do not establish equal GPU-hours: architecture, online labeling, training examples, prior pretraining, and planning inference differ. The 15k integration-initialized run starts from a different checkpoint and is not a continuation of the 12k/17k/27k sequence. Contact initialization also changes pusher position and observation history; it is not a touch-only intervention. Visual teacher results use observations unavailable to blind policies.
+
+## Latest checkpoint results
+
+### BC and LeWAM on generated held-out bank
+
+| Method / condition | Checkpoint / method | Official success | Episodes | Source under runs/tactile-pusht |
+|---|---|---:|---:|---|
+| Official | BC 17k | 48% | 100 | `pusht-bc-17k/statistics.json` |
+| Official | BC-Flow 17k | 17% | 100 | `pusht-flow-imitation-baselines/statistics.json` |
+| Official | LeWAM Direct | 38% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| Official | LeWAM Best-of-K | 52% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| Official | LeWAM Gradient | 57% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+
+### DAgger policies and LeWAM on generated held-out bank
+
+| Method / condition | Checkpoint / method | Official success | Episodes | Source under runs/tactile-pusht |
+|---|---|---:|---:|---|
+| Official | DAgger policy 17k | 56% | 100 | `pusht-extended-training-dagger/evaluations/deterministic-dagger/step-17000` |
+| Official | DAgger-Flow 17k | 39% | 100 | `pusht-flow-imitation-baselines/statistics.json` |
+| Official | LeWAM + DAgger Direct | 62% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| Official | LeWAM + DAgger Best-of-K | 61% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| Official | LeWAM + DAgger Gradient | 63% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+
+### Random OOD bank: all methods with recorded results
+
+| Method / condition | Checkpoint / method | Official success | Episodes | Source under runs/tactile-pusht |
+|---|---|---:|---:|---|
+| Official | Standard BC 12k | 4% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Official | Fast-LeWM CEM 12k | 4% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Official | Fast-LeWM + BC 12k | 5% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Official | Fast-LeWM + BC 21k | 5% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Official | LeWAM direct 12k | 9% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Official | LeWAM best-of-K 12k | 11% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Official | LeWAM gradient 12k | 5% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Official | Visual Fast-LeWM teacher | 20% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Official | Visual LeWAM teacher | 28% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Official | LeWAM DAgger Direct 12k | 12% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| Official | LeWAM DAgger Direct 17k | 14% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| Official | LeWAM DAgger Direct 27k | 17% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| Official | LeWAM DAgger Direct init-2k 15k | 16% | 100 | `lewam-curriculum-dagger-integration2k-15k/statistics.json` |
+| Official | LeWAM DAgger Best-of-K 12k | 11% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| Official | LeWAM DAgger Best-of-K 17k | 13% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| Official | LeWAM DAgger Best-of-K 27k | 17% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| Official | LeWAM DAgger Best-of-K init-2k 15k | 9% | 100 | `lewam-curriculum-dagger-integration2k-15k/statistics.json` |
+| Official | LeWAM DAgger Gradient 12k | 7% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| Official | LeWAM DAgger Gradient 17k | 17% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| Official | LeWAM DAgger Gradient 27k | 10% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| Official | LeWAM DAgger Gradient init-2k 15k | 11% | 100 | `lewam-curriculum-dagger-integration2k-15k/statistics.json` |
+
+### DAgger checkpoint learning curves (held-out, not validation)
+
+| Method / condition | Checkpoint / method | Official success | Episodes | Source under runs/tactile-pusht |
+|---|---|---:|---:|---|
+| DAgger deterministic policy | 12 | 48% | 100 | `pusht-extended-training-dagger/evaluations/deterministic-dagger/step-12000` |
+| DAgger deterministic policy | 17 | 56% | 100 | `pusht-extended-training-dagger/evaluations/deterministic-dagger/step-17000` |
+| DAgger deterministic policy | 26 | 51% | 100 | `pusht-extended-training-dagger/evaluations/deterministic-dagger/step-26000` |
+| LeWAM DAgger Direct | 12 | 62% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| LeWAM DAgger Direct | 17 | 67% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| LeWAM DAgger Direct | 27 | 68% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| LeWAM DAgger Best-of-K | 12 | 61% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| LeWAM DAgger Best-of-K | 17 | 62% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| LeWAM DAgger Best-of-K | 27 | 72% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| LeWAM DAgger Gradient | 12 | 63% | 100 | `lewam-curriculum-dagger-12k/statistics.json` |
+| LeWAM DAgger Gradient | 17 | 63% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+| LeWAM DAgger Gradient | 27 | 70% | 100 | `lewam-curriculum-dagger-27k/statistics.json` |
+
+### Progressive versus abrupt masking
+
+| Method / condition | Checkpoint / method | Official success | Episodes | Source under runs/tactile-pusht |
+|---|---|---:|---:|---|
+| Progressive curriculum | 12k | 41% | 100 | `frozen-jepa-policy/REPORT.md` |
+| Progressive curriculum | 21k | 43% | 100 | `frozen-jepa-policy/REPORT.md` |
+| Abrupt removal | 12k | 28% | 100 | `frozen-jepa-policy/REPORT.md` |
+| Abrupt removal | 21k | 37% | 100 | `frozen-jepa-policy/REPORT.md` |
+
+### OOD contact initialization
+
+| Method / condition | Checkpoint / method | Official success | Episodes | Source under runs/tactile-pusht |
+|---|---|---:|---:|---|
+| Standard start | Standard BC | 4% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Contact initialized | Standard BC | 6% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Standard start | Fast-LeWM CEM | 4% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Contact initialized | Fast-LeWM CEM | 5% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Standard start | Fast-LeWM + BC 12k | 5% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Contact initialized | Fast-LeWM + BC 12k | 5% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Standard start | Fast-LeWM + BC 21k | 5% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Contact initialized | Fast-LeWM + BC 21k | 5% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Standard start | LeWAM direct | 9% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Contact initialized | LeWAM direct | 19% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Standard start | LeWAM best-of-K | 11% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Contact initialized | LeWAM best-of-K | 17% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Standard start | LeWAM gradient | 5% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+| Contact initialized | LeWAM gradient | 17% | 100 | `pusht-heldout-diagnostics/statistics.json` |
+
+### lewam-curriculum-dagger-12k: full reported evaluation summary
+
+**expert bank**
+
+| Policy | Official | Object only | Initially unsolved | Final block error | Contact fraction | No-contact episodes | Inference ms/query | n |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| DAgger Direct | 62.0% | 73.0% | 53.1 | 27.4 | 34.3% | 9.0% | 47.5 | 100 |
+| Original Direct | 38.0% | 59.0% | 23.4 | 40.6 | 33.5% | 6.0% | 47.8 | 100 |
+| DAgger Best-of-K | 61.0% | 71.0% | 50.0 | 25.5 | 35.2% | 9.0% | 118.8 | 100 |
+| Original Best-of-K | 52.0% | 66.0% | 42.2 | 31.2 | 30.6% | 9.0% | 115.7 | 100 |
+| DAgger Gradient | 63.0% | 75.0% | 54.7 | 25.9 | 32.9% | 8.0% | 329.2 | 100 |
+| Original Gradient | 57.0% | 71.0% | 45.3 | 28.3 | 25.5% | 8.0% | 259.8 | 100 |
+| Standard BC | 40.0% | 62.0% | NA | 39.5 | 42.7% | 4.0% | 2.7 | 100 |
+| BC-Flow | 17.0% | 56.0% | 12.5 | 51.4 | 32.9% | 9.0% | 47.0 | 100 |
+| DAgger-Flow 12k | 26.0% | 59.0% | 18.8 | 43.8 | 35.2% | 6.0% | 47.1 | 100 |
+| DAgger-Flow 17k | 39.0% | 63.0% | 29.7 | 44.1 | 37.7% | 8.0% | 47.7 | 100 |
+
+**ood bank**
+
+| Policy | Official | Object only | Initially unsolved | Final block error | Contact fraction | No-contact episodes | Inference ms/query | n |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| DAgger Direct | 12.0% | 16.0% | 12.0 | 34.5 | 15.4% | 40.0% | 47.7 | 100 |
+| Original Direct | 9.0% | 12.0% | 9.0 | 42.2 | 14.9% | 40.0% | 40.0 | 100 |
+| DAgger Best-of-K | 11.0% | 12.0% | 11.0 | 36.9 | 10.1% | 48.0% | 118.5 | 100 |
+| Original Best-of-K | 11.0% | 14.0% | 11.0 | 39.2 | 10.8% | 45.0% | 119.8 | 100 |
+| DAgger Gradient | 7.0% | 14.0% | 7.0 | 35.5 | 9.0% | 52.0% | 333.1 | 100 |
+| Original Gradient | 5.0% | 9.0% | 5.0 | 40.2 | 10.0% | 45.0% | 326.0 | 100 |
+| Standard BC | 4.0% | 10.0% | NA | 40.1 | 14.6% | 53.0% | 1.9 | 100 |
+
+Source: `lewam-curriculum-dagger-12k/statistics.json`. Collection: 300 learner episodes and 3000 expert queries. See the saved report for paired bootstrap intervals and compute accounting.
+
+### lewam-curriculum-dagger-integration2k-15k: full reported evaluation summary
+
+**expert bank**
+
+| Policy | Official | Object only | Initially unsolved | Final block error | Contact fraction | No-contact episodes | Inference ms/query | n |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| DAgger Direct | 72.0% | 80.0% | 67.2 | 21.2 | 34.9% | 8.0% | 39.7 | 100 |
+| Original Direct | 38.0% | 59.0% | 23.4 | 40.6 | 33.5% | 6.0% | 47.8 | 100 |
+| DAgger Best-of-K | 75.0% | 84.0% | 71.9 | 20.1 | 34.8% | 9.0% | 101.4 | 100 |
+| Original Best-of-K | 52.0% | 66.0% | 42.2 | 31.2 | 30.6% | 9.0% | 115.7 | 100 |
+| DAgger Gradient | 64.0% | 74.0% | 54.7 | 22.5 | 31.3% | 11.0% | 269.4 | 100 |
+| Original Gradient | 57.0% | 71.0% | 45.3 | 28.3 | 25.5% | 8.0% | 259.8 | 100 |
+| Standard BC | 40.0% | 62.0% | NA | 39.5 | 42.7% | 4.0% | 2.7 | 100 |
+| BC-Flow | 17.0% | 56.0% | 12.5 | 51.4 | 32.9% | 9.0% | 47.0 | 100 |
+| DAgger-Flow 12k | 26.0% | 59.0% | 18.8 | 43.8 | 35.2% | 6.0% | 47.1 | 100 |
+| DAgger-Flow 17k | 39.0% | 63.0% | 29.7 | 44.1 | 37.7% | 8.0% | 47.7 | 100 |
+
+**ood bank**
+
+| Policy | Official | Object only | Initially unsolved | Final block error | Contact fraction | No-contact episodes | Inference ms/query | n |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| DAgger Direct | 16.0% | 18.0% | 16.0 | 31.6 | 11.7% | 46.0% | 39.7 | 100 |
+| Original Direct | 9.0% | 12.0% | 9.0 | 42.2 | 14.9% | 40.0% | 40.0 | 100 |
+| DAgger Best-of-K | 9.0% | 10.0% | 9.0 | 34.0 | 9.4% | 52.0% | 99.5 | 100 |
+| Original Best-of-K | 11.0% | 14.0% | 11.0 | 39.2 | 10.8% | 45.0% | 119.8 | 100 |
+| DAgger Gradient | 11.0% | 14.0% | 11.0 | 34.9 | 9.3% | 51.0% | 267.2 | 100 |
+| Original Gradient | 5.0% | 9.0% | 5.0 | 40.2 | 10.0% | 45.0% | 326.0 | 100 |
+| Standard BC | 4.0% | 10.0% | NA | 40.1 | 14.6% | 53.0% | 1.9 | 100 |
+
+Source: `lewam-curriculum-dagger-integration2k-15k/statistics.json`. Collection: 300 learner episodes and 3000 expert queries. See the saved report for paired bootstrap intervals and compute accounting.
+
+### DAgger 17k and 27k: both evaluation banks
+
+| Bank | Inference | Student updates | Official | Object-only | Initially unsolved official | Final block error | n |
+|---|---|---:|---:|---:|---:|---:|---:|
+| expert | direct | 17k | 67% | 75% | 57.8% | 23.47 | 100 |
+| expert | direct | 27k | 68% | 77% | 60.9% | 23.25 | 100 |
+| expert | best_of_k | 17k | 62% | 73% | 54.7% | 27.76 | 100 |
+| expert | best_of_k | 27k | 72% | 78% | 64.1% | 21.85 | 100 |
+| expert | grad | 17k | 63% | 74% | 53.1% | 25.70 | 100 |
+| expert | grad | 27k | 70% | 75% | 57.8% | 23.79 | 100 |
+| ood | direct | 17k | 14% | 18% | 14.0% | 30.26 | 100 |
+| ood | direct | 27k | 17% | 21% | 17.0% | 31.11 | 100 |
+| ood | best_of_k | 17k | 13% | 15% | 13.0% | 32.59 | 100 |
+| ood | best_of_k | 27k | 17% | 18% | 17.0% | 33.00 | 100 |
+| ood | grad | 17k | 17% | 20% | 17.0% | 32.13 | 100 |
+| ood | grad | 27k | 10% | 20% | 10.0% | 37.71 | 100 |
+
+Source: `lewam-curriculum-dagger-27k/statistics.json`. Paired 17k-to-27k intervals are in that file and the associated report.
+
+## Earlier consolidated results
+
+The following earlier snapshot is retained for its additional experiments. Its historical provenance notes describe what was available when that snapshot was assembled; the updated tables above were checked against local saved artifacts.
+
 # Push-T thesis experiment data
 
 **Purpose:** consolidated numerical results for thesis figures and analysis. Snapshot of results shared through December 7, 2026. Includes positive and negative results. Percentages are success rates, pp = percentage points; NA = unavailable (not zero).

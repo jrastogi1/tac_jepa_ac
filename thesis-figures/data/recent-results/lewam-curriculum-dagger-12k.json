@@ -1,0 +1,1445 @@
+{
+  "summaries": {
+    "expert": {
+      "DAgger Direct": {
+        "success": 0.62,
+        "object_only_success": 0.73,
+        "final_block_position_error": 27.42177209519411,
+        "final_block_orientation_error_rad": 0.27042273834604563,
+        "final_pusher_position_error": 17.74146639577258,
+        "contact_fraction": 0.34260000000000007,
+        "inference_seconds": 0.5012297815538477,
+        "n": 100,
+        "initially_unsolved_n": 64,
+        "initially_unsolved_success": 0.53125,
+        "initially_unsolved_object_success": 0.578125,
+        "first_contact_actions": 7.2967032967032965,
+        "contact_reacquisition_rate": 0.5873015873015873,
+        "no_contact": 0.09,
+        "inference_latency_ms": 47.48035860178061
+      },
+      "Original Direct": {
+        "success": 0.38,
+        "object_only_success": 0.59,
+        "final_block_position_error": 40.609255976249294,
+        "final_block_orientation_error_rad": 0.35102416691246413,
+        "final_pusher_position_error": 19.736781631113043,
+        "contact_fraction": 0.3348,
+        "inference_seconds": 0.5095358338439837,
+        "n": 100,
+        "initially_unsolved_n": 64,
+        "initially_unsolved_success": 0.234375,
+        "initially_unsolved_object_success": 0.359375,
+        "first_contact_actions": 8.98936170212766,
+        "contact_reacquisition_rate": 0.601010101010101,
+        "no_contact": 0.06,
+        "inference_latency_ms": 47.768430104944855
+      },
+      "DAgger Best-of-K": {
+        "success": 0.61,
+        "object_only_success": 0.71,
+        "final_block_position_error": 25.469467921251894,
+        "final_block_orientation_error_rad": 0.29594939099724715,
+        "final_pusher_position_error": 20.226302706151124,
+        "contact_fraction": 0.3524000000000001,
+        "inference_seconds": 1.2148692419333385,
+        "n": 100,
+        "initially_unsolved_n": 64,
+        "initially_unsolved_success": 0.5,
+        "initially_unsolved_object_success": 0.546875,
+        "first_contact_actions": 7.2967032967032965,
+        "contact_reacquisition_rate": 0.6513761467889908,
+        "no_contact": 0.09,
+        "inference_latency_ms": 118.81483859999571
+      },
+      "Original Best-of-K": {
+        "success": 0.52,
+        "object_only_success": 0.66,
+        "final_block_position_error": 31.175052416226677,
+        "final_block_orientation_error_rad": 0.32414208765558633,
+        "final_pusher_position_error": 20.866505415306573,
+        "contact_fraction": 0.3062,
+        "inference_seconds": 1.1891771844611503,
+        "n": 100,
+        "initially_unsolved_n": 64,
+        "initially_unsolved_success": 0.421875,
+        "initially_unsolved_object_success": 0.46875,
+        "first_contact_actions": 10.021978021978022,
+        "contact_reacquisition_rate": 0.6323529411764706,
+        "no_contact": 0.09,
+        "inference_latency_ms": 115.71650443552062
+      },
+      "DAgger Gradient": {
+        "success": 0.63,
+        "object_only_success": 0.75,
+        "final_block_position_error": 25.939724269225753,
+        "final_block_orientation_error_rad": 0.290009666353097,
+        "final_pusher_position_error": 24.826720836278454,
+        "contact_fraction": 0.3286,
+        "inference_seconds": 3.3208602446969597,
+        "n": 100,
+        "initially_unsolved_n": 64,
+        "initially_unsolved_success": 0.546875,
+        "initially_unsolved_object_success": 0.609375,
+        "first_contact_actions": 7.228260869565218,
+        "contact_reacquisition_rate": 0.6517857142857143,
+        "no_contact": 0.08,
+        "inference_latency_ms": 329.1510746665299
+      },
+      "Original Gradient": {
+        "success": 0.57,
+        "object_only_success": 0.71,
+        "final_block_position_error": 28.346844321785998,
+        "final_block_orientation_error_rad": 0.30114222452287154,
+        "final_pusher_position_error": 25.860066630339443,
+        "contact_fraction": 0.2552,
+        "inference_seconds": 2.632415548407007,
+        "n": 100,
+        "initially_unsolved_n": 64,
+        "initially_unsolved_success": 0.453125,
+        "initially_unsolved_object_success": 0.546875,
+        "first_contact_actions": 8.717391304347826,
+        "contact_reacquisition_rate": 0.6086956521739131,
+        "no_contact": 0.08,
+        "inference_latency_ms": 259.84761583281215
+      },
+      "Standard BC": {
+        "success": 0.4,
+        "object_only_success": 0.62,
+        "final_block_position_error": 39.523582366387636,
+        "final_block_orientation_error_rad": 0.33127350204473704,
+        "final_pusher_position_error": 32.71885827744187,
+        "contact_fraction": 0.42679999999999985,
+        "inference_seconds": 0.014267863560235128,
+        "n": 100,
+        "initially_unsolved_n": 0,
+        "initially_unsolved_success": null,
+        "initially_unsolved_object_success": null,
+        "first_contact_actions": 8.927083333333334,
+        "contact_reacquisition_rate": 0.5705128205128205,
+        "no_contact": 0.04,
+        "inference_latency_ms": 2.6526861211750656
+      },
+      "BC-Flow": {
+        "success": 0.17,
+        "object_only_success": 0.56,
+        "final_block_position_error": 51.43228685450051,
+        "final_block_orientation_error_rad": 0.418251222305758,
+        "final_pusher_position_error": 77.93185194899627,
+        "contact_fraction": 0.3286,
+        "inference_seconds": 0.4967865062027704,
+        "n": 100,
+        "initially_unsolved_n": 64,
+        "initially_unsolved_success": 0.125,
+        "initially_unsolved_object_success": 0.3125,
+        "first_contact_actions": 11.010989010989011,
+        "contact_reacquisition_rate": 0.6524390243902439,
+        "no_contact": 0.09,
+        "inference_latency_ms": 47.04381847183686
+      },
+      "DAgger-Flow 12k": {
+        "success": 0.26,
+        "object_only_success": 0.59,
+        "final_block_position_error": 43.77400208404191,
+        "final_block_orientation_error_rad": 0.33719638636006477,
+        "final_pusher_position_error": 38.15908208566953,
+        "contact_fraction": 0.3522,
+        "inference_seconds": 0.49749729023780676,
+        "n": 100,
+        "initially_unsolved_n": 64,
+        "initially_unsolved_success": 0.1875,
+        "initially_unsolved_object_success": 0.359375,
+        "first_contact_actions": 8.22340425531915,
+        "contact_reacquisition_rate": 0.6604651162790698,
+        "no_contact": 0.06,
+        "inference_latency_ms": 47.115056095062755
+      },
+      "DAgger-Flow 17k": {
+        "success": 0.39,
+        "object_only_success": 0.63,
+        "final_block_position_error": 44.08961949621705,
+        "final_block_orientation_error_rad": 0.3916217332559333,
+        "final_pusher_position_error": 35.95966451350508,
+        "contact_fraction": 0.37699999999999995,
+        "inference_seconds": 0.5040385513822548,
+        "n": 100,
+        "initially_unsolved_n": 64,
+        "initially_unsolved_success": 0.296875,
+        "initially_unsolved_object_success": 0.421875,
+        "first_contact_actions": 7.467391304347826,
+        "contact_reacquisition_rate": 0.6363636363636364,
+        "no_contact": 0.08,
+        "inference_latency_ms": 47.72474108589813
+      }
+    },
+    "ood": {
+      "DAgger Direct": {
+        "success": 0.12,
+        "object_only_success": 0.16,
+        "final_block_position_error": 34.49167250003538,
+        "final_block_orientation_error_rad": 0.34216942212033435,
+        "final_pusher_position_error": 17.95852512554418,
+        "contact_fraction": 0.1536,
+        "inference_seconds": 0.5037930493114982,
+        "n": 100,
+        "initially_unsolved_n": 100,
+        "initially_unsolved_success": 0.12,
+        "initially_unsolved_object_success": 0.16,
+        "first_contact_actions": 14.716666666666667,
+        "contact_reacquisition_rate": 0.3956043956043956,
+        "no_contact": 0.4,
+        "inference_latency_ms": 47.7193440644769
+      },
+      "Original Direct": {
+        "success": 0.09,
+        "object_only_success": 0.12,
+        "final_block_position_error": 42.229021736542016,
+        "final_block_orientation_error_rad": 0.3697868596452924,
+        "final_pusher_position_error": 26.47086128296896,
+        "contact_fraction": 0.14940000000000003,
+        "inference_seconds": 0.42192948066513053,
+        "n": 100,
+        "initially_unsolved_n": 100,
+        "initially_unsolved_success": 0.09,
+        "initially_unsolved_object_success": 0.12,
+        "first_contact_actions": 17.316666666666666,
+        "contact_reacquisition_rate": 0.4857142857142857,
+        "no_contact": 0.4,
+        "inference_latency_ms": 40.007842207560316
+      },
+      "DAgger Best-of-K": {
+        "success": 0.11,
+        "object_only_success": 0.12,
+        "final_block_position_error": 36.94282279884336,
+        "final_block_orientation_error_rad": 0.31396892072702104,
+        "final_pusher_position_error": 24.690945814558273,
+        "contact_fraction": 0.10099999999999999,
+        "inference_seconds": 1.2114483792567625,
+        "n": 100,
+        "initially_unsolved_n": 100,
+        "initially_unsolved_success": 0.11,
+        "initially_unsolved_object_success": 0.12,
+        "first_contact_actions": 15.48076923076923,
+        "contact_reacquisition_rate": 0.34210526315789475,
+        "no_contact": 0.48,
+        "inference_latency_ms": 118.4717964483425
+      },
+      "Original Best-of-K": {
+        "success": 0.11,
+        "object_only_success": 0.14,
+        "final_block_position_error": 39.208526403937775,
+        "final_block_orientation_error_rad": 0.32302411597391517,
+        "final_pusher_position_error": 27.390909269805544,
+        "contact_fraction": 0.1076,
+        "inference_seconds": 1.2261809297825677,
+        "n": 100,
+        "initially_unsolved_n": 100,
+        "initially_unsolved_success": 0.11,
+        "initially_unsolved_object_success": 0.14,
+        "first_contact_actions": 17.072727272727274,
+        "contact_reacquisition_rate": 0.43333333333333335,
+        "no_contact": 0.45,
+        "inference_latency_ms": 119.75181901676115
+      },
+      "DAgger Gradient": {
+        "success": 0.07,
+        "object_only_success": 0.14,
+        "final_block_position_error": 35.48438458706596,
+        "final_block_orientation_error_rad": 0.34597170737821303,
+        "final_pusher_position_error": 33.59595900748809,
+        "contact_fraction": 0.09,
+        "inference_seconds": 3.3610070315981284,
+        "n": 100,
+        "initially_unsolved_n": 100,
+        "initially_unsolved_success": 0.07,
+        "initially_unsolved_object_success": 0.14,
+        "first_contact_actions": 15.104166666666666,
+        "contact_reacquisition_rate": 0.4,
+        "no_contact": 0.52,
+        "inference_latency_ms": 333.1433032642817
+      },
+      "Original Gradient": {
+        "success": 0.05,
+        "object_only_success": 0.09,
+        "final_block_position_error": 40.23049914057158,
+        "final_block_orientation_error_rad": 0.3093164813445954,
+        "final_pusher_position_error": 35.45895687199681,
+        "contact_fraction": 0.10020000000000001,
+        "inference_seconds": 3.2892122363834644,
+        "n": 100,
+        "initially_unsolved_n": 100,
+        "initially_unsolved_success": 0.05,
+        "initially_unsolved_object_success": 0.09,
+        "first_contact_actions": 17.636363636363637,
+        "contact_reacquisition_rate": 0.3902439024390244,
+        "no_contact": 0.45,
+        "inference_latency_ms": 326.0454367818311
+      },
+      "Standard BC": {
+        "success": 0.04,
+        "object_only_success": 0.1,
+        "final_block_position_error": 40.12590716992675,
+        "final_block_orientation_error_rad": 0.2714304978077002,
+        "final_pusher_position_error": 36.52619452088632,
+        "contact_fraction": 0.14639999999999997,
+        "inference_seconds": 0.00955887427786365,
+        "n": 100,
+        "initially_unsolved_n": 0,
+        "initially_unsolved_success": null,
+        "initially_unsolved_object_success": null,
+        "first_contact_actions": 13.893617021276595,
+        "contact_reacquisition_rate": 0.44,
+        "no_contact": 0.53,
+        "inference_latency_ms": 1.9117748555727303
+      }
+    }
+  },
+  "paired": {
+    "expert": {
+      "DAgger Direct vs Original Direct": {
+        "success": {
+          "difference": 0.24,
+          "ci95": [
+            0.13,
+            0.35
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.14,
+          "ci95": [
+            0.04,
+            0.24
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -13.187483881055186,
+          "ci95": [
+            -21.488121808863497,
+            -4.81989339719702
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.08060142856641851,
+          "ci95": [
+            -0.1678697931758194,
+            0.0010211047333644726
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -1.9953152353404626,
+          "ci95": [
+            -5.493783098479465,
+            1.4408251488562343
+          ]
+        },
+        "contact_fraction": {
+          "difference": 0.007800000000000002,
+          "ci95": [
+            -0.025000000000000005,
+            0.041804999999999926
+          ]
+        },
+        "inference_seconds": {
+          "difference": -0.008306052290135995,
+          "ci95": [
+            -0.012781125896755839,
+            -0.00444584741056315
+          ]
+        }
+      },
+      "DAgger Direct vs Standard BC": {
+        "success": {
+          "difference": 0.22,
+          "ci95": [
+            0.1,
+            0.33
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.11,
+          "ci95": [
+            0.01,
+            0.21
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -12.10181027119352,
+          "ci95": [
+            -19.408209021132095,
+            -3.9722328246059067
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.06085076369869143,
+          "ci95": [
+            -0.1448789639544711,
+            0.030537962786229597
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -14.977391881669297,
+          "ci95": [
+            -20.113741048649878,
+            -10.112347345796794
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.0842,
+          "ci95": [
+            -0.1336,
+            -0.038200000000000005
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.4869619179936126,
+          "ci95": [
+            0.4857380380782997,
+            0.4885791888551612
+          ]
+        }
+      },
+      "DAgger Direct vs DAgger-Flow 12k": {
+        "success": {
+          "difference": 0.36,
+          "ci95": [
+            0.25,
+            0.47
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.14,
+          "ci95": [
+            0.039750000000000084,
+            0.25
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -16.352229988847796,
+          "ci95": [
+            -24.593515664989944,
+            -8.019923565662872
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.0667736480140192,
+          "ci95": [
+            -0.14900225815815216,
+            0.017683291182089004
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -20.417615689896955,
+          "ci95": [
+            -25.392762060180967,
+            -15.605791066484484
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.009600000000000006,
+          "ci95": [
+            -0.051399999999999994,
+            0.032999999999999995
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.003732491316040978,
+          "ci95": [
+            0.0035104213184677063,
+            0.003939425882737851
+          ]
+        }
+      },
+      "DAgger Direct vs DAgger-Flow 17k": {
+        "success": {
+          "difference": 0.23,
+          "ci95": [
+            0.12,
+            0.34
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.1,
+          "ci95": [
+            0.02,
+            0.18
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -16.667847401022946,
+          "ci95": [
+            -27.29089345527545,
+            -6.410276601060164
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.12119899490988768,
+          "ci95": [
+            -0.2012098604848279,
+            -0.038922344649222944
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -18.218198117732506,
+          "ci95": [
+            -23.1834937812461,
+            -13.472450846882252
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.0344,
+          "ci95": [
+            -0.077,
+            0.006800000000000001
+          ]
+        },
+        "inference_seconds": {
+          "difference": -0.002808769828407094,
+          "ci95": [
+            -0.0031301213538681622,
+            -0.002520590572035872
+          ]
+        }
+      },
+      "DAgger Best-of-K vs Original Best-of-K": {
+        "success": {
+          "difference": 0.09,
+          "ci95": [
+            -0.02,
+            0.2
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.05,
+          "ci95": [
+            -0.04,
+            0.15
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -5.70558449497478,
+          "ci95": [
+            -13.798474756161486,
+            2.547798102454157
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.028192696658339143,
+          "ci95": [
+            -0.12600591456151078,
+            0.06671127896316419
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -0.6402027091554457,
+          "ci95": [
+            -3.8175793156247915,
+            2.372733922311577
+          ]
+        },
+        "contact_fraction": {
+          "difference": 0.04619999999999999,
+          "ci95": [
+            0.015000000000000005,
+            0.07719999999999999
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.025692057472188026,
+          "ci95": [
+            0.019092478805192513,
+            0.03131414531482733
+          ]
+        }
+      },
+      "DAgger Best-of-K vs Standard BC": {
+        "success": {
+          "difference": 0.21,
+          "ci95": [
+            0.09,
+            0.33
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.09,
+          "ci95": [
+            -0.02,
+            0.2
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -14.054114445135742,
+          "ci95": [
+            -21.979256472130484,
+            -5.530094422008323
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.03532411104748991,
+          "ci95": [
+            -0.12371324017721201,
+            0.05554407340110341
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -12.492555571290747,
+          "ci95": [
+            -17.25478983822079,
+            -7.9971504185572675
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.07440000000000001,
+          "ci95": [
+            -0.122,
+            -0.026799999999999994
+          ]
+        },
+        "inference_seconds": {
+          "difference": 1.2006013783731033,
+          "ci95": [
+            1.1990269790537131,
+            1.2029221189980746
+          ]
+        }
+      },
+      "DAgger Best-of-K vs DAgger Direct": {
+        "success": {
+          "difference": -0.01,
+          "ci95": [
+            -0.09,
+            0.07
+          ]
+        },
+        "object_only_success": {
+          "difference": -0.02,
+          "ci95": [
+            -0.09,
+            0.05
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -1.9523041739422227,
+          "ci95": [
+            -9.201204369822129,
+            5.136657338796545
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": 0.025526652651201534,
+          "ci95": [
+            -0.04050824961420826,
+            0.09508127698831453
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": 2.4848363103785447,
+          "ci95": [
+            -0.810502819713411,
+            5.653619720177154
+          ]
+        },
+        "contact_fraction": {
+          "difference": 0.0098,
+          "ci95": [
+            -0.020599999999999997,
+            0.04040499999999994
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.7136394603794907,
+          "ci95": [
+            0.713155951395951,
+            0.7143914322902857
+          ]
+        }
+      },
+      "DAgger Best-of-K vs DAgger-Flow 12k": {
+        "success": {
+          "difference": 0.35,
+          "ci95": [
+            0.24,
+            0.46
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.12,
+          "ci95": [
+            0.02,
+            0.23
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -18.30453416279002,
+          "ci95": [
+            -27.951994901303745,
+            -8.280326086114055
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.04124699536281765,
+          "ci95": [
+            -0.12265010533084543,
+            0.04594884093403407
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -17.932779379518408,
+          "ci95": [
+            -22.915893977807727,
+            -13.178283067955217
+          ]
+        },
+        "contact_fraction": {
+          "difference": 0.0002000000000000024,
+          "ci95": [
+            -0.04619999999999999,
+            0.04860499999999994
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.7173719516955316,
+          "ci95": [
+            0.7168750380922283,
+            0.7181177889325481
+          ]
+        }
+      },
+      "DAgger Best-of-K vs DAgger-Flow 17k": {
+        "success": {
+          "difference": 0.22,
+          "ci95": [
+            0.12,
+            0.33
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.08,
+          "ci95": [
+            -0.01,
+            0.17
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -18.62015157496517,
+          "ci95": [
+            -29.457485754932772,
+            -7.960340577556395
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.09567234225868614,
+          "ci95": [
+            -0.18729736864262156,
+            -0.0033318919571702636
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -15.733361807353958,
+          "ci95": [
+            -20.61456274181392,
+            -11.115914322222814
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.0246,
+          "ci95": [
+            -0.07079999999999999,
+            0.019600000000000003
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.7108306905510835,
+          "ci95": [
+            0.7103012163436797,
+            0.711606636230339
+          ]
+        }
+      },
+      "DAgger Gradient vs Original Gradient": {
+        "success": {
+          "difference": 0.06,
+          "ci95": [
+            -0.06,
+            0.18
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.04,
+          "ci95": [
+            -0.06,
+            0.14
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -2.4071200525602454,
+          "ci95": [
+            -10.41171546991007,
+            6.531504393268935
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.011132558169774492,
+          "ci95": [
+            -0.09577571312977462,
+            0.07372190089964999
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -1.033345794060988,
+          "ci95": [
+            -4.772857950430736,
+            2.9239276480509315
+          ]
+        },
+        "contact_fraction": {
+          "difference": 0.07339999999999999,
+          "ci95": [
+            0.0354,
+            0.10999999999999999
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.6884446962899529,
+          "ci95": [
+            0.6722669674619682,
+            0.7033464088461187
+          ]
+        }
+      },
+      "DAgger Gradient vs Standard BC": {
+        "success": {
+          "difference": 0.23,
+          "ci95": [
+            0.11,
+            0.35
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.13,
+          "ci95": [
+            0.03,
+            0.23
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -13.58385809716189,
+          "ci95": [
+            -22.061065488783385,
+            -4.493527918452393
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.04126383569164004,
+          "ci95": [
+            -0.12773169376038665,
+            0.046351191884931475
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -7.892137441163416,
+          "ci95": [
+            -12.548060435063533,
+            -3.5734655577343664
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.09820000000000002,
+          "ci95": [
+            -0.1488,
+            -0.0492
+          ]
+        },
+        "inference_seconds": {
+          "difference": 3.3065923811367246,
+          "ci95": [
+            3.300155594593671,
+            3.318327658750874
+          ]
+        }
+      },
+      "DAgger Gradient vs DAgger Direct": {
+        "success": {
+          "difference": 0.01,
+          "ci95": [
+            -0.11,
+            0.12
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.02,
+          "ci95": [
+            -0.06,
+            0.1
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -1.4820478259683683,
+          "ci95": [
+            -9.729811732168942,
+            7.367558051602144
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": 0.019586928007051405,
+          "ci95": [
+            -0.0552935555438612,
+            0.09413912909839167
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": 7.085254440505877,
+          "ci95": [
+            2.963543368709671,
+            11.37846667401965
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.014000000000000002,
+          "ci95": [
+            -0.0492,
+            0.020404999999999934
+          ]
+        },
+        "inference_seconds": {
+          "difference": 2.819630463143112,
+          "ci95": [
+            2.814054495786113,
+            2.8298654067254394
+          ]
+        }
+      },
+      "DAgger Gradient vs DAgger-Flow 12k": {
+        "success": {
+          "difference": 0.37,
+          "ci95": [
+            0.25,
+            0.49
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.16,
+          "ci95": [
+            0.06,
+            0.26
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -17.83427781481616,
+          "ci95": [
+            -26.985208993098777,
+            -8.125146803538417
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.047186720006967796,
+          "ci95": [
+            -0.12163832582839675,
+            0.03392846628827262
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -13.332361249391077,
+          "ci95": [
+            -18.747404786900127,
+            -7.981736993235197
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.023600000000000003,
+          "ci95": [
+            -0.071205,
+            0.022199999999999998
+          ]
+        },
+        "inference_seconds": {
+          "difference": 2.823362954459153,
+          "ci95": [
+            2.8177749756126436,
+            2.833678177964495
+          ]
+        }
+      },
+      "DAgger Gradient vs DAgger-Flow 17k": {
+        "success": {
+          "difference": 0.24,
+          "ci95": [
+            0.11,
+            0.36
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.12,
+          "ci95": [
+            0.03,
+            0.21
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -18.14989522699132,
+          "ci95": [
+            -28.16082115062041,
+            -7.923817617792938
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.10161206690283628,
+          "ci95": [
+            -0.18171100706986848,
+            -0.02065322932876556
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -11.132943677226626,
+          "ci95": [
+            -16.255791472135527,
+            -6.318735747300383
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.048400000000000006,
+          "ci95": [
+            -0.0916,
+            -0.004599999999999994
+          ]
+        },
+        "inference_seconds": {
+          "difference": 2.816821693314705,
+          "ci95": [
+            2.811176891617593,
+            2.827177478083002
+          ]
+        }
+      }
+    },
+    "ood": {
+      "DAgger Direct vs Original Direct": {
+        "success": {
+          "difference": 0.03,
+          "ci95": [
+            -0.03,
+            0.09
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.04,
+          "ci95": [
+            -0.03,
+            0.11
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -7.737349236506628,
+          "ci95": [
+            -15.783509544760383,
+            -0.04843651084665779
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.027617437524958145,
+          "ci95": [
+            -0.10831660932157294,
+            0.061066116930802154
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -8.512336157424782,
+          "ci95": [
+            -11.664727249486571,
+            -5.297627680228734
+          ]
+        },
+        "contact_fraction": {
+          "difference": 0.004199999999999999,
+          "ci95": [
+            -0.022199999999999998,
+            0.032
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.08186356864636764,
+          "ci95": [
+            0.0791494223641348,
+            0.0834258636686136
+          ]
+        }
+      },
+      "DAgger Direct vs Standard BC": {
+        "success": {
+          "difference": 0.08,
+          "ci95": [
+            0.02,
+            0.15
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.06,
+          "ci95": [
+            -0.02,
+            0.14
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -5.634234669891369,
+          "ci95": [
+            -13.075618062170989,
+            1.4400484724901703
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": 0.0707389243126342,
+          "ci95": [
+            -0.00817589847010002,
+            0.16560909129430199
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -18.567669395342147,
+          "ci95": [
+            -22.489359626300075,
+            -14.651326556533549
+          ]
+        },
+        "contact_fraction": {
+          "difference": 0.007199999999999997,
+          "ci95": [
+            -0.027000000000000003,
+            0.04079999999999999
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.49423417503363454,
+          "ci95": [
+            0.493366672622622,
+            0.49583994835201883
+          ]
+        }
+      },
+      "DAgger Best-of-K vs Original Best-of-K": {
+        "success": {
+          "difference": 0.0,
+          "ci95": [
+            -0.08,
+            0.07
+          ]
+        },
+        "object_only_success": {
+          "difference": -0.02,
+          "ci95": [
+            -0.1,
+            0.05
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -2.2657036050944135,
+          "ci95": [
+            -10.56833084236607,
+            5.703621266663713
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.009055195246894094,
+          "ci95": [
+            -0.07885721408853685,
+            0.07786901588456295
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -2.69996345524727,
+          "ci95": [
+            -7.341115893798586,
+            1.802181497344253
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.006599999999999995,
+          "ci95": [
+            -0.030605000000000004,
+            0.016800000000000002
+          ]
+        },
+        "inference_seconds": {
+          "difference": -0.014732550525804982,
+          "ci95": [
+            -0.031324559162691,
+            -0.004394644715735926
+          ]
+        }
+      },
+      "DAgger Best-of-K vs Standard BC": {
+        "success": {
+          "difference": 0.07,
+          "ci95": [
+            0.0,
+            0.14
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.02,
+          "ci95": [
+            -0.06,
+            0.1
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -3.1830843710833943,
+          "ci95": [
+            -10.670661900820658,
+            3.8902951241932815
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": 0.04253842291932096,
+          "ci95": [
+            -0.02615419619822844,
+            0.13247817436675807
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -11.835248706328057,
+          "ci95": [
+            -15.954692721666188,
+            -7.67068889694874
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.0454,
+          "ci95": [
+            -0.07720500000000001,
+            -0.015595000000000074
+          ]
+        },
+        "inference_seconds": {
+          "difference": 1.201889504978899,
+          "ci95": [
+            1.2003802936692956,
+            1.204436065707181
+          ]
+        }
+      },
+      "DAgger Best-of-K vs DAgger Direct": {
+        "success": {
+          "difference": -0.01,
+          "ci95": [
+            -0.08,
+            0.06
+          ]
+        },
+        "object_only_success": {
+          "difference": -0.04,
+          "ci95": [
+            -0.12,
+            0.04
+          ]
+        },
+        "final_block_position_error": {
+          "difference": 2.451150298807977,
+          "ci95": [
+            -1.2903913138549874,
+            6.351990233950732
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": -0.02820050139331325,
+          "ci95": [
+            -0.07762072197892966,
+            0.016506107200060856
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": 6.73242068901409,
+          "ci95": [
+            3.50908935466681,
+            9.97393497945423
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.05259999999999999,
+          "ci95": [
+            -0.0748,
+            -0.0316
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.7076553299452644,
+          "ci95": [
+            0.7068622819494048,
+            0.7086111602904858
+          ]
+        }
+      },
+      "DAgger Gradient vs Original Gradient": {
+        "success": {
+          "difference": 0.02,
+          "ci95": [
+            -0.04,
+            0.08
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.05,
+          "ci95": [
+            -0.02,
+            0.13
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -4.7461145535056275,
+          "ci95": [
+            -12.930372132930435,
+            2.445221358870052
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": 0.03665522603361768,
+          "ci95": [
+            -0.03539610382017981,
+            0.128549567952365
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -1.8629978645087268,
+          "ci95": [
+            -7.342280957592919,
+            3.5859591963332007
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.010199999999999997,
+          "ci95": [
+            -0.03679999999999999,
+            0.016
+          ]
+        },
+        "inference_seconds": {
+          "difference": 0.0717947952146642,
+          "ci95": [
+            0.05716417960022227,
+            0.08295757500632317
+          ]
+        }
+      },
+      "DAgger Gradient vs Standard BC": {
+        "success": {
+          "difference": 0.03,
+          "ci95": [
+            -0.03,
+            0.1
+          ]
+        },
+        "object_only_success": {
+          "difference": 0.04,
+          "ci95": [
+            -0.04,
+            0.12
+          ]
+        },
+        "final_block_position_error": {
+          "difference": -4.641522582860794,
+          "ci95": [
+            -11.895209239823743,
+            1.9549533249477424
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": 0.07454120957051295,
+          "ci95": [
+            -0.0038826776624003275,
+            0.1741738828618359
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": -2.930235513398242,
+          "ci95": [
+            -7.193708100770795,
+            1.4981046837379575
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.056400000000000006,
+          "ci95": [
+            -0.087605,
+            -0.0262
+          ]
+        },
+        "inference_seconds": {
+          "difference": 3.351448157320265,
+          "ci95": [
+            3.345685168981232,
+            3.3581693763846125
+          ]
+        }
+      },
+      "DAgger Gradient vs DAgger Direct": {
+        "success": {
+          "difference": -0.05,
+          "ci95": [
+            -0.11,
+            0.01
+          ]
+        },
+        "object_only_success": {
+          "difference": -0.02,
+          "ci95": [
+            -0.09,
+            0.05
+          ]
+        },
+        "final_block_position_error": {
+          "difference": 0.9927120870305761,
+          "ci95": [
+            -2.8456181578505415,
+            4.217415960105205
+          ]
+        },
+        "final_block_orientation_error_rad": {
+          "difference": 0.0038022852578787443,
+          "ci95": [
+            -0.03870642330207793,
+            0.04935950185393404
+          ]
+        },
+        "final_pusher_position_error": {
+          "difference": 15.637433881943904,
+          "ci95": [
+            11.82846350062501,
+            19.50771320123295
+          ]
+        },
+        "contact_fraction": {
+          "difference": -0.06359999999999999,
+          "ci95": [
+            -0.08780000000000002,
+            -0.039799999999999995
+          ]
+        },
+        "inference_seconds": {
+          "difference": 2.85721398228663,
+          "ci95": [
+            2.8519704774692363,
+            2.86256072739829
+          ]
+        }
+      }
+    }
+  },
+  "collection": {
+    "interactions": 15000,
+    "queries": 3000,
+    "expert_simulator_actions": 30000,
+    "learner_seconds": 183.34258872328792,
+    "expert_seconds": 725.4472297371831,
+    "terminal_cache_seconds": 2.7494766840245575,
+    "collection_seconds": 916.1680225313175,
+    "episodes": 300
+  },
+  "gpu_hours": {
+    "optimization": 0.8626970973526801,
+    "collection": 0.05092849686757998,
+    "expert_labeling_with_shared_teacher_cache": 0.20151311937143973,
+    "separately_timed_teacher_cache": 0.0007637435233401548,
+    "evaluation": 0.29093433913111866,
+    "allocated_through_evaluation": 2.7466666666666666
+  },
+  "bootstrap_resamples": 5000,
+  "student_updates": 12000
+}

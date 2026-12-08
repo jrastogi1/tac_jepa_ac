@@ -1,0 +1,532 @@
+{
+  "student_updates": 27000,
+  "bootstrap_resamples": 5000,
+  "banks": {
+    "expert": {
+      "direct": {
+        "27k": {
+          "success": 0.68,
+          "object_only_success": 0.77,
+          "final_block_position_error": 23.24904522593243,
+          "final_block_orientation_error_rad": 0.19071556725254296,
+          "final_pusher_position_error": 15.787932074902209,
+          "contact_fraction": 0.35960000000000003,
+          "inference_seconds": 0.41125557814375496,
+          "n": 100,
+          "initially_unsolved_n": 64,
+          "initially_unsolved_success": 0.609375,
+          "initially_unsolved_object_success": 0.640625,
+          "first_contact_actions": 7.479166666666667,
+          "contact_reacquisition_rate": 0.5347593582887701,
+          "no_contact": 0.04,
+          "inference_latency_ms": 38.97960859362502
+        },
+        "17k": {
+          "success": 0.67,
+          "object_only_success": 0.75,
+          "final_block_position_error": 23.473982512832208,
+          "final_block_orientation_error_rad": 0.19828246108670272,
+          "final_pusher_position_error": 15.081870200400106,
+          "contact_fraction": 0.3421999999999999,
+          "inference_seconds": 0.4212430098175537,
+          "n": 100,
+          "initially_unsolved_n": 64,
+          "initially_unsolved_success": 0.578125,
+          "initially_unsolved_object_success": 0.609375,
+          "first_contact_actions": 6.824175824175824,
+          "contact_reacquisition_rate": 0.5888324873096447,
+          "no_contact": 0.09,
+          "inference_latency_ms": 39.681771689560264
+        },
+        "paired": {
+          "success": {
+            "difference": 0.01,
+            "ci95": [
+              -0.06,
+              0.07
+            ]
+          },
+          "object_only_success": {
+            "difference": 0.02,
+            "ci95": [
+              -0.030249999999999912,
+              0.08
+            ]
+          },
+          "final_block_position_error": {
+            "difference": -0.22493728689977874,
+            "ci95": [
+              -3.893632034348193,
+              3.2129006490043657
+            ]
+          },
+          "final_block_orientation_error_rad": {
+            "difference": -0.007566893834159707,
+            "ci95": [
+              -0.052421844817402335,
+              0.030104804247876236
+            ]
+          },
+          "final_pusher_position_error": {
+            "difference": 0.706061874502104,
+            "ci95": [
+              -1.029455675300569,
+              2.3968399371823113
+            ]
+          },
+          "contact_fraction": {
+            "difference": 0.017399999999999992,
+            "ci95": [
+              0.00019999999999999768,
+              0.03459999999999999
+            ]
+          },
+          "inference_seconds": {
+            "difference": -0.00998743167379871,
+            "ci95": [
+              -0.01866596251388546,
+              -0.005369968480808894
+            ]
+          }
+        }
+      },
+      "best_of_k": {
+        "27k": {
+          "success": 0.72,
+          "object_only_success": 0.78,
+          "final_block_position_error": 21.8480267867764,
+          "final_block_orientation_error_rad": 0.22098779955836714,
+          "final_pusher_position_error": 18.66091891406203,
+          "contact_fraction": 0.35359999999999997,
+          "inference_seconds": 1.0353638072533067,
+          "n": 100,
+          "initially_unsolved_n": 64,
+          "initially_unsolved_success": 0.640625,
+          "initially_unsolved_object_success": 0.65625,
+          "first_contact_actions": 8.01063829787234,
+          "contact_reacquisition_rate": 0.6328502415458938,
+          "no_contact": 0.06,
+          "inference_latency_ms": 101.32268826803192
+        },
+        "17k": {
+          "success": 0.62,
+          "object_only_success": 0.73,
+          "final_block_position_error": 27.761845809120608,
+          "final_block_orientation_error_rad": 0.2530467783073388,
+          "final_pusher_position_error": 19.110737914595223,
+          "contact_fraction": 0.3626,
+          "inference_seconds": 1.0345019119314385,
+          "n": 100,
+          "initially_unsolved_n": 64,
+          "initially_unsolved_success": 0.546875,
+          "initially_unsolved_object_success": 0.578125,
+          "first_contact_actions": 6.935483870967742,
+          "contact_reacquisition_rate": 0.62,
+          "no_contact": 0.07,
+          "inference_latency_ms": 100.98821872228291
+        },
+        "paired": {
+          "success": {
+            "difference": 0.1,
+            "ci95": [
+              0.01,
+              0.19
+            ]
+          },
+          "object_only_success": {
+            "difference": 0.05,
+            "ci95": [
+              -0.03,
+              0.13
+            ]
+          },
+          "final_block_position_error": {
+            "difference": -5.913819022344215,
+            "ci95": [
+              -11.514742838746505,
+              -0.8729863962410276
+            ]
+          },
+          "final_block_orientation_error_rad": {
+            "difference": -0.032058978748971664,
+            "ci95": [
+              -0.08087782906322294,
+              0.013147977194607745
+            ]
+          },
+          "final_pusher_position_error": {
+            "difference": -0.44981900053319684,
+            "ci95": [
+              -4.123776375070849,
+              2.7530442099351795
+            ]
+          },
+          "contact_fraction": {
+            "difference": -0.008999999999999996,
+            "ci95": [
+              -0.037204999999999995,
+              0.0174
+            ]
+          },
+          "inference_seconds": {
+            "difference": 0.0008618953218683601,
+            "ci95": [
+              -0.012181522658327594,
+              0.008120198853546748
+            ]
+          }
+        }
+      },
+      "grad": {
+        "27k": {
+          "success": 0.7,
+          "object_only_success": 0.75,
+          "final_block_position_error": 23.789133563314277,
+          "final_block_orientation_error_rad": 0.22828540443944761,
+          "final_pusher_position_error": 23.12203004661404,
+          "contact_fraction": 0.3068,
+          "inference_seconds": 2.734947575450642,
+          "n": 100,
+          "initially_unsolved_n": 64,
+          "initially_unsolved_success": 0.578125,
+          "initially_unsolved_object_success": 0.609375,
+          "first_contact_actions": 8.712765957446809,
+          "contact_reacquisition_rate": 0.6305418719211823,
+          "no_contact": 0.06,
+          "inference_latency_ms": 271.12148994847666
+        },
+        "17k": {
+          "success": 0.63,
+          "object_only_success": 0.74,
+          "final_block_position_error": 25.69675120318389,
+          "final_block_orientation_error_rad": 0.30426747014458555,
+          "final_pusher_position_error": 24.374858188431457,
+          "contact_fraction": 0.3386,
+          "inference_seconds": 2.729114029388875,
+          "n": 100,
+          "initially_unsolved_n": 64,
+          "initially_unsolved_success": 0.53125,
+          "initially_unsolved_object_success": 0.59375,
+          "first_contact_actions": 8.166666666666666,
+          "contact_reacquisition_rate": 0.6481481481481481,
+          "no_contact": 0.04,
+          "inference_latency_ms": 270.3376180421328
+        },
+        "paired": {
+          "success": {
+            "difference": 0.07,
+            "ci95": [
+              -0.03,
+              0.17
+            ]
+          },
+          "object_only_success": {
+            "difference": 0.01,
+            "ci95": [
+              -0.07,
+              0.09
+            ]
+          },
+          "final_block_position_error": {
+            "difference": -1.9076176398696123,
+            "ci95": [
+              -6.375880469190682,
+              2.365799838936152
+            ]
+          },
+          "final_block_orientation_error_rad": {
+            "difference": -0.07598206570513787,
+            "ci95": [
+              -0.16652663772052598,
+              0.001234783691421998
+            ]
+          },
+          "final_pusher_position_error": {
+            "difference": -1.2528281418174212,
+            "ci95": [
+              -4.196357826451679,
+              1.7493154431040538
+            ]
+          },
+          "contact_fraction": {
+            "difference": -0.03180000000000001,
+            "ci95": [
+              -0.05759999999999999,
+              -0.005599999999999998
+            ]
+          },
+          "inference_seconds": {
+            "difference": 0.005833546061767265,
+            "ci95": [
+              -0.021726406453730304,
+              0.02583294162512174
+            ]
+          }
+        }
+      }
+    },
+    "ood": {
+      "direct": {
+        "27k": {
+          "success": 0.17,
+          "object_only_success": 0.21,
+          "final_block_position_error": 31.114097878204188,
+          "final_block_orientation_error_rad": 0.3615062894562851,
+          "final_pusher_position_error": 14.882942556876008,
+          "contact_fraction": 0.1472,
+          "inference_seconds": 0.42203571867430584,
+          "n": 100,
+          "initially_unsolved_n": 100,
+          "initially_unsolved_success": 0.17,
+          "initially_unsolved_object_success": 0.21,
+          "first_contact_actions": 14.016129032258064,
+          "contact_reacquisition_rate": 0.4326923076923077,
+          "no_contact": 0.38,
+          "inference_latency_ms": 40.0155952651985
+        },
+        "17k": {
+          "success": 0.14,
+          "object_only_success": 0.18,
+          "final_block_position_error": 30.255891576214324,
+          "final_block_orientation_error_rad": 0.33418949245304175,
+          "final_pusher_position_error": 17.387166673099895,
+          "contact_fraction": 0.14140000000000003,
+          "inference_seconds": 0.4248146821127739,
+          "n": 100,
+          "initially_unsolved_n": 100,
+          "initially_unsolved_success": 0.14,
+          "initially_unsolved_object_success": 0.18,
+          "first_contact_actions": 15.035714285714286,
+          "contact_reacquisition_rate": 0.47572815533980584,
+          "no_contact": 0.44,
+          "inference_latency_ms": 40.28495702298824
+        },
+        "paired": {
+          "success": {
+            "difference": 0.03,
+            "ci95": [
+              -0.03,
+              0.09
+            ]
+          },
+          "object_only_success": {
+            "difference": 0.03,
+            "ci95": [
+              -0.02,
+              0.08
+            ]
+          },
+          "final_block_position_error": {
+            "difference": 0.8582063019898593,
+            "ci95": [
+              -1.1211926545679163,
+              3.0888716045632867
+            ]
+          },
+          "final_block_orientation_error_rad": {
+            "difference": 0.027316797003243316,
+            "ci95": [
+              -0.0029903784969168494,
+              0.06083301670894377
+            ]
+          },
+          "final_pusher_position_error": {
+            "difference": -2.5042241162238854,
+            "ci95": [
+              -5.222205170632167,
+              0.1513285632826543
+            ]
+          },
+          "contact_fraction": {
+            "difference": 0.005800000000000002,
+            "ci95": [
+              -0.0144,
+              0.027404999999999936
+            ]
+          },
+          "inference_seconds": {
+            "difference": -0.002778963438468054,
+            "ci95": [
+              -0.0033716109875531405,
+              -0.0021851957383623817
+            ]
+          }
+        }
+      },
+      "best_of_k": {
+        "27k": {
+          "success": 0.17,
+          "object_only_success": 0.18,
+          "final_block_position_error": 33.00260213715187,
+          "final_block_orientation_error_rad": 0.3715837185948779,
+          "final_pusher_position_error": 21.63668559482953,
+          "contact_fraction": 0.1124,
+          "inference_seconds": 1.0148350010660943,
+          "n": 100,
+          "initially_unsolved_n": 100,
+          "initially_unsolved_success": 0.17,
+          "initially_unsolved_object_success": 0.18,
+          "first_contact_actions": 15.796296296296296,
+          "contact_reacquisition_rate": 0.3108108108108108,
+          "no_contact": 0.46,
+          "inference_latency_ms": 99.30759578233119
+        },
+        "17k": {
+          "success": 0.13,
+          "object_only_success": 0.15,
+          "final_block_position_error": 32.5904856931641,
+          "final_block_orientation_error_rad": 0.30817534965788457,
+          "final_pusher_position_error": 21.43686450141687,
+          "contact_fraction": 0.10659999999999999,
+          "inference_seconds": 1.0293547971360386,
+          "n": 100,
+          "initially_unsolved_n": 100,
+          "initially_unsolved_success": 0.13,
+          "initially_unsolved_object_success": 0.15,
+          "first_contact_actions": 15.018181818181818,
+          "contact_reacquisition_rate": 0.45161290322580644,
+          "no_contact": 0.45,
+          "inference_latency_ms": 100.73574970057234
+        },
+        "paired": {
+          "success": {
+            "difference": 0.04,
+            "ci95": [
+              -0.04,
+              0.12
+            ]
+          },
+          "object_only_success": {
+            "difference": 0.03,
+            "ci95": [
+              -0.04024999999999992,
+              0.11
+            ]
+          },
+          "final_block_position_error": {
+            "difference": 0.41211644398777963,
+            "ci95": [
+              -4.219297095485308,
+              5.553759702316755
+            ]
+          },
+          "final_block_orientation_error_rad": {
+            "difference": 0.06340836893699331,
+            "ci95": [
+              0.014431610918781219,
+              0.1256272864289763
+            ]
+          },
+          "final_pusher_position_error": {
+            "difference": 0.19982109341266116,
+            "ci95": [
+              -3.7894751126131805,
+              4.187844516249342
+            ]
+          },
+          "contact_fraction": {
+            "difference": 0.0058000000000000005,
+            "ci95": [
+              -0.012800000000000002,
+              0.025
+            ]
+          },
+          "inference_seconds": {
+            "difference": -0.014519796069944278,
+            "ci95": [
+              -0.016095668094669238,
+              -0.012879678980039899
+            ]
+          }
+        }
+      },
+      "grad": {
+        "27k": {
+          "success": 0.1,
+          "object_only_success": 0.2,
+          "final_block_position_error": 37.70891791932514,
+          "final_block_orientation_error_rad": 0.3515027504637021,
+          "final_pusher_position_error": 29.603250679475742,
+          "contact_fraction": 0.098,
+          "inference_seconds": 2.705197909310227,
+          "n": 100,
+          "initially_unsolved_n": 100,
+          "initially_unsolved_success": 0.1,
+          "initially_unsolved_object_success": 0.2,
+          "first_contact_actions": 14.482142857142858,
+          "contact_reacquisition_rate": 0.3614457831325301,
+          "no_contact": 0.44,
+          "inference_latency_ms": 268.21958530682605
+        },
+        "17k": {
+          "success": 0.17,
+          "object_only_success": 0.2,
+          "final_block_position_error": 32.13181719200599,
+          "final_block_orientation_error_rad": 0.3079914328969147,
+          "final_pusher_position_error": 30.509051758615296,
+          "contact_fraction": 0.1104,
+          "inference_seconds": 2.691953423091909,
+          "n": 100,
+          "initially_unsolved_n": 100,
+          "initially_unsolved_success": 0.17,
+          "initially_unsolved_object_success": 0.2,
+          "first_contact_actions": 14.736842105263158,
+          "contact_reacquisition_rate": 0.4090909090909091,
+          "no_contact": 0.43,
+          "inference_latency_ms": 266.89870262658224
+        },
+        "paired": {
+          "success": {
+            "difference": -0.07,
+            "ci95": [
+              -0.15,
+              0.01
+            ]
+          },
+          "object_only_success": {
+            "difference": 0.0,
+            "ci95": [
+              -0.08,
+              0.08
+            ]
+          },
+          "final_block_position_error": {
+            "difference": 5.5771007273191495,
+            "ci95": [
+              -0.47916691154422836,
+              13.280378525974532
+            ]
+          },
+          "final_block_orientation_error_rad": {
+            "difference": 0.043511317566787354,
+            "ci95": [
+              -0.03716353217063337,
+              0.12517364928601696
+            ]
+          },
+          "final_pusher_position_error": {
+            "difference": -0.905801079139555,
+            "ci95": [
+              -5.285522107586842,
+              3.5572393993418023
+            ]
+          },
+          "contact_fraction": {
+            "difference": -0.012399999999999998,
+            "ci95": [
+              -0.033,
+              0.010400000000000003
+            ]
+          },
+          "inference_seconds": {
+            "difference": 0.013244486218318342,
+            "ci95": [
+              0.01060985061939573,
+              0.015949873836216284
+            ]
+          }
+        }
+      }
+    }
+  }
+}
