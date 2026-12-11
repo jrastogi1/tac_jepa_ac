@@ -11,7 +11,8 @@
       123,
       456
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig01b_ood_detail": {
     "group": "appendix",
@@ -25,7 +26,8 @@
       123,
       456
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig02_modality_adaptation_ablation": {
     "group": "main",
@@ -39,7 +41,8 @@
       123,
       456
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig02a_four_metrics": {
     "group": "appendix",
@@ -53,7 +56,8 @@
       123,
       456
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig02b_paired_training_differences": {
     "group": "appendix",
@@ -67,7 +71,8 @@
       123,
       456
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig03_dagger_ablation": {
     "group": "main",
@@ -81,7 +86,8 @@
       123,
       456
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig03b_dagger_four_metrics": {
     "group": "appendix",
@@ -95,7 +101,8 @@
       123,
       456
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig04_inference_ablation": {
     "group": "main",
@@ -109,7 +116,8 @@
       123,
       456
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig04b_inference_tradeoff": {
     "group": "appendix",
@@ -123,7 +131,8 @@
       123,
       456
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig05_failure_analysis": {
     "group": "main",
@@ -143,7 +152,8 @@
     "plotted_data": [
       "source_data/conditional_contact.csv",
       "source_data/main_seed_values.csv"
-    ]
+    ],
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig05d_contact_conditional": {
     "group": "appendix",
@@ -161,7 +171,8 @@
     "plotted_data": [
       "source_data/conditional_contact.csv",
       "source_data/main_seed_values.csv"
-    ]
+    ],
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig07_fastlewm_preliminary": {
     "group": "main",
@@ -174,7 +185,8 @@
     "seeds": [
       42
     ],
-    "plotted_data": "source_data/fastlewm_preliminary.json"
+    "plotted_data": "source_data/fastlewm_preliminary.json",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "app01_initially_unsolved": {
     "group": "appendix",
@@ -188,7 +200,8 @@
       123,
       456
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "app07_individual_seeds": {
     "group": "appendix",
@@ -200,7 +213,8 @@
     "seeds": [
       42
     ],
-    "plotted_data": "source_data/seed_results.csv"
+    "plotted_data": "source_data/seed_results.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig05c_contact_initialization": {
     "group": "appendix",
@@ -211,7 +225,8 @@
     "seeds": [
       42
     ],
-    "plotted_data": "source_data/contact_initialization.json"
+    "plotted_data": "source_data/contact_initialization.json",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "app02_interaction_efficiency": {
     "group": "appendix",
@@ -228,7 +243,8 @@
     "plotted_data": [
       "source_data/training.csv",
       "source_data/main_seed_values.csv"
-    ]
+    ],
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig06_representation_learning": {
     "group": "main",
@@ -248,7 +264,8 @@
     "validation": "Fixed offline validation, full vision dropout; no interpolation; show update only when all three seeds logged it",
     "offsets": "2k initialization for A,C; 2k integration + 3k adaptation for F,G",
     "markers": "dotted lines at 2k and 5k indicate alternate student starting points",
-    "plotted_data": "source_data/representation_metrics.csv"
+    "plotted_data": "source_data/representation_metrics.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig06b_training_diagnostics": {
     "group": "appendix",
@@ -268,7 +285,8 @@
     "validation": "Fixed offline validation, full vision dropout; no interpolation; show update only when all three seeds logged it",
     "offsets": "2k initialization for A,C; 2k integration + 3k adaptation for F,G",
     "markers": "dotted lines at 2k and 5k indicate alternate student starting points",
-    "plotted_data": "source_data/representation_metrics.csv"
+    "plotted_data": "source_data/representation_metrics.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig06c_flow_diagnostics": {
     "group": "appendix",
@@ -288,7 +306,8 @@
     "validation": "Fixed offline validation, full vision dropout; no interpolation; show update only when all three seeds logged it",
     "offsets": "2k initialization for A,C; 2k integration + 3k adaptation for F,G",
     "markers": "dotted lines at 2k and 5k indicate alternate student starting points",
-    "plotted_data": "source_data/representation_metrics.csv"
+    "plotted_data": "source_data/representation_metrics.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "app04_extended_training": {
     "group": "appendix",
@@ -304,7 +323,8 @@
       42
     ],
     "data": "source_data/extended_training.csv",
-    "plotted_data": "source_data/extended_training.csv"
+    "plotted_data": "source_data/extended_training.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "app03_compute_efficiency": {
     "group": "appendix",
@@ -320,7 +340,8 @@
     "plotted_data": [
       "source_data/training.csv",
       "source_data/main_seed_values.csv"
-    ]
+    ],
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "app06_flow_baselines": {
     "group": "appendix",
@@ -332,7 +353,8 @@
     "seeds": [
       42
     ],
-    "plotted_data": "source_data/flow_baselines.csv"
+    "plotted_data": "source_data/flow_baselines.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "app08_fastlewm_action_budget": {
     "group": "appendix",
@@ -343,7 +365,8 @@
     "seeds": [
       42
     ],
-    "plotted_data": "source_data/legacy_figure_data.csv"
+    "plotted_data": "source_data/legacy_figure_data.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "app08_fastlewm_teacher_modality": {
     "group": "appendix",
@@ -354,7 +377,8 @@
     "seeds": [
       42
     ],
-    "plotted_data": "source_data/legacy_figure_data.csv"
+    "plotted_data": "source_data/legacy_figure_data.csv",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "fig05b_qualitative_trajectories": {
     "group": "main",
@@ -368,7 +392,8 @@
       123
     ],
     "data": "source_data/qualitative_trajectories.json",
-    "plotted_data": "source_data/qualitative_trajectories.json"
+    "plotted_data": "source_data/qualitative_trajectories.json",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "app05_teacher_qualification": {
     "group": "appendix",
@@ -380,7 +405,8 @@
       42
     ],
     "limitation": "Original-native qualification uses a different RNG/batching protocol",
-    "plotted_data": "source_data/teacher_qualification.json"
+    "plotted_data": "source_data/teacher_qualification.json",
+    "visual_style": "Solid labeled bars with sample-SD error bars, or marker-free progression lines; numerical source data unchanged."
   },
   "_run": {
     "source_roots": [
@@ -403,6 +429,7 @@
     ],
     "ddof": 1,
     "source_data": "source_data/main_seed_values.csv",
-    "reference_comparison": "source_data/reference_checks.csv compares the unrounded recovered mean and sample SD with requested one-decimal reference values."
+    "reference_comparison": "source_data/reference_checks.csv compares the unrounded recovered mean and sample SD with requested one-decimal reference values.",
+    "visual_revision": "Minimalist solid bars and numerical labels; no seed markers on aggregate charts. Source data and original evaluation protocols preserved."
   }
 }

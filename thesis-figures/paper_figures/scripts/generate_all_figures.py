@@ -380,3 +380,9 @@ print('Generated',len(figs),'figures; missing components:',len(missing))
 import runpy
 runpy.run_path(str(P/'scripts/build_tables.py'),run_name='__main__')
 runpy.run_path(str(P/'scripts/verify_figures.py'),run_name='__main__')
+
+# Apply the publication-style rendering to the recovered snapshots.
+runpy.run_path(str(P/'scripts/simplify_figures.py'),run_name='__main__')
+
+with (P/'README.md').open('a') as readme:
+ readme.write("\n## Simplified figure rendering\n\nTo regenerate simplified figures from the packaged numerical snapshots without rerunning experiments:\n\n```bash\nMPLCONFIGDIR=/tmp/paper-mpl /cmlscratch/shane10j/data/tactile-pusht/.venv/bin/python thesis-figures/paper_figures/scripts/simplify_figures.py\n```\n\nThe full pipeline applies this rendering as its final step. Bars show measured means with sample standard deviation across seeds; training progressions remain curves.\n")

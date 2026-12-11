@@ -15,3 +15,13 @@ This pipeline reads the original run artifacts at absolute workspace paths and w
 - No optional representation probes or new inference performed.
 - app03: scopes differ and deterministic DAgger timing is incomplete; G optimization-only timing excluded.
 - Single-column layouts were not separately exported; the provided vector figures can be rescaled but some multi-panel figures require double-column placement.
+
+## Simplified figure rendering
+
+To regenerate the simplified figures from the packaged numerical snapshots without rerunning experiments, use:
+
+```bash
+MPLCONFIGDIR=/tmp/paper-mpl /cmlscratch/shane10j/data/tactile-pusht/.venv/bin/python thesis-figures/paper_figures/scripts/simplify_figures.py
+```
+
+The full generation pipeline also applies this rendering as its final step. Bars show measured means, with sample standard deviation for multiple seeds; training progressions remain curves.
