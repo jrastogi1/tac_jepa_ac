@@ -1,0 +1,59 @@
+{
+  "seed": 123,
+  "teacher": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/seed-123/preparation/checkpoints/teacher/multimodal/step-3000.pt",
+  "teacher_sha256": "f824755c04039f6fb8c75ed9391586e0139fe60b54c80601d48d99e93bd3c928",
+  "initial": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/seed-123/preparation/checkpoints/teacher/multimodal/step-3000.pt",
+  "initial_sha256": "f824755c04039f6fb8c75ed9391586e0139fe60b54c80601d48d99e93bd3c928",
+  "teacher_cache": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/seed-123/preparation/teacher_cache/multimodal",
+  "replay_sha256": "305a8a10b97a1beda7d11696ae2a86e43b5699d6dbb57b98f8487c2b13fbc004",
+  "updates": 12000,
+  "collection_steps": [
+    0,
+    1800,
+    3600,
+    5400,
+    7200,
+    9000
+  ],
+  "masks": [
+    [
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0
+    ]
+  ],
+  "episodes_per_round": 50,
+  "rollout_actions": 50,
+  "batch": 64,
+  "offline_fraction": 0.5,
+  "world_size": 2,
+  "amp": "BF16 when supported",
+  "learning_rates": [
+    0.0001,
+    1e-05
+  ],
+  "collection_workers": 2,
+  "preparation": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/seed-123/preparation",
+  "reused_preparation": true,
+  "allocation_gpus": 2,
+  "multimodal_student_adaptation_updates": 3000
+}

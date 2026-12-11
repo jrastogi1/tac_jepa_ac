@@ -1,0 +1,408 @@
+{
+  "fig01_main_performance": {
+    "group": "main",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "fig01b_ood_detail": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "fig02_modality_adaptation_ablation": {
+    "group": "main",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "fig02a_four_metrics": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "fig02b_paired_training_differences": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "fig03_dagger_ablation": {
+    "group": "main",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "fig03b_dagger_four_metrics": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "fig04_inference_ablation": {
+    "group": "main",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "fig04b_inference_tradeoff": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "fig05_failure_analysis": {
+    "group": "main",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "conditional_counts": "source_data/conditional_contact.csv",
+    "plotted_data": [
+      "source_data/conditional_contact.csv",
+      "source_data/main_seed_values.csv"
+    ]
+  },
+  "fig05d_contact_conditional": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "data": "source_data/conditional_contact.csv",
+    "plotted_data": [
+      "source_data/conditional_contact.csv",
+      "source_data/main_seed_values.csv"
+    ]
+  },
+  "fig07_fastlewm_preliminary": {
+    "group": "main",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/baseline-comparison/shared-evaluation/final",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/frozen-jepa-policy/comparison/rollup.json",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/frozen-jepa-policy/comparison/cem-reference.json"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42
+    ],
+    "plotted_data": "source_data/fastlewm_preliminary.json"
+  },
+  "app01_initially_unsolved": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "app07_individual_seeds": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed_results.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42
+    ],
+    "plotted_data": "source_data/seed_results.csv"
+  },
+  "fig05c_contact_initialization": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-heldout-diagnostics/statistics.json"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42
+    ],
+    "plotted_data": "source_data/contact_initialization.json"
+  },
+  "app02_interaction_efficiency": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/training.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/results.json"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "plotted_data": [
+      "source_data/training.csv",
+      "source_data/main_seed_values.csv"
+    ]
+  },
+  "fig06_representation_learning": {
+    "group": "main",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/lewam-curriculum-dagger-12k/metrics",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/lewam-curriculum-dagger-integration2k-15k/metrics"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "data": "source_data/representation_metrics.csv",
+    "validation": "Fixed offline validation, full vision dropout; no interpolation; show update only when all three seeds logged it",
+    "offsets": "2k initialization for A,C; 2k integration + 3k adaptation for F,G",
+    "markers": "dotted lines at 2k and 5k indicate alternate student starting points",
+    "plotted_data": "source_data/representation_metrics.csv"
+  },
+  "fig06b_training_diagnostics": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/lewam-curriculum-dagger-12k/metrics",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/lewam-curriculum-dagger-integration2k-15k/metrics"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "data": "source_data/representation_metrics.csv",
+    "validation": "Fixed offline validation, full vision dropout; no interpolation; show update only when all three seeds logged it",
+    "offsets": "2k initialization for A,C; 2k integration + 3k adaptation for F,G",
+    "markers": "dotted lines at 2k and 5k indicate alternate student starting points",
+    "plotted_data": "source_data/representation_metrics.csv"
+  },
+  "fig06c_flow_diagnostics": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/lewam-curriculum-dagger-12k/metrics",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/lewam-curriculum-dagger-integration2k-15k/metrics"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "data": "source_data/representation_metrics.csv",
+    "validation": "Fixed offline validation, full vision dropout; no interpolation; show update only when all three seeds logged it",
+    "offsets": "2k initialization for A,C; 2k integration + 3k adaptation for F,G",
+    "markers": "dotted lines at 2k and 5k indicate alternate student starting points",
+    "plotted_data": "source_data/representation_metrics.csv"
+  },
+  "app04_extended_training": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/thesis-figures/data/presentation_data.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-bc-17k/statistics.json",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-extended-training-dagger/evaluations/standard-bc-26k",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/lewam-curriculum-dagger-27k/statistics.json",
+      "/cmlscratch/shane10j/thesis-figures/data/contact_ood_results.json"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42
+    ],
+    "data": "source_data/extended_training.csv",
+    "plotted_data": "source_data/extended_training.csv"
+  },
+  "app03_compute_efficiency": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/training.csv",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV/seed-42/training-complete.json"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42
+    ],
+    "limitation": "Heterogeneous task scopes; G student optimization only excluded",
+    "plotted_data": [
+      "source_data/training.csv",
+      "source_data/main_seed_values.csv"
+    ]
+  },
+  "app06_flow_baselines": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/thesis-figures/data/figure_data.csv",
+      "/cmlscratch/shane10j/thesis-figures/data/presentation_data.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42
+    ],
+    "plotted_data": "source_data/flow_baselines.csv"
+  },
+  "app08_fastlewm_action_budget": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/thesis-figures/data/figure_data.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42
+    ],
+    "plotted_data": "source_data/legacy_figure_data.csv"
+  },
+  "app08_fastlewm_teacher_modality": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/thesis-figures/data/figure_data.csv"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42
+    ],
+    "plotted_data": "source_data/legacy_figure_data.csv"
+  },
+  "fig05b_qualitative_trajectories": {
+    "group": "main",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-expert-heldout/bank.json",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/truly-heldout-eval/bank.json"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      123
+    ],
+    "data": "source_data/qualitative_trajectories.json",
+    "plotted_data": "source_data/qualitative_trajectories.json"
+  },
+  "app05_teacher_qualification": {
+    "group": "appendix",
+    "sources": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-expert-heldout/results.json"
+    ],
+    "aggregation": "Mean and sample SD across training seeds, ddof=1, unless caption states otherwise",
+    "seeds": [
+      42
+    ],
+    "limitation": "Original-native qualification uses a different RNG/batching protocol",
+    "plotted_data": "source_data/teacher_qualification.json"
+  },
+  "_run": {
+    "source_roots": [
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH",
+      "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/abrupt-int2k-adapt3k-student12k-2gpu-txyxFV"
+    ],
+    "no_training": true,
+    "new_evaluations": false,
+    "missing": [
+      "app05 shows only the matched teacher/student subset; original-native and instrumented qualification differ in RNG/batching and are not combined as identical protocols.",
+      "Additional Fast-LeWM rank, variance and replanning-frequency appendix plots remain in thesis-figures/supplementary and are not regenerated in this package.",
+      "No optional representation probes or new inference performed.",
+      "app03: scopes differ and deterministic DAgger timing is incomplete; G optimization-only timing excluded.",
+      "Single-column layouts were not separately exported; the provided vector figures can be rescaled but some multi-panel figures require double-column placement."
+    ],
+    "main_seeds": [
+      42,
+      123,
+      456
+    ],
+    "ddof": 1,
+    "source_data": "source_data/main_seed_values.csv",
+    "reference_comparison": "source_data/reference_checks.csv compares the unrounded recovered mean and sample SD with requested one-decimal reference values."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "episode_aggregate_checks": 126,
+  "figure_exports_checked": 78,
+  "training_seeds": [
+    42,
+    123,
+    456
+  ],
+  "standard_deviation": "sample ddof=1",
+  "reference_rounding_issues": 0,
+  "problems": []
+}

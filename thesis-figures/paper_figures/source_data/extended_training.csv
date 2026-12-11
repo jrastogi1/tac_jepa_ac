@@ -1,0 +1,15 @@
+bank,method,downstream_k,success,source
+regular,DAgger deterministic policy,12.0,48.0,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-12000
+regular,DAgger deterministic policy,17.0,56.0,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-17000
+regular,DAgger deterministic policy,26.0,51.0,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-26000
+regular,LeWAM DAgger Best-of-K,17.0,61.0,lewam-curriculum-dagger-12k/statistics.json
+regular,LeWAM DAgger Best-of-K,22.0,62.0,lewam-curriculum-dagger-27k/statistics.json
+regular,LeWAM DAgger Best-of-K,32.0,72.0,lewam-curriculum-dagger-27k/statistics.json
+regular,Standard BC,12.0,40.0,pusht-bc-17k/statistics.json
+regular,Standard BC,17.0,48.0,pusht-bc-17k/statistics.json
+regular,Standard BC,26.0,38.0,/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-extended-training-dagger/evaluations/standard-bc-26k
+ood,LeWAM DAgger Best-of-K,17.0,11.0,lewam-curriculum-dagger-12k/statistics.json
+ood,LeWAM DAgger Best-of-K,22.0,13.0,lewam-curriculum-dagger-27k/statistics.json
+ood,LeWAM DAgger Best-of-K,32.0,17.0,lewam-curriculum-dagger-27k/statistics.json
+ood,DAgger deterministic policy,26.0,6.0,thesis-contact-ood-2026-12-07/evaluations/original/deterministic-dagger-26k
+ood,Standard BC,17.0,3.0,/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH/report/seed_results.csv

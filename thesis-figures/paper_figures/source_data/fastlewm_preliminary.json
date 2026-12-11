@@ -1,0 +1,43 @@
+{
+  "labels": [
+    [
+      "Blind scratch",
+      "Fixed mask",
+      "Abrupt mask",
+      "Progressive mask"
+    ],
+    [
+      "Random + BC",
+      "Scratch + BC",
+      "Standard BC",
+      "Abrupt + BC",
+      "Progressive + BC",
+      "Extended progressive + BC",
+      "Progressive CEM",
+      "Extended CEM"
+    ]
+  ],
+  "percent": [
+    [
+      2.0,
+      16.0,
+      20.0,
+      20.0
+    ],
+    [
+      12.0,
+      14.000000000000002,
+      28.000000000000004,
+      28.000000000000004,
+      41.0,
+      43.0,
+      20.0,
+      24.0
+    ]
+  ],
+  "sources": [
+    "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/baseline-comparison/shared-evaluation/final",
+    "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/frozen-jepa-policy/comparison/rollup.json",
+    "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/frozen-jepa-policy/comparison/cem-reference.json"
+  ]
+}

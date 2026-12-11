@@ -1,0 +1,1552 @@
+{
+  "original/standard-bc-e10": {
+    "final_block_position_error": {
+      "mean": 40.12590716992675,
+      "median": 33.74107095399147
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.2714304978077002,
+      "median": 0.23764182607610596
+    },
+    "final_pusher_position_error": {
+      "mean": 36.52619452088632,
+      "median": 34.54466067163501
+    },
+    "contact_fraction": {
+      "mean": 0.14639999999999997,
+      "median": 0.0
+    },
+    "time_to_first_contact": {
+      "mean": 13.893617021276595,
+      "median": 10.0
+    },
+    "contact_losses": {
+      "mean": 0.75,
+      "median": 0.0
+    },
+    "contacts_recovered": {
+      "mean": 0.33,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 19.0,
+      "median": 20.0
+    },
+    "first_object_success_action": {
+      "mean": 28.4,
+      "median": 31.0
+    },
+    "inference_seconds": {
+      "mean": 0.010389796054223552,
+      "median": 0.01036419253796339
+    },
+    "wall_seconds": {
+      "mean": 0.036287795756943526,
+      "median": 0.03396001044893637
+    },
+    "success": 0.04,
+    "object_only_success": 0.1,
+    "planning_latency_seconds": 0.0019117748555727303,
+    "no_contact": 0.53,
+    "failures": {
+      "no-contact": 49,
+      "block-farther-away": 19,
+      "incomplete-manipulation": 22,
+      "success": 4,
+      "position-without-orientation": 5,
+      "lost-object-success": 1
+    },
+    "flags": {
+      "no_contact": 53,
+      "farther": 20,
+      "official_success_lost": 4,
+      "object_success_lost": 2
+    },
+    "episode_wall_sum_seconds": 3.6287795756943524
+  },
+  "original/fastlewm-curriculum-12k-cem": {
+    "final_block_position_error": {
+      "mean": 41.19815453152282,
+      "median": 37.41435537667706
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.32529342520815796,
+      "median": 0.3122652680297632
+    },
+    "final_pusher_position_error": {
+      "mean": 81.55916552469677,
+      "median": 57.292831339670585
+    },
+    "contact_fraction": {
+      "mean": 0.07440000000000001,
+      "median": 0.01
+    },
+    "time_to_first_contact": {
+      "mean": 16.82,
+      "median": 10.5
+    },
+    "contact_losses": {
+      "mean": 0.88,
+      "median": 0.0
+    },
+    "contacts_recovered": {
+      "mean": 0.4,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 29.75,
+      "median": 25.0
+    },
+    "first_object_success_action": {
+      "mean": 21.5,
+      "median": 25.0
+    },
+    "inference_seconds": {
+      "mean": 0.3592433811665978,
+      "median": 0.35457543755182996
+    },
+    "wall_seconds": {
+      "mean": 0.3926425551075954,
+      "median": 0.387297329492867
+    },
+    "success": 0.04,
+    "object_only_success": 0.06,
+    "planning_latency_seconds": 0.17729223264323082,
+    "no_contact": 0.5,
+    "failures": {
+      "incomplete-manipulation": 15,
+      "block-farther-away": 27,
+      "no-contact": 48,
+      "success": 4,
+      "position-without-orientation": 5,
+      "lost-object-success": 1
+    },
+    "flags": {
+      "farther": 28,
+      "no_contact": 50,
+      "official_success_lost": 2,
+      "object_success_lost": 2
+    },
+    "episode_wall_sum_seconds": 39.26425551075954
+  },
+  "original/fastlewm-curriculum-12k-bc-e10": {
+    "final_block_position_error": {
+      "mean": 41.59879104670189,
+      "median": 33.80008225085969
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.2985339851789482,
+      "median": 0.26117176116558816
+    },
+    "final_pusher_position_error": {
+      "mean": 37.889370248495844,
+      "median": 36.88531952925572
+    },
+    "contact_fraction": {
+      "mean": 0.1784,
+      "median": 0.06
+    },
+    "time_to_first_contact": {
+      "mean": 9.622641509433961,
+      "median": 8.0
+    },
+    "contact_losses": {
+      "mean": 0.93,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.54,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 23.2,
+      "median": 22.0
+    },
+    "first_object_success_action": {
+      "mean": 17.416666666666668,
+      "median": 11.5
+    },
+    "inference_seconds": {
+      "mean": 0.012400051968870684,
+      "median": 0.012394871504511684
+    },
+    "wall_seconds": {
+      "mean": 0.048901035396847876,
+      "median": 0.04619612905662507
+    },
+    "success": 0.05,
+    "object_only_success": 0.12,
+    "planning_latency_seconds": 0.0022906782364007085,
+    "no_contact": 0.47,
+    "failures": {
+      "incomplete-manipulation": 19,
+      "block-farther-away": 22,
+      "no-contact": 45,
+      "success": 5,
+      "lost-object-success": 5,
+      "position-without-orientation": 4
+    },
+    "flags": {
+      "farther": 27,
+      "no_contact": 47,
+      "official_success_lost": 4,
+      "object_success_lost": 5
+    },
+    "episode_wall_sum_seconds": 4.890103539684787
+  },
+  "original/fastlewm-curriculum-21k-bc-e10": {
+    "final_block_position_error": {
+      "mean": 43.767977021027484,
+      "median": 33.502363294316126
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.304256011958586,
+      "median": 0.26056389903523386
+    },
+    "final_pusher_position_error": {
+      "mean": 40.152111026481435,
+      "median": 39.288758335049494
+    },
+    "contact_fraction": {
+      "mean": 0.15899999999999997,
+      "median": 0.0
+    },
+    "time_to_first_contact": {
+      "mean": 10.804347826086957,
+      "median": 9.5
+    },
+    "contact_losses": {
+      "mean": 0.75,
+      "median": 0.0
+    },
+    "contacts_recovered": {
+      "mean": 0.37,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 32.6,
+      "median": 28.0
+    },
+    "first_object_success_action": {
+      "mean": 27.666666666666668,
+      "median": 23.0
+    },
+    "inference_seconds": {
+      "mean": 0.01240156937390566,
+      "median": 0.01238927716622129
+    },
+    "wall_seconds": {
+      "mean": 0.04825458787032403,
+      "median": 0.04497323196846992
+    },
+    "success": 0.05,
+    "object_only_success": 0.09,
+    "planning_latency_seconds": 0.0022910109909716992,
+    "no_contact": 0.54,
+    "failures": {
+      "no-contact": 51,
+      "position-without-orientation": 7,
+      "success": 5,
+      "block-farther-away": 23,
+      "incomplete-manipulation": 14
+    },
+    "flags": {
+      "no_contact": 54,
+      "official_success_lost": 4,
+      "farther": 23,
+      "object_success_lost": 1
+    },
+    "episode_wall_sum_seconds": 4.825458787032403
+  },
+  "original/lewam-direct-e5": {
+    "final_block_position_error": {
+      "mean": 42.229021736542016,
+      "median": 34.469221451081815
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.3697868596452924,
+      "median": 0.333149187256564
+    },
+    "final_pusher_position_error": {
+      "mean": 26.47086128296896,
+      "median": 22.288222031156764
+    },
+    "contact_fraction": {
+      "mean": 0.14940000000000003,
+      "median": 0.1
+    },
+    "time_to_first_contact": {
+      "mean": 17.316666666666666,
+      "median": 20.0
+    },
+    "contact_losses": {
+      "mean": 1.05,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.51,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 32.333333333333336,
+      "median": 32.0
+    },
+    "first_object_success_action": {
+      "mean": 25.5,
+      "median": 25.0
+    },
+    "inference_seconds": {
+      "mean": 0.42192948066513053,
+      "median": 0.42022856313269585
+    },
+    "wall_seconds": {
+      "mean": 0.44904240905772896,
+      "median": 0.4387230800348334
+    },
+    "success": 0.09,
+    "object_only_success": 0.12,
+    "planning_latency_seconds": 0.04000784220756032,
+    "no_contact": 0.4,
+    "failures": {
+      "incomplete-manipulation": 19,
+      "position-without-orientation": 7,
+      "lost-object-success": 3,
+      "block-farther-away": 28,
+      "no-contact": 34,
+      "success": 9
+    },
+    "flags": {
+      "no_contact": 40,
+      "object_success_lost": 5,
+      "farther": 31,
+      "official_success_lost": 8
+    },
+    "episode_wall_sum_seconds": 44.904240905772895
+  },
+  "original/lewam-best_of_k-e5": {
+    "final_block_position_error": {
+      "mean": 39.208526403937775,
+      "median": 33.3567206212973
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.32302411597391517,
+      "median": 0.2770544704095639
+    },
+    "final_pusher_position_error": {
+      "mean": 27.390909269805544,
+      "median": 20.895606438153266
+    },
+    "contact_fraction": {
+      "mean": 0.1076,
+      "median": 0.06
+    },
+    "time_to_first_contact": {
+      "mean": 17.072727272727274,
+      "median": 18.0
+    },
+    "contact_losses": {
+      "mean": 0.9,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.39,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 31.181818181818183,
+      "median": 29.0
+    },
+    "first_object_success_action": {
+      "mean": 26.928571428571427,
+      "median": 23.5
+    },
+    "inference_seconds": {
+      "mean": 1.2261809297825677,
+      "median": 1.2111454324331135
+    },
+    "wall_seconds": {
+      "mean": 1.2699782759440132,
+      "median": 1.2371824389556423
+    },
+    "success": 0.11,
+    "object_only_success": 0.14,
+    "planning_latency_seconds": 0.11975181901676114,
+    "no_contact": 0.45,
+    "failures": {
+      "incomplete-manipulation": 20,
+      "block-farther-away": 20,
+      "lost-object-success": 3,
+      "position-without-orientation": 6,
+      "no-contact": 40,
+      "success": 11
+    },
+    "flags": {
+      "farther": 21,
+      "object_success_lost": 4,
+      "no_contact": 45,
+      "official_success_lost": 4
+    },
+    "episode_wall_sum_seconds": 126.99782759440131
+  },
+  "original/lewam-grad-e5": {
+    "final_block_position_error": {
+      "mean": 40.23049914057158,
+      "median": 35.12520794858911
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.3093164813445954,
+      "median": 0.29716011812188464
+    },
+    "final_pusher_position_error": {
+      "mean": 35.45895687199681,
+      "median": 29.812429198051916
+    },
+    "contact_fraction": {
+      "mean": 0.10020000000000001,
+      "median": 0.04
+    },
+    "time_to_first_contact": {
+      "mean": 17.636363636363637,
+      "median": 18.0
+    },
+    "contact_losses": {
+      "mean": 0.82,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.32,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 30.4,
+      "median": 30.0
+    },
+    "first_object_success_action": {
+      "mean": 27.22222222222222,
+      "median": 24.0
+    },
+    "inference_seconds": {
+      "mean": 3.2892122363834644,
+      "median": 3.2646134895039722
+    },
+    "wall_seconds": {
+      "mean": 3.3172109256591646,
+      "median": 3.2982466539833695
+    },
+    "success": 0.05,
+    "object_only_success": 0.09,
+    "planning_latency_seconds": 0.32604543678183107,
+    "no_contact": 0.45,
+    "failures": {
+      "incomplete-manipulation": 21,
+      "block-farther-away": 27,
+      "position-without-orientation": 7,
+      "no-contact": 39,
+      "success": 5,
+      "lost-object-success": 1
+    },
+    "flags": {
+      "farther": 28,
+      "no_contact": 45,
+      "official_success_lost": 3,
+      "object_success_lost": 2
+    },
+    "episode_wall_sum_seconds": 331.7210925659165
+  },
+  "visual/fastlewm-teacher": {
+    "final_block_position_error": {
+      "mean": 76.13307735114046,
+      "median": 49.44694751108745
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.5583776763321757,
+      "median": 0.3032557774964396
+    },
+    "final_pusher_position_error": {
+      "mean": 96.98392473573573,
+      "median": 33.49480825609674
+    },
+    "contact_fraction": {
+      "mean": 0.3014,
+      "median": 0.24
+    },
+    "time_to_first_contact": {
+      "mean": 9.042105263157895,
+      "median": 6.0
+    },
+    "contact_losses": {
+      "mean": 2.32,
+      "median": 2.0
+    },
+    "contacts_recovered": {
+      "mean": 1.65,
+      "median": 1.0
+    },
+    "first_success_action": {
+      "mean": 25.7,
+      "median": 23.0
+    },
+    "first_object_success_action": {
+      "mean": 15.612903225806452,
+      "median": 14.0
+    },
+    "inference_seconds": {
+      "mean": 0.38839973380905574,
+      "median": 0.38264190952759236
+    },
+    "wall_seconds": {
+      "mean": 0.43600774903432465,
+      "median": 0.4292497900314629
+    },
+    "success": 0.2,
+    "object_only_success": 0.31,
+    "planning_latency_seconds": 0.1844757276494056,
+    "no_contact": 0.05,
+    "failures": {
+      "block-farther-away": 54,
+      "lost-object-success": 10,
+      "success": 20,
+      "no-contact": 5,
+      "incomplete-manipulation": 11
+    },
+    "flags": {
+      "farther": 61,
+      "object_success_lost": 11,
+      "no_contact": 5,
+      "official_success_lost": 3
+    },
+    "episode_wall_sum_seconds": 43.600774903432466
+  },
+  "visual/lewam-teacher": {
+    "final_block_position_error": {
+      "mean": 26.929182678190504,
+      "median": 22.598926395680174
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.26529308061291973,
+      "median": 0.19294261932373047
+    },
+    "final_pusher_position_error": {
+      "mean": 17.761003375869112,
+      "median": 15.980279576644843
+    },
+    "contact_fraction": {
+      "mean": 0.18080000000000004,
+      "median": 0.2
+    },
+    "time_to_first_contact": {
+      "mean": 9.84,
+      "median": 9.0
+    },
+    "contact_losses": {
+      "mean": 1.13,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.38,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 23.678571428571427,
+      "median": 24.0
+    },
+    "first_object_success_action": {
+      "mean": 15.058823529411764,
+      "median": 15.0
+    },
+    "inference_seconds": {
+      "mean": 1.245869416197529,
+      "median": 1.2353200010256842
+    },
+    "wall_seconds": {
+      "mean": 1.305460990751162,
+      "median": 1.2662814250215888
+    },
+    "success": 0.28,
+    "object_only_success": 0.34,
+    "planning_latency_seconds": 0.11507329951052088,
+    "no_contact": 0.25,
+    "failures": {
+      "block-farther-away": 17,
+      "position-without-orientation": 8,
+      "success": 28,
+      "incomplete-manipulation": 23,
+      "no-contact": 22,
+      "lost-object-success": 2
+    },
+    "flags": {
+      "farther": 18,
+      "no_contact": 25,
+      "official_success_lost": 7,
+      "object_success_lost": 4
+    },
+    "episode_wall_sum_seconds": 130.54609907511622
+  },
+  "extended/standard-bc-e10": {
+    "final_block_position_error": {
+      "mean": 40.02758984565706,
+      "median": 31.640723185962052
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.2899344041629725,
+      "median": 0.26801465604073804
+    },
+    "final_pusher_position_error": {
+      "mean": 36.99896091146221,
+      "median": 32.57840297087445
+    },
+    "contact_fraction": {
+      "mean": 0.0975,
+      "median": 0.045
+    },
+    "time_to_first_contact": {
+      "mean": 24.948275862068964,
+      "median": 12.0
+    },
+    "contact_losses": {
+      "mean": 1.19,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.62,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 42.666666666666664,
+      "median": 20.5
+    },
+    "first_object_success_action": {
+      "mean": 43.42857142857143,
+      "median": 40.5
+    },
+    "inference_seconds": {
+      "mean": 0.027024254354182632,
+      "median": 0.02577099431073293
+    },
+    "wall_seconds": {
+      "mean": 0.089767187704565,
+      "median": 0.08712371595902368
+    },
+    "success": 0.06,
+    "object_only_success": 0.14,
+    "planning_latency_seconds": 0.002506243203300983,
+    "no_contact": 0.42,
+    "failures": {
+      "no-contact": 38,
+      "block-farther-away": 21,
+      "incomplete-manipulation": 27,
+      "success": 6,
+      "position-without-orientation": 7,
+      "lost-object-success": 1
+    },
+    "flags": {
+      "no_contact": 42,
+      "farther": 22,
+      "official_success_lost": 3,
+      "object_success_lost": 2
+    },
+    "episode_wall_sum_seconds": 8.9767187704565,
+    "prefix_verification": {
+      "different recorded prefix": 100
+    },
+    "max_recorded_prefix_delta": 0.011779315906668586,
+    "first_success_after_50": {
+      "first_success_action": 2,
+      "first_object_success_action": 4
+    }
+  },
+  "extended/fastlewm-curriculum-12k-cem": {
+    "final_block_position_error": {
+      "mean": 43.872690469030886,
+      "median": 37.73324516763827
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.3734770311714697,
+      "median": 0.30980831823283583
+    },
+    "final_pusher_position_error": {
+      "mean": 79.26758037869382,
+      "median": 56.17146524508369
+    },
+    "contact_fraction": {
+      "mean": 0.0675,
+      "median": 0.035
+    },
+    "time_to_first_contact": {
+      "mean": 29.3125,
+      "median": 22.0
+    },
+    "contact_losses": {
+      "mean": 1.57,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.96,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 46.666666666666664,
+      "median": 35.0
+    },
+    "first_object_success_action": {
+      "mean": 45.27272727272727,
+      "median": 36.0
+    },
+    "inference_seconds": {
+      "mean": 0.7513422272971365,
+      "median": 0.7329164206748828
+    },
+    "wall_seconds": {
+      "mean": 0.8124787834065501,
+      "median": 0.7935829665511847
+    },
+    "success": 0.06,
+    "object_only_success": 0.11,
+    "planning_latency_seconds": 0.18315236941416516,
+    "no_contact": 0.36,
+    "failures": {
+      "incomplete-manipulation": 21,
+      "block-farther-away": 33,
+      "no-contact": 34,
+      "success": 6,
+      "position-without-orientation": 4,
+      "lost-object-success": 2
+    },
+    "flags": {
+      "farther": 36,
+      "no_contact": 36,
+      "official_success_lost": 6,
+      "object_success_lost": 3
+    },
+    "episode_wall_sum_seconds": 81.247878340655,
+    "prefix_verification": {
+      "different recorded prefix": 26,
+      "exact recorded error trace": 74
+    },
+    "max_recorded_prefix_delta": 6.866989212994667e-05,
+    "first_success_after_50": {
+      "first_success_action": 2,
+      "first_object_success_action": 5
+    }
+  },
+  "extended/fastlewm-curriculum-12k-bc-e10": {
+    "final_block_position_error": {
+      "mean": 43.004936480413726,
+      "median": 34.059788707832396
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.30465181205790764,
+      "median": 0.24888756394448142
+    },
+    "final_pusher_position_error": {
+      "mean": 40.059682791433005,
+      "median": 39.58445785331706
+    },
+    "contact_fraction": {
+      "mean": 0.1088,
+      "median": 0.045
+    },
+    "time_to_first_contact": {
+      "mean": 9.622641509433961,
+      "median": 8.0
+    },
+    "contact_losses": {
+      "mean": 1.45,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.93,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 38.285714285714285,
+      "median": 23.0
+    },
+    "first_object_success_action": {
+      "mean": 22.857142857142858,
+      "median": 17.0
+    },
+    "inference_seconds": {
+      "mean": 0.026999137526145203,
+      "median": 0.02563562907744199
+    },
+    "wall_seconds": {
+      "mean": 0.09065648493706249,
+      "median": 0.08822669798973948
+    },
+    "success": 0.07,
+    "object_only_success": 0.14,
+    "planning_latency_seconds": 0.002504295523278415,
+    "no_contact": 0.47,
+    "failures": {
+      "incomplete-manipulation": 18,
+      "block-farther-away": 21,
+      "no-contact": 45,
+      "success": 7,
+      "lost-object-success": 5,
+      "position-without-orientation": 4
+    },
+    "flags": {
+      "farther": 26,
+      "no_contact": 47,
+      "official_success_lost": 4,
+      "object_success_lost": 5
+    },
+    "episode_wall_sum_seconds": 9.065648493706249,
+    "prefix_verification": {
+      "different recorded prefix": 100
+    },
+    "max_recorded_prefix_delta": 0.003968067213648396,
+    "first_success_after_50": {
+      "first_success_action": 2,
+      "first_object_success_action": 2
+    }
+  },
+  "extended/fastlewm-curriculum-21k-bc-e10": {
+    "final_block_position_error": {
+      "mean": 44.91806063731279,
+      "median": 35.108620177054526
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.3125844214206897,
+      "median": 0.26697662472724915
+    },
+    "final_pusher_position_error": {
+      "mean": 43.32871226821469,
+      "median": 40.33373100972754
+    },
+    "contact_fraction": {
+      "mean": 0.0981,
+      "median": 0.0
+    },
+    "time_to_first_contact": {
+      "mean": 10.804347826086957,
+      "median": 9.5
+    },
+    "contact_losses": {
+      "mean": 1.1,
+      "median": 0.0
+    },
+    "contacts_recovered": {
+      "mean": 0.65,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 32.6,
+      "median": 28.0
+    },
+    "first_object_success_action": {
+      "mean": 30.1,
+      "median": 24.0
+    },
+    "inference_seconds": {
+      "mean": 0.026880673464620485,
+      "median": 0.02558223030064255
+    },
+    "wall_seconds": {
+      "mean": 0.08967123345704749,
+      "median": 0.08649637701455504
+    },
+    "success": 0.05,
+    "object_only_success": 0.1,
+    "planning_latency_seconds": 0.002493285464937799,
+    "no_contact": 0.54,
+    "failures": {
+      "no-contact": 51,
+      "position-without-orientation": 6,
+      "success": 5,
+      "block-farther-away": 23,
+      "incomplete-manipulation": 14,
+      "lost-object-success": 1
+    },
+    "flags": {
+      "no_contact": 54,
+      "official_success_lost": 5,
+      "farther": 24,
+      "object_success_lost": 2
+    },
+    "episode_wall_sum_seconds": 8.96712334570475,
+    "prefix_verification": {
+      "different recorded prefix": 100
+    },
+    "max_recorded_prefix_delta": 0.8754601259010677,
+    "first_success_after_50": {
+      "first_success_action": 0,
+      "first_object_success_action": 1
+    }
+  },
+  "extended/lewam-direct-e5": {
+    "final_block_position_error": {
+      "mean": 41.90312712162855,
+      "median": 33.79759320882798
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.3777254028950469,
+      "median": 0.3409124285197785
+    },
+    "final_pusher_position_error": {
+      "mean": 26.805299016077377,
+      "median": 24.971756992197115
+    },
+    "contact_fraction": {
+      "mean": 0.0875,
+      "median": 0.06
+    },
+    "time_to_first_contact": {
+      "mean": 20.25,
+      "median": 20.0
+    },
+    "contact_losses": {
+      "mean": 1.48,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.84,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 32.333333333333336,
+      "median": 32.0
+    },
+    "first_object_success_action": {
+      "mean": 32.92857142857143,
+      "median": 26.5
+    },
+    "inference_seconds": {
+      "mean": 1.0057656449649948,
+      "median": 0.9988064804929309
+    },
+    "wall_seconds": {
+      "mean": 1.0753201280452778,
+      "median": 1.0408761424478143
+    },
+    "success": 0.09,
+    "object_only_success": 0.14,
+    "planning_latency_seconds": 0.04742214423028054,
+    "no_contact": 0.36,
+    "failures": {
+      "incomplete-manipulation": 22,
+      "position-without-orientation": 6,
+      "lost-object-success": 3,
+      "block-farther-away": 28,
+      "no-contact": 32,
+      "success": 9
+    },
+    "flags": {
+      "no_contact": 36,
+      "object_success_lost": 5,
+      "farther": 31,
+      "official_success_lost": 9
+    },
+    "episode_wall_sum_seconds": 107.53201280452777,
+    "prefix_verification": {
+      "exact recorded actions and states": 100
+    },
+    "max_recorded_prefix_delta": 0.0,
+    "first_success_after_50": {
+      "first_success_action": 0,
+      "first_object_success_action": 2
+    }
+  },
+  "extended/lewam-best_of_k-e5": {
+    "final_block_position_error": {
+      "mean": 39.46814942478866,
+      "median": 33.73573771912835
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.32932812465777395,
+      "median": 0.28299802497072024
+    },
+    "final_pusher_position_error": {
+      "mean": 25.357247638547957,
+      "median": 23.037974262770526
+    },
+    "contact_fraction": {
+      "mean": 0.0668,
+      "median": 0.05
+    },
+    "time_to_first_contact": {
+      "mean": 21.683333333333334,
+      "median": 19.0
+    },
+    "contact_losses": {
+      "mean": 1.33,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.75,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 34.083333333333336,
+      "median": 31.5
+    },
+    "first_object_success_action": {
+      "mean": 33.1875,
+      "median": 25.0
+    },
+    "inference_seconds": {
+      "mean": 1.7865267487044911,
+      "median": 1.775302660826128
+    },
+    "wall_seconds": {
+      "mean": 1.8546862674853763,
+      "median": 1.8181158404331654
+    },
+    "success": 0.12,
+    "object_only_success": 0.16,
+    "planning_latency_seconds": 0.08644717850908637,
+    "no_contact": 0.4,
+    "failures": {
+      "incomplete-manipulation": 20,
+      "block-farther-away": 23,
+      "lost-object-success": 3,
+      "position-without-orientation": 7,
+      "no-contact": 35,
+      "success": 12
+    },
+    "flags": {
+      "farther": 24,
+      "object_success_lost": 4,
+      "no_contact": 40,
+      "official_success_lost": 8
+    },
+    "episode_wall_sum_seconds": 185.46862674853764,
+    "prefix_verification": {
+      "different recorded prefix": 100
+    },
+    "max_recorded_prefix_delta": 1.7288475036621094,
+    "first_success_after_50": {
+      "first_success_action": 1,
+      "first_object_success_action": 2
+    }
+  },
+  "extended/lewam-grad-e5": {
+    "final_block_position_error": {
+      "mean": 40.656904361630296,
+      "median": 34.24798503484311
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.3099894053624272,
+      "median": 0.29360252071192566
+    },
+    "final_pusher_position_error": {
+      "mean": 32.59260104288399,
+      "median": 28.57713092372275
+    },
+    "contact_fraction": {
+      "mean": 0.06130000000000001,
+      "median": 0.02
+    },
+    "time_to_first_contact": {
+      "mean": 18.928571428571427,
+      "median": 18.5
+    },
+    "contact_losses": {
+      "mean": 1.05,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.5,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 42.857142857142854,
+      "median": 30.0
+    },
+    "first_object_success_action": {
+      "mean": 33.3,
+      "median": 24.0
+    },
+    "inference_seconds": {
+      "mean": 3.965528502522502,
+      "median": 3.954676332534291
+    },
+    "wall_seconds": {
+      "mean": 4.036256511082175,
+      "median": 3.997986949980259
+    },
+    "success": 0.07,
+    "object_only_success": 0.1,
+    "planning_latency_seconds": 0.19525816450151615,
+    "no_contact": 0.44,
+    "failures": {
+      "incomplete-manipulation": 16,
+      "block-farther-away": 29,
+      "position-without-orientation": 8,
+      "no-contact": 39,
+      "success": 7,
+      "lost-object-success": 1
+    },
+    "flags": {
+      "farther": 30,
+      "no_contact": 44,
+      "official_success_lost": 6,
+      "object_success_lost": 2
+    },
+    "episode_wall_sum_seconds": 403.6256511082174,
+    "prefix_verification": {
+      "different recorded prefix": 100
+    },
+    "max_recorded_prefix_delta": 7.808317184448242,
+    "first_success_after_50": {
+      "first_success_action": 2,
+      "first_object_success_action": 1
+    }
+  },
+  "contact/standard-bc-e10": {
+    "final_block_position_error": {
+      "mean": 57.27463856725785,
+      "median": 38.99692512378568
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.4694974609164044,
+      "median": 0.3474833070779582
+    },
+    "final_pusher_position_error": {
+      "mean": 35.17440187323108,
+      "median": 34.71413148998726
+    },
+    "contact_fraction": {
+      "mean": 0.29280000000000006,
+      "median": 0.24
+    },
+    "time_to_first_contact": {
+      "mean": 3.71875,
+      "median": 1.0
+    },
+    "contact_losses": {
+      "mean": 1.77,
+      "median": 2.0
+    },
+    "contacts_recovered": {
+      "mean": 0.96,
+      "median": 1.0
+    },
+    "first_success_action": {
+      "mean": 35.666666666666664,
+      "median": 36.0
+    },
+    "first_object_success_action": {
+      "mean": 18.470588235294116,
+      "median": 22.0
+    },
+    "inference_seconds": {
+      "mean": 0.014132718822220341,
+      "median": 0.012847297010011971
+    },
+    "wall_seconds": {
+      "mean": 0.05651410710881464,
+      "median": 0.05448336701374501
+    },
+    "success": 0.06,
+    "object_only_success": 0.17,
+    "planning_latency_seconds": 0.002626612760359421,
+    "no_contact": 0.04,
+    "failures": {
+      "incomplete-manipulation": 34,
+      "block-farther-away": 46,
+      "position-without-orientation": 3,
+      "success": 6,
+      "no-contact": 4,
+      "lost-object-success": 7
+    },
+    "flags": {
+      "farther": 51,
+      "official_success_lost": 5,
+      "no_contact": 4,
+      "object_success_lost": 8
+    },
+    "episode_wall_sum_seconds": 5.651410710881464
+  },
+  "contact/fastlewm-curriculum-12k-cem": {
+    "final_block_position_error": {
+      "mean": 48.943503726831494,
+      "median": 37.599333256688865
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.42011314107894226,
+      "median": 0.3696200358863114
+    },
+    "final_pusher_position_error": {
+      "mean": 122.85372133356738,
+      "median": 134.24685616573151
+    },
+    "contact_fraction": {
+      "mean": 0.1898,
+      "median": 0.16
+    },
+    "time_to_first_contact": {
+      "mean": 5.76595744680851,
+      "median": 1.0
+    },
+    "contact_losses": {
+      "mean": 2.36,
+      "median": 2.0
+    },
+    "contacts_recovered": {
+      "mean": 1.51,
+      "median": 1.0
+    },
+    "first_success_action": {
+      "mean": 25.6,
+      "median": 25.0
+    },
+    "first_object_success_action": {
+      "mean": 12.4375,
+      "median": 8.5
+    },
+    "inference_seconds": {
+      "mean": 0.3828122867026832,
+      "median": 0.36746243527159095
+    },
+    "wall_seconds": {
+      "mean": 0.4216099250968546,
+      "median": 0.4063483405043371
+    },
+    "success": 0.05,
+    "object_only_success": 0.16,
+    "planning_latency_seconds": 0.1843173804465914,
+    "no_contact": 0.06,
+    "failures": {
+      "block-farther-away": 48,
+      "incomplete-manipulation": 25,
+      "position-without-orientation": 8,
+      "lost-object-success": 8,
+      "no-contact": 6,
+      "success": 5
+    },
+    "flags": {
+      "farther": 53,
+      "object_success_lost": 8,
+      "no_contact": 6,
+      "official_success_lost": 4
+    },
+    "episode_wall_sum_seconds": 42.16099250968546
+  },
+  "contact/fastlewm-curriculum-12k-bc-e10": {
+    "final_block_position_error": {
+      "mean": 57.88690756502268,
+      "median": 50.2114326594109
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.4634236973705343,
+      "median": 0.3639443645330838
+    },
+    "final_pusher_position_error": {
+      "mean": 40.932423191010706,
+      "median": 39.41813144531372
+    },
+    "contact_fraction": {
+      "mean": 0.3326,
+      "median": 0.32
+    },
+    "time_to_first_contact": {
+      "mean": 2.760869565217391,
+      "median": 1.0
+    },
+    "contact_losses": {
+      "mean": 1.94,
+      "median": 2.0
+    },
+    "contacts_recovered": {
+      "mean": 1.19,
+      "median": 1.0
+    },
+    "first_success_action": {
+      "mean": 29.0,
+      "median": 33.0
+    },
+    "first_object_success_action": {
+      "mean": 8.923076923076923,
+      "median": 7.0
+    },
+    "inference_seconds": {
+      "mean": 0.014081061210017651,
+      "median": 0.012845760502386838
+    },
+    "wall_seconds": {
+      "mean": 0.057264160874765366,
+      "median": 0.0564999160123989
+    },
+    "success": 0.05,
+    "object_only_success": 0.13,
+    "planning_latency_seconds": 0.002615511803422123,
+    "no_contact": 0.08,
+    "failures": {
+      "no-contact": 8,
+      "block-farther-away": 51,
+      "incomplete-manipulation": 29,
+      "success": 5,
+      "lost-object-success": 4,
+      "position-without-orientation": 3
+    },
+    "flags": {
+      "no_contact": 8,
+      "farther": 56,
+      "official_success_lost": 3,
+      "object_success_lost": 5
+    },
+    "episode_wall_sum_seconds": 5.726416087476537
+  },
+  "contact/fastlewm-curriculum-21k-bc-e10": {
+    "final_block_position_error": {
+      "mean": 52.21473752403826,
+      "median": 41.95539012149839
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.45486988235396836,
+      "median": 0.3327401514523718
+    },
+    "final_pusher_position_error": {
+      "mean": 42.81953061219974,
+      "median": 39.91398709708917
+    },
+    "contact_fraction": {
+      "mean": 0.29719999999999996,
+      "median": 0.28
+    },
+    "time_to_first_contact": {
+      "mean": 2.893617021276596,
+      "median": 1.0
+    },
+    "contact_losses": {
+      "mean": 1.71,
+      "median": 2.0
+    },
+    "contacts_recovered": {
+      "mean": 0.96,
+      "median": 1.0
+    },
+    "first_success_action": {
+      "mean": 22.2,
+      "median": 20.0
+    },
+    "first_object_success_action": {
+      "mean": 14.117647058823529,
+      "median": 7.0
+    },
+    "inference_seconds": {
+      "mean": 0.014142632154980675,
+      "median": 0.012852120853494853
+    },
+    "wall_seconds": {
+      "mean": 0.05636281489976682,
+      "median": 0.0552375340485014
+    },
+    "success": 0.05,
+    "object_only_success": 0.17,
+    "planning_latency_seconds": 0.0026268333063926546,
+    "no_contact": 0.06,
+    "failures": {
+      "no-contact": 6,
+      "position-without-orientation": 6,
+      "incomplete-manipulation": 31,
+      "block-farther-away": 49,
+      "lost-object-success": 3,
+      "success": 5
+    },
+    "flags": {
+      "no_contact": 6,
+      "farther": 51,
+      "object_success_lost": 4,
+      "official_success_lost": 4
+    },
+    "episode_wall_sum_seconds": 5.636281489976682
+  },
+  "contact/lewam-direct-e5": {
+    "final_block_position_error": {
+      "mean": 45.31679036769129,
+      "median": 30.05785016744579
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.4197799004330217,
+      "median": 0.29160735115273284
+    },
+    "final_pusher_position_error": {
+      "mean": 23.923259486777365,
+      "median": 19.877970351566724
+    },
+    "contact_fraction": {
+      "mean": 0.26460000000000006,
+      "median": 0.22
+    },
+    "time_to_first_contact": {
+      "mean": 3.1595744680851063,
+      "median": 1.0
+    },
+    "contact_losses": {
+      "mean": 1.87,
+      "median": 2.0
+    },
+    "contacts_recovered": {
+      "mean": 0.99,
+      "median": 1.0
+    },
+    "first_success_action": {
+      "mean": 30.473684210526315,
+      "median": 31.0
+    },
+    "first_object_success_action": {
+      "mean": 16.791666666666668,
+      "median": 15.0
+    },
+    "inference_seconds": {
+      "mean": 0.5008886103227269,
+      "median": 0.49984388786833733
+    },
+    "wall_seconds": {
+      "mean": 0.5668574744882062,
+      "median": 0.5345605639740825
+    },
+    "success": 0.19,
+    "object_only_success": 0.24,
+    "planning_latency_seconds": 0.04749774357373826,
+    "no_contact": 0.06,
+    "failures": {
+      "incomplete-manipulation": 33,
+      "position-without-orientation": 11,
+      "block-farther-away": 29,
+      "success": 19,
+      "no-contact": 5,
+      "lost-object-success": 3
+    },
+    "flags": {
+      "no_contact": 6,
+      "farther": 33,
+      "official_success_lost": 17,
+      "object_success_lost": 5
+    },
+    "episode_wall_sum_seconds": 56.68574744882062
+  },
+  "contact/lewam-best_of_k-e5": {
+    "final_block_position_error": {
+      "mean": 50.35219632881224,
+      "median": 31.210112696424744
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.44612790783037193,
+      "median": 0.29516085440787276
+    },
+    "final_pusher_position_error": {
+      "mean": 27.280494818049746,
+      "median": 23.300421170611827
+    },
+    "contact_fraction": {
+      "mean": 0.2308,
+      "median": 0.2
+    },
+    "time_to_first_contact": {
+      "mean": 4.074468085106383,
+      "median": 1.0
+    },
+    "contact_losses": {
+      "mean": 1.69,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.8,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 27.823529411764707,
+      "median": 25.0
+    },
+    "first_object_success_action": {
+      "mean": 14.65,
+      "median": 12.0
+    },
+    "inference_seconds": {
+      "mean": 1.1758842807565815,
+      "median": 1.1704246166045777
+    },
+    "wall_seconds": {
+      "mean": 1.2413991617131979,
+      "median": 1.2059252565377392
+    },
+    "success": 0.17,
+    "object_only_success": 0.2,
+    "planning_latency_seconds": 0.11498629308957607,
+    "no_contact": 0.06,
+    "failures": {
+      "incomplete-manipulation": 37,
+      "position-without-orientation": 6,
+      "block-farther-away": 33,
+      "success": 17,
+      "no-contact": 5,
+      "lost-object-success": 2
+    },
+    "flags": {
+      "farther": 34,
+      "official_success_lost": 13,
+      "no_contact": 6,
+      "object_success_lost": 2
+    },
+    "episode_wall_sum_seconds": 124.13991617131978
+  },
+  "contact/lewam-grad-e5": {
+    "final_block_position_error": {
+      "mean": 47.66343908666635,
+      "median": 32.33812554868332
+    },
+    "final_block_orientation_error_rad": {
+      "mean": 0.5133710991723934,
+      "median": 0.28567683162703883
+    },
+    "final_pusher_position_error": {
+      "mean": 39.64035753473489,
+      "median": 33.981098015310934
+    },
+    "contact_fraction": {
+      "mean": 0.22179999999999997,
+      "median": 0.18
+    },
+    "time_to_first_contact": {
+      "mean": 4.1477272727272725,
+      "median": 1.0
+    },
+    "contact_losses": {
+      "mean": 1.53,
+      "median": 1.0
+    },
+    "contacts_recovered": {
+      "mean": 0.7,
+      "median": 0.0
+    },
+    "first_success_action": {
+      "mean": 23.235294117647058,
+      "median": 25.0
+    },
+    "first_object_success_action": {
+      "mean": 13.473684210526315,
+      "median": 16.0
+    },
+    "inference_seconds": {
+      "mean": 2.6143667334888594,
+      "median": 2.602057345036883
+    },
+    "wall_seconds": {
+      "mean": 2.6821308200794736,
+      "median": 2.639349949953612
+    },
+    "success": 0.17,
+    "object_only_success": 0.19,
+    "planning_latency_seconds": 0.258641113954829,
+    "no_contact": 0.12,
+    "failures": {
+      "incomplete-manipulation": 34,
+      "block-farther-away": 31,
+      "no-contact": 12,
+      "success": 17,
+      "position-without-orientation": 5,
+      "lost-object-success": 1
+    },
+    "flags": {
+      "farther": 32,
+      "no_contact": 12,
+      "official_success_lost": 16,
+      "object_success_lost": 2
+    },
+    "episode_wall_sum_seconds": 268.2130820079474
+  }
+}

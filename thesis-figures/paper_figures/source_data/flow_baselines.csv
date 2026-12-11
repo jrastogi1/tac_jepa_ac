@@ -1,0 +1,15 @@
+method,updates,success,source
+Standard BC,12000,40.0,pusht-bc-17k/statistics.json
+BC-Flow,12000,9.0,pusht-flow-imitation-baselines/statistics.json
+DAgger-Flow,12000,26.0,pusht-flow-imitation-baselines/statistics.json
+Standard BC,17000,48.0,pusht-bc-17k/statistics.json
+BC-Flow,17000,17.0,pusht-flow-imitation-baselines/statistics.json
+DAgger-Flow,17000,39.0,pusht-flow-imitation-baselines/statistics.json
+LeWAM Best-of-K,17000,52.0,pusht-bc-17k/statistics.json
+Standard BC,26000,38.0,pusht-extended-training-dagger/evaluations/standard-bc-26k
+BC-Flow,26000,14.000000000000002,pusht-extended-training-dagger/evaluations/bc-flow-26k/direct-e5
+DAgger-Flow,26000,45.0,pusht-extended-training-dagger/evaluations/dagger-flow-26k/direct-e5
+LeWAM Best-of-K,26000,49.0,pusht-extended-training-dagger/evaluations/lewam-21k/best_of_k-e5
+Deterministic DAgger,12000,48.0,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-12000
+Deterministic DAgger,17000,56.0,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-17000
+Deterministic DAgger,26000,51.0,pusht-extended-training-dagger/evaluations/deterministic-dagger/step-26000

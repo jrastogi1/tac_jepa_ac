@@ -1,0 +1,101 @@
+{
+  "reference": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/final-multiseed-2026-12-09-N49EJH",
+  "provenance": {
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "masks": [
+      [
+        0,
+        0
+      ],
+      [
+        0.25,
+        0.1
+      ],
+      [
+        0.5,
+        0.25
+      ],
+      [
+        0.75,
+        0.5
+      ],
+      [
+        0.9,
+        0.75
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "bank_sha256": {
+      "pusht-expert-heldout": {
+        "bank.json": "e346ec4a7a936651e8a96670bf745024e1d2dcc78f6e22e2c4122e2423a2e781",
+        "trajectories.h5": "9eb0dba3b376d60df85f3f10becd71af88d95cae9e9566f25cb2010a1da58f67"
+      },
+      "truly-heldout-eval": {
+        "bank.json": "279f4f66cf061fb2e4febcf6df43ff844c4917913fe1f2fdc432209b5393515b",
+        "heldout_100.h5": "4acd34c1ca11d8a4a2e7446915686e117784814dd0973a6a6b3ce9b5fa5cf8a8"
+      }
+    },
+    "evaluation_budget": 50,
+    "replay_manifest_sha256": "305a8a10b97a1beda7d11696ae2a86e43b5699d6dbb57b98f8487c2b13fbc004",
+    "seed_42_teacher_sha256": "1a12a54a35c1d13ec0723a2edb58dd9ac35824cac2259a3da9e6dd7f37ca572b",
+    "seed_42_integration_sha256": "037342131156282b6f0b0c8c19e5e7a695a208d71491a541ebbbc1fabb142850",
+    "historical_models": {
+      "A": {
+        "path": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/lewam-curriculum-dagger-integration2k-15k/checkpoints/step-15000.pt",
+        "sha256": "126449e6ecd24ac7381e0799c61bfb987d49e42054baf05a538dad964a6491b3"
+      },
+      "B": {
+        "path": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-extended-training-dagger/checkpoints/deterministic-dagger/step-17000.pt",
+        "sha256": "d807c4f66773b7284ba8439a70b0fb2f7e1fe8409f6a7132c7c5d1c7c42ca522"
+      },
+      "D": {
+        "path": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-bc-17k/step-17000.pt",
+        "sha256": "51d4615b201214e7b54f82671f3e5629c33bbfb825bb8dc37018c61a45a877c4"
+      },
+      "E": {
+        "path": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/pusht-lewam-curriculum/checkpoints/student/curriculum/step-12000.pt",
+        "sha256": "c455a196a4da1c31d800d58b573906222c6488ec6f01d7b03158a35fa42299a2"
+      },
+      "F": {
+        "path": "/cmlscratch/shane10j/WorldModels/JEPA-Tactile/runs/tactile-pusht/lewam-curriculum-dagger-12k/checkpoints/step-12000.pt",
+        "sha256": "a225e15554957aefb1c94ac94afa7f9653f6b911c13630c3192a5a7d7c311edc"
+      }
+    },
+    "student_steps": {
+      "A": 15000,
+      "C": 15000,
+      "E": 12000,
+      "F": 12000
+    },
+    "dagger_training_episodes": {
+      "A": 300,
+      "B": 400,
+      "C": 300,
+      "F": 300
+    },
+    "dagger_training_actions": {
+      "A": 15000,
+      "B": 20000,
+      "C": 15000,
+      "F": 15000
+    },
+    "dagger_training_queries": {
+      "A": 3000,
+      "B": 4000,
+      "C": 3000,
+      "F": 3000
+    },
+    "additional_validation": {
+      "episodes": 20,
+      "actions": 1000,
+      "queries": 200
+    }
+  }
+}

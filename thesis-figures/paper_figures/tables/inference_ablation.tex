@@ -1,0 +1,21 @@
+\begin{tabular}{llrrrr}
+\toprule
+Method & Inference & Reg. official & Reg. object & OOD official & OOD object \\
+\midrule
+Offline LeWAM & direct & 44.7 $\pm$ 7.0 & 61.3 $\pm$ 2.1 & 10.3 $\pm$ 2.3 & 12.7 $\pm$ 1.2 \\
+Offline LeWAM & best\_of\_k & 52.0 $\pm$ 2.0 & 66.0 $\pm$ 1.0 & 11.0 $\pm$ 1.0 & 14.7 $\pm$ 0.6 \\
+Offline LeWAM & grad & 50.0 $\pm$ 7.0 & 65.0 $\pm$ 5.3 & 7.7 $\pm$ 2.5 & 12.0 $\pm$ 2.6 \\
+Prog. + Adapt. & direct & 68.0 $\pm$ 6.0 & 76.7 $\pm$ 3.2 & 11.0 $\pm$ 1.7 & 14.3 $\pm$ 3.8 \\
+Prog. + Adapt. & best\_of\_k & 66.7 $\pm$ 5.1 & 75.3 $\pm$ 3.8 & 10.3 $\pm$ 2.1 & 13.0 $\pm$ 2.6 \\
+Prog. + Adapt. & grad & 60.7 $\pm$ 3.2 & 72.0 $\pm$ 3.0 & 9.7 $\pm$ 2.3 & 15.7 $\pm$ 1.5 \\
+Abrupt + Adapt. & direct & 69.3 $\pm$ 3.8 & 77.0 $\pm$ 2.6 & 11.3 $\pm$ 2.1 & 13.7 $\pm$ 3.2 \\
+Abrupt + Adapt. & best\_of\_k & 68.3 $\pm$ 5.5 & 77.0 $\pm$ 3.0 & 17.3 $\pm$ 2.5 & 18.7 $\pm$ 3.1 \\
+Abrupt + Adapt. & grad & 65.3 $\pm$ 2.1 & 74.3 $\pm$ 1.5 & \textbf{17.7 $\pm$ 1.5} & \textbf{20.0 $\pm$ 2.0} \\
+Prog. $-$ Adapt. & direct & 69.0 $\pm$ 2.6 & 77.7 $\pm$ 2.1 & 12.0 $\pm$ 3.6 & 15.0 $\pm$ 3.6 \\
+Prog. $-$ Adapt. & best\_of\_k & 72.7 $\pm$ 2.1 & 80.3 $\pm$ 3.2 & 12.3 $\pm$ 4.9 & 15.0 $\pm$ 5.6 \\
+Prog. $-$ Adapt. & grad & 62.0 $\pm$ 2.0 & 74.3 $\pm$ 0.6 & 11.7 $\pm$ 3.1 & 14.7 $\pm$ 4.0 \\
+Abrupt $-$ Adapt. & direct & 71.0 $\pm$ 3.0 & 77.7 $\pm$ 2.9 & 13.7 $\pm$ 2.9 & 18.0 $\pm$ 1.0 \\
+Abrupt $-$ Adapt. & best\_of\_k & \textbf{75.7 $\pm$ 0.6} & \textbf{80.7 $\pm$ 0.6} & 15.7 $\pm$ 2.1 & 18.0 $\pm$ 0.0 \\
+Abrupt $-$ Adapt. & grad & 68.0 $\pm$ 3.0 & 75.7 $\pm$ 3.2 & 13.0 $\pm$ 3.5 & 16.7 $\pm$ 3.2 \\
+\bottomrule
+\end{tabular}
