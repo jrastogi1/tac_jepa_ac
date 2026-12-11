@@ -1,5 +1,6 @@
 """Architecture-matched blind action flow imitation and student-driven DAgger."""
 import argparse
+import os
 from pathlib import Path
 from types import SimpleNamespace
 import time
@@ -28,8 +29,8 @@ EXECUTE = 5
 BUDGET = 50
 ROUNDS = (8000, 11000, 14000, 17000)
 TRAIN_STEPS = (5000, 12000, 17000)
-RUNTIME = Path("/cmlscratch/shane10j/data/tactile-pusht-lewam")
-SOURCE = Path("/fs/nexus-scratch/shane10j/tactile-pusht/pusht_expert_train.h5")
+RUNTIME = Path(os.environ.get("JEPA_LEWAM_RUNTIME", "/cmlscratch/shane10j/data/tactile-pusht-lewam"))
+SOURCE = Path(os.environ.get("JEPA_EXPERT_DATA", "/fs/nexus-scratch/shane10j/tactile-pusht/pusht_expert_train.h5"))
 
 
 def cpu_load(path):
@@ -244,8 +245,8 @@ def verify(root, model, data, out):
 class Expert:
     """Use the qualified visual teacher as a goal-conditioned labeling oracle."""
 
-    def __init__(self, root, offline):
-        self.path = root / "pusht-lewam-curriculum/checkpoints/teacher/multimodal/step-3000.pt"
+    def __init__(self, root, offline, checkpoint=None):
+        self.path = checkpoint or root / "pusht-lewam-curriculum/checkpoints/teacher/multimodal/step-3000.pt"
         self.model = model_for(SimpleNamespace(runtime=RUNTIME, root=root), self.path).eval().requires_grad_(False)
         self.offline = offline
         self.data = h5py.File(SOURCE, "r")
@@ -273,15 +274,17 @@ class Expert:
                 "expert": "existing qualified visual LeWAM best-of-K, two five-action replans in relabeling branch"}
 
     @torch.no_grad()
-    def collect_episode(self, learner, row, seed):
+    def collect_episode(self, learner, row, seed, *, curriculum=None, environment_seed=42):
         action_norm = {"mean": learner.cfg["action_mean"], "scale": learner.cfg["action_std"]}
         history = SensoryHistory(8, 32, action_norm, "cuda")
         env = TactilePushT(reset_camera=False)
         branch = TactilePushT(reset_camera=False)
         expert_time, rollout_time = 0., 0.
-        rows, commands = [], []
+        rows, commands, decision_frames = [], [], []
+        collection_rng = torch.Generator(device="cuda").manual_seed(seed + 1) if curriculum is not None else None
+        contacts, successes = [], []
         try:
-            restore(env, row["state"], row["goal_state"], 42, initial_velocity=False)
+            restore(env, row["state"], row["goal_state"], environment_seed, initial_velocity=False)
             obs = sensing(env)
             history.append(obs["tactile"], obs["proprio"], None)
             fixed_goal = self.offline.replay.banks["visual"][row["episode"]][row["step"] + 24]
@@ -293,7 +296,15 @@ class Expert:
             for t in range(0, BUDGET, EXECUTE):
                 begin = time.perf_counter()
                 current = history.model_inputs()
-                current_policy = learner.fuse(current)[0]
+                rgb = None
+                if curriculum is not None:
+                    rgb = self.data["pixels"][row["initial_row"]] if t == 0 else native_camera(env)
+                policy_visual = None
+                if curriculum is not None:
+                    spatial, dropout = curriculum
+                    if dropout < 1 and torch.rand((), device="cuda", generator=collection_rng).item() >= dropout:
+                        policy_visual = learner.visual(torch.as_tensor(rgb[None], device="cuda"), spatial, collection_rng)
+                current_policy = learner.fuse(current, policy_visual)[0]
                 pad = torch.tensor([[t == 0, False]], device="cuda")
                 steps = goal.new_tensor([max(1., (24 - t) / 5)])
                 horizon = (steps / learner.cfg["H_max"]).clamp(max=1)
@@ -304,12 +315,13 @@ class Expert:
 
                 begin = time.perf_counter()
                 before = env._get_obs()
-                restore(branch, row["state"], row["goal_state"], 42, initial_velocity=False)
+                restore(branch, row["state"], row["goal_state"], environment_seed, initial_velocity=False)
                 for action in commands:
                     branch.step(action)
                 np.testing.assert_array_equal(branch._get_obs(), before)
                 np.testing.assert_array_equal(branch.ring.values, env.ring.values)
-                rgb = self.data["pixels"][row["initial_row"]] if t == 0 else native_camera(branch)
+                if rgb is None:
+                    rgb = self.data["pixels"][row["initial_row"]] if t == 0 else native_camera(branch)
                 visual = self.model.visual(torch.as_tensor(rgb[None], device="cuda"))
                 current_teacher = self.model.fuse(current, visual)[0]
                 teacher_context = torch.stack((current_teacher if prior_teacher is None else prior_teacher,
@@ -340,28 +352,50 @@ class Expert:
                 row_data = {"sensors": fixed_normalize(sensors, learner), "actions": target.cpu().numpy(),
                             "valid_actions": np.ones(10, bool), "history_pad": pad.cpu().numpy()[0],
                             "goal": fixed_goal, "horizon": np.float32(horizon.item())}
+                if curriculum is not None:
+                    decision_frames.append((current, current_teacher[0].cpu(), visual[0].cpu(), rgb.copy()))
                 rows.append(row_data)
                 prior_sensor, prior_policy, prior_teacher = current, current_policy, current_teacher
                 expert_time += time.perf_counter() - begin
 
                 begin = time.perf_counter()
                 for action in actions:
-                    obs, *_ = env.step(action)
+                    obs, _, success, *_ = env.step(action)
+                    if curriculum is not None:
+                        contacts.append(bool(obs["tactile"][:, 2].any()))
+                        successes.append(bool(success))
                     history.append(obs["tactile"], obs["proprio"], action)
                     commands.append(action)
                 rollout_time += time.perf_counter() - begin
+            if curriculum is not None:
+                begin = time.perf_counter()
+                current = history.model_inputs()
+                rgb = native_camera(env)
+                visual = self.model.visual(torch.as_tensor(rgb[None], device="cuda"))
+                latent = self.model.fuse(current, visual)[0][0].cpu()
+                decision_frames.append((current, latent, visual[0].cpu(), rgb.copy()))
+                cache_seconds = time.perf_counter() - begin
         finally:
             env.close()
             branch.close()
         def stack(items):
             return torch.from_numpy(np.stack(items))
-        return {
+        result = {
             "samples": {**{k: stack([r[k] for r in rows]) for k in rows[0] if k != "sensors"},
                         "sensors": {k: stack([r["sensors"][k] for r in rows]) for k in rows[0]["sensors"]}},
             "window": row, "seed": seed, "learner_actions": stack(commands),
             "interactions": len(commands), "queries": len(rows), "expert_simulator_actions": 10 * len(rows),
             "expert_seconds": expert_time, "learner_seconds": rollout_time,
         }
+        if curriculum is not None:
+            result.update(
+                decision_sensors={k: torch.cat([x[0][k].cpu() for x in decision_frames]) for k in decision_frames[0][0]},
+                teacher=torch.stack([x[1] for x in decision_frames]),
+                visual=torch.stack([x[2] for x in decision_frames]),
+                rgb=stack([x[3] for x in decision_frames]),
+                contacts=contacts, successes=successes, terminal_cache_seconds=cache_seconds,
+            )
+        return result
 
     def collect(self, model, out, number):
         folder = out / "dagger_data" / f"round-{number}"

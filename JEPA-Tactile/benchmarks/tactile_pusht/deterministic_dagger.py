@@ -2,6 +2,7 @@
 
 import argparse
 from collections import deque
+import os
 from pathlib import Path
 from types import SimpleNamespace
 import time
@@ -9,7 +10,7 @@ import time
 import h5py
 import numpy as np
 import torch
-from torch.utils.data import DataLoader, DistributedSampler
+from torch.utils.data import DataLoader, DistributedSampler, default_collate
 
 from benchmarks.tactile_lewam.rollout import native_camera, planner_for
 from benchmarks.tactile_lewam.train import model_for as lewam_model_for
@@ -23,9 +24,9 @@ from .source import save_json
 from .teacher_cache import digest
 from .train import load_model, save_checkpoint
 
-FAST_RUNTIME = Path("/cmlscratch/shane10j/data/tactile-pusht")
-LEWAM_RUNTIME = Path("/cmlscratch/shane10j/data/tactile-pusht-lewam")
-SOURCE = Path("/fs/nexus-scratch/shane10j/tactile-pusht/pusht_expert_train.h5")
+FAST_RUNTIME = Path(os.environ.get("JEPA_PUSHT_RUNTIME", "/cmlscratch/shane10j/data/tactile-pusht"))
+LEWAM_RUNTIME = Path(os.environ.get("JEPA_LEWAM_RUNTIME", "/cmlscratch/shane10j/data/tactile-pusht-lewam"))
+SOURCE = Path(os.environ.get("JEPA_EXPERT_DATA", "/fs/nexus-scratch/shane10j/tactile-pusht/pusht_expert_train.h5"))
 
 ROUNDS = (8000, 11000, 14000, 17000, 20000, 23000, 26000)
 SAVE_STEPS = {5000, 8000, 11000, 12000, 14000, 17000, 20000, 23000, 26000}
@@ -106,7 +107,7 @@ class DeterministicExpert:
         learner.eval()
 
         try:
-            restore(env, row["state"], row["goal_state"], 42, initial_velocity=False)
+            restore(env, row["state"], row["goal_state"], self.cfg["seed"], initial_velocity=False)
             obs = sensing(env)
             bc_hist.append(obs["tactile"], obs["proprio"], None)
             exp_hist.append(obs["tactile"], obs["proprio"], None)
@@ -117,7 +118,7 @@ class DeterministicExpert:
                 if t % QUERY_INTERVAL == 0:
                     b0 = time.perf_counter()
                     before = env._get_obs()
-                    restore(branch, row["state"], row["goal_state"], 42, initial_velocity=False)
+                    restore(branch, row["state"], row["goal_state"], self.cfg["seed"], initial_velocity=False)
                     for act in commands:
                         branch.step(act)
                     np.testing.assert_array_equal(branch._get_obs(), before)
@@ -199,6 +200,9 @@ def main():
     p.add_argument("root", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--seed", type=int)
+    p.add_argument("--target", type=int, choices=(17000, 26000), default=26000)
+    p.add_argument("--train-only", action="store_true")
     args = p.parse_args()
 
     root = args.root.resolve()
@@ -208,6 +212,9 @@ def main():
 
     cfg = read(Path("benchmarks/tactile_pusht/config.json"))
     cfg["device"] = "cuda"
+    if args.seed is not None:
+        cfg["seed"] = args.seed
+    seed = cfg["seed"]
     stats = read(root / "replay/validation.json")["normalization"]
 
     ids = read(root / "replay/validation.json")["episodes"]["train"][:(4 if args.smoke else 500)]
@@ -223,6 +230,7 @@ def main():
     latest = ckpt_dir / "latest.pt"
     step = 0
     prior_seconds = 0.0
+    state = {}
     if latest.exists():
         state = torch.load(latest, map_location="cpu", weights_only=True)
         model.load_state_dict(state["model"])
@@ -274,10 +282,21 @@ def main():
         skip = 0
 
     # Stages 1..7: DAgger collection & 50/50 mixed training
+    prior_seconds = float(state.get("train_seconds", prior_seconds))
+    tick = time.perf_counter()
     expert = DeterministicExpert(root, cfg, stats, ids)
     dagger_samples = []
-    rounds = ((1, target_init + 2),) if args.smoke else tuple(enumerate(ROUNDS, 1))
-    offline_rng = np.random.default_rng(4200 + step)
+    rounds = ((1, target_init + 2),) if args.smoke else tuple((i, end) for i, end in enumerate(ROUNDS, 1) if end <= args.target)
+    offline_rng = np.random.default_rng(4200 + target_init + seed - 42)
+    if state.get("sampler_rng") is not None:
+        offline_rng.bit_generator.state = state["sampler_rng"]
+    elif step > target_init:
+        half = batch_size // 2
+        for number, end in rounds:
+            start = target_init if number == 1 else rounds[number - 2][1]
+            for _ in range(max(0, min(step, end) - start)):
+                offline_rng.integers(0, len(offline_data), size=half)
+                offline_rng.integers(0, number * 100 * 10, size=batch_size - half)
 
     for round_num, end_step in rounds:
         rdir = out / "dagger_data/deterministic" / f"round-{round_num}"
@@ -289,7 +308,7 @@ def main():
         for i, row in enumerate(rwindows):
             ep_path = rdir / f"episode-{i:03}.pt"
             if not ep_path.exists():
-                save_checkpoint(ep_path, expert.collect_episode(model, row, 42000 + round_num * 100 + i))
+                save_checkpoint(ep_path, expert.collect_episode(model, row, 42000 + (seed - 42) * 100000 + round_num * 100 + i))
                 if (i + 1) % 20 == 0 or args.smoke:
                     print(f"Deterministic DAgger round {round_num} collection {i + 1}/{len(rwindows)}", flush=True)
             payload = torch.load(ep_path, map_location="cpu", weights_only=True)
@@ -304,17 +323,18 @@ def main():
         half = batch_size // 2
         while step < end_step:
             step += 1
-            torch.manual_seed(42 + step * 13)
+            torch.manual_seed(seed + step * 13)
             off_idx = offline_rng.integers(0, len(offline_data), size=half)
             dag_idx = offline_rng.integers(0, len(dagger_samples), size=batch_size - half)
             off_items = [offline_data[int(j)] for j in off_idx]
             dag_items = [dagger_samples[int(j)] for j in dag_idx]
 
-            in_keys = off_items[0][0].keys()
-            inputs = {k: torch.stack([x[0][k] for x in off_items] + [x["inputs"][k] for x in dag_items]).cuda() for k in in_keys}
-            goal = torch.stack([x[1] for x in off_items] + [x["goal"] for x in dag_items]).cuda()
-            actions = torch.stack([x[2] for x in off_items] + [x["actions"] for x in dag_items]).cuda()
-            valid = torch.stack([x[3] for x in off_items] + [x["valid"] for x in dag_items]).cuda()
+            off_inputs, off_goal, off_actions, off_valid = default_collate(off_items)
+            online = default_collate(dag_items)
+            inputs = {k: torch.cat((v, online["inputs"][k])).cuda() for k, v in off_inputs.items()}
+            goal = torch.cat((off_goal, online["goal"])).cuda()
+            actions = torch.cat((off_actions, online["actions"])).cuda()
+            valid = torch.cat((off_valid, online["valid"])).cuda()
 
             optim.zero_grad(set_to_none=True)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=torch.cuda.is_bf16_supported()):
@@ -331,18 +351,19 @@ def main():
                     "model": model.state_dict(), "optimizer": optim.state_dict(), "scheduler": scheduler.state_dict(),
                     "step": step, "rng_cpu": torch.random.get_rng_state(), "rng_cuda": torch.cuda.get_rng_state(),
                     "train_seconds": prior_seconds + time.perf_counter() - tick,
+                    "sampler_rng": offline_rng.bit_generator.state,
                 }
                 save_checkpoint(latest, cstate)
                 if step in SAVE_STEPS or step == end_step:
                     save_checkpoint(ckpt_dir / f"step-{step}.pt", cstate)
-                print(f"deterministic-dagger step={step}/26000 loss={float(loss.detach()):.4f}", flush=True)
+                print(f"deterministic-dagger step={step}/{args.target} loss={float(loss.detach()):.4f}", flush=True)
 
-    if not args.smoke:
+    if not args.smoke and not args.train_only:
         bank = root / "pusht-expert-heldout"
         rows = read(bank / "bank.json")
         teacher = expert.joint_teacher
         with h5py.File(bank / "trajectories.h5", "r") as ds:
-            for ev_step in EVAL_STEPS:
+            for ev_step in (s for s in EVAL_STEPS if s <= args.target):
                 ev_dir = out / "evaluations/deterministic-dagger" / f"step-{ev_step}"
                 ev_dir.mkdir(parents=True, exist_ok=True)
                 ev_model = BehavioralCloning(cfg["model"], stats, 25).cuda().eval()

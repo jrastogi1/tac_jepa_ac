@@ -1,6 +1,7 @@
 """Continue the original BC optimizer and evaluate the 17k policy."""
 import json
 import time
+import os
 from pathlib import Path
 import h5py
 import numpy as np
@@ -19,10 +20,12 @@ ROOT=Path("runs/tactile-pusht").resolve()
 OUT=ROOT/"pusht-bc-17k"
 ORIGINAL=ROOT/"baseline-comparison/behavioral-cloning"
 BANK=ROOT/"pusht-expert-heldout"
-RUNTIME=Path("/cmlscratch/shane10j/data/tactile-pusht")
+RUNTIME=Path(os.environ.get("JEPA_PUSHT_RUNTIME", "/cmlscratch/shane10j/data/tactile-pusht"))
 
-def train():
+def train(seed=None):
     cfg=read(Path("benchmarks/tactile_pusht/config.json"))
+    if seed is not None:
+        cfg["seed"] = seed
     stats=read(ROOT/"replay/validation.json")["normalization"]
     old=torch.load(ORIGINAL/"bc-latest.pt",map_location="cpu",weights_only=True)
     assert old["step"]==12000
@@ -40,6 +43,7 @@ def train():
     path=OUT/"latest.pt"
     step=12000
     elapsed=0.
+    state = None
     if path.exists():
         state=torch.load(path,map_location="cpu",weights_only=True)
         model.load_state_dict(state["model"])
@@ -84,6 +88,7 @@ def train():
             if step==17000: break
         epoch+=1
         skip=0
+    assert state is not None and state["step"] == 17000
     save_checkpoint(OUT/"step-17000.pt",state)
 
 @torch.inference_mode()

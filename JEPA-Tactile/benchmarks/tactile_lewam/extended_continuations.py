@@ -1,6 +1,7 @@
 """Extended continuations for LeWAM (12k->21k), BC-Flow (17k->26k), and DAgger-Flow (17k->26k)."""
 
 import argparse
+import os
 from pathlib import Path
 from types import SimpleNamespace
 import time
@@ -31,7 +32,7 @@ from .flow_imitation import (
 from .rollout import episode
 from .train import model_for
 
-RUNTIME = Path("/cmlscratch/shane10j/data/tactile-pusht-lewam")
+RUNTIME = Path(os.environ.get("JEPA_LEWAM_RUNTIME", "/cmlscratch/shane10j/data/tactile-pusht-lewam"))
 
 
 def eval_on_bank(model, bank_path, h5_path, out_dir, modes=("direct",), execute=5, smoke=False):

@@ -1,6 +1,7 @@
 """Continue Standard BC from step 17,000 to step 26,000 and evaluate on pusht-expert-heldout."""
 
 import argparse
+import os
 from pathlib import Path
 import time
 
@@ -15,7 +16,7 @@ from .generalization_rollout import evaluate_episode
 from .source import save_json
 from .train import load_model, save_checkpoint
 
-RUNTIME = Path("/cmlscratch/shane10j/data/tactile-pusht")
+RUNTIME = Path(os.environ.get("JEPA_PUSHT_RUNTIME", "/cmlscratch/shane10j/data/tactile-pusht"))
 
 
 def main():

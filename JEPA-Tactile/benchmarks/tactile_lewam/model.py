@@ -101,17 +101,55 @@ class WorldAction(nn.Module):
             states=current.reshape(b,3,-1)
             history,future=states[:,:2],states[:,2:3]
             alignment=F.mse_loss(states.float(),visual.reshape(b,3,-1).float()) if stage=="integration" else states.new_zeros(())
-        flow,dynamics=self.native.loss(history,batch["history_pad"],batch["actions"],batch["valid_actions"],
-                                      future,batch["valid_state"],z_goal=batch["goal"],h_norm=batch["horizon"])
+        if "expert_actions" in batch:
+            flow,dynamics=self.dagger_losses(batch,history,future)
+        else:
+            flow,dynamics=self.native.loss(history,batch["history_pad"],batch["actions"],batch["valid_actions"],
+                                          future,batch["valid_state"],z_goal=batch["goal"],h_norm=batch["horizon"])
         action_only=variant in ("action-focused","flow-scratch","action-only-transfer")
         groups=[history[:,i] for i in range(2)]
         if stage!="student" and not action_only:
             groups.append(future[:,0])
         with torch.autocast(history.device.type,enabled=False):
-            reg=torch.stack([self.sigreg(z.float()[None]) for z in groups]).mean()
+            if batch.get("distributed",False):
+                from torch.distributed.nn.functional import all_gather
+                groups=[torch.cat(all_gather(z.float().contiguous())) for z in groups]
+                with torch.random.fork_rng(devices=[history.device]):
+                    torch.cuda.manual_seed(batch["regularizer_seed"])
+                    reg=torch.stack([self.sigreg(z[None]) for z in groups]).mean()
+            else:
+                reg=torch.stack([self.sigreg(z.float()[None]) for z in groups]).mean()
         total=flow+(0. if action_only else dynamics)+.5*alignment+.04*reg
         return total,{"flow":flow,"dynamics":dynamics,"alignment":alignment,"sigreg":reg,
                       "tactile_mask":rate[0],"proprio_mask":rate[1]},history
+
+    def forward(self, batch):
+        return self.losses(batch,batch["visual"],batch["teacher"],batch["visible"],"student","curriculum")
+
+    def dagger_losses(self,batch,history,future):
+        native=self.native
+        expert=batch["expert_actions"]
+        size,device=len(history),history.device
+        assert native.action_head=="flow"
+        tau_a=native._sample_flow_time(size,native.flow_alpha_act,device)
+        noise_a=torch.randn_like(expert)
+        noisy_a=torch.lerp(noise_a,expert,tau_a[:,None,None].to(expert.dtype))
+        noisy_s=tau_s=None
+        target_s=future
+        if native.state_head=="flow":
+            tau_s=native._sample_flow_time(size,native.flow_alpha_state,device)
+            noise_s=torch.randn_like(future)
+            noisy_s=torch.lerp(noise_s,future,tau_s[:,None,None].to(future.dtype))
+            target_s=future-noise_s
+        # The native action attention mask excludes clean actions and state slots.
+        # State prediction receives the actual five executed controls.
+        pred_a,pred_s=native.forward_mot(history,batch["history_pad"],
+                                        batch["actions"][:,:native.n_clean_actions],
+                                        noisy_a,noisy_s,tau_a,tau_s,batch["goal"],batch["horizon"])
+        # Native normalization averages within each sample, then across samples.
+        # Equal local batches preserve that normalization under DDP.
+        return (native._masked_mse(pred_a,expert-noise_a,batch["valid_actions"]),
+                native._masked_mse(pred_s,target_s,batch["valid_state"]))
 
 
 def leakage_check(model,device):

@@ -123,9 +123,10 @@ def train(args,stage,variant,output,initial,teacher_path,visual_cache,teacher_ca
     steps=(3 if stage=="student" else 2) if args.smoke else STEPS[stage]
     boundaries=(1,steps) if args.smoke else BOUNDARIES if stage=="student" else (steps,)
     batch_size=4 if args.smoke else 64
-    torch.manual_seed(42)
+    seed = getattr(args, "seed", 42)
+    torch.manual_seed(seed)
     model=model_for(args,initial,random=variant in ("scratch","flow-scratch"))
-    metadata={"stage":stage,"variant":variant,"updates":steps,"batch":batch_size,"seed":42,
+    metadata={"stage":stage,"variant":variant,"updates":steps,"batch":batch_size,"seed":seed,
               "initial":str(initial) if initial else None,"teacher":str(teacher_path) if teacher_path else None,
               "teacher_sha256":digest(teacher_path) if teacher_path else None,"replay_sha256":digest(args.root/"replay/validation.json"),
               "amp":"BF16 when supported","vision_crop":"deterministic center","mask_rate":.12,
@@ -161,12 +162,16 @@ def train(args,stage,variant,output,initial,teacher_path,visual_cache,teacher_ca
         torch.cuda.set_rng_state(checkpoint["rng_cuda"])
         begin,prior_wall=checkpoint["step"]+1,checkpoint["wall_seconds"]
     rgb_store=os.environ.get("LEWAM_RGB_STORE")
+    shared_store = getattr(args, "shared_rgb_store", None)
+    if shared_store is not None and begin <= 9000 and (shared_store / "manifest.json").exists():
+        train_replay.enable_rgb_store(shared_store)
+        train_replay.prefetch(batch_size, seed + begin, *settings(begin, variant, args.smoke))
     if rgb_store and stage=="student" and variant=="curriculum" and begin<=9000:
         from .rgb_verify import benchmark
         benchmark(model,train_replay,optim,Path(rgb_store),output,begin,batch_size)
         if not hasattr(train_replay,"rgb_store"):
             train_replay.enable_rgb_store(Path(rgb_store))
-        train_replay.prefetch(batch_size,42+begin,*settings(begin,variant,args.smoke))
+        train_replay.prefetch(batch_size,seed+begin,*settings(begin,variant,args.smoke))
     if os.environ.get("LEWAM_VERIFY_ONLY"):
         if not latest.exists() or not (output/"rgb-profile.json").exists():
             raise RuntimeError("The RGB verification requires a resumable masked curriculum checkpoint")
@@ -185,13 +190,13 @@ def train(args,stage,variant,output,initial,teacher_path,visual_cache,teacher_ca
     total_start=time.perf_counter()
     torch.cuda.reset_peak_memory_stats()
     for step in range(begin,steps+1):
-        torch.manual_seed(42+step*13)
+        torch.manual_seed(seed+step*13)
         spatial,drop=settings(step,variant,args.smoke) if stage=="student" else (0.,0.)
         tick=time.perf_counter()
-        batch=train_replay.batch(batch_size,42+step,spatial,drop,stage,teacher_path is not None)
+        batch=train_replay.batch(batch_size,seed+step,spatial,drop,stage,teacher_path is not None)
         load_seconds=time.perf_counter()-tick
         if stage=="student" and step<steps:
-            train_replay.prefetch(batch_size,43+step,*settings(step+1,variant,args.smoke))
+            train_replay.prefetch(batch_size,seed+step+1,*settings(step+1,variant,args.smoke))
         optim.zero_grad(set_to_none=True)
         with torch.autocast("cuda",dtype=torch.bfloat16,enabled=amp):
             loss,terms,states=model.losses(batch,batch["visual"],batch.get("teacher"),batch["visible"],stage,variant)
@@ -232,7 +237,7 @@ def train(args,stage,variant,output,initial,teacher_path,visual_cache,teacher_ca
             state={"model":model.state_dict(),"step":step,"wall_seconds":wall,"optimizer":optim.state_dict(),
                    "scheduler":scheduler.state_dict(),"rng_cpu":torch.random.get_rng_state(),"rng_cuda":torch.cuda.get_rng_state()}
             save_checkpoint(latest,state)
-            if step in boundaries:
+            if step in boundaries or step == steps:
                 save_checkpoint(output/f"step-{step}.pt",{"model":state["model"],"step":step})
             print(f"{stage}/{variant} step={step}/{steps} loss={record['total']:.4f}",flush=True)
     assert not teacher_path or digest(teacher_path)==metadata["teacher_sha256"]

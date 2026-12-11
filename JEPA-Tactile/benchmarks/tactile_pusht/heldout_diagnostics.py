@@ -2,6 +2,7 @@
 import argparse
 from functools import partial
 import time
+import os
 from pathlib import Path
 
 import h5py
@@ -11,8 +12,8 @@ import torch
 from .followup import read
 from .source import save_json
 
-FAST_RUNTIME = Path("/cmlscratch/shane10j/data/tactile-pusht")
-LEWAM_RUNTIME = Path("/cmlscratch/shane10j/data/tactile-pusht-lewam")
+FAST_RUNTIME = Path(os.environ.get("JEPA_PUSHT_RUNTIME", "/cmlscratch/shane10j/data/tactile-pusht"))
+LEWAM_RUNTIME = Path(os.environ.get("JEPA_LEWAM_RUNTIME", "/cmlscratch/shane10j/data/tactile-pusht-lewam"))
 BLIND = (
     "standard-bc-e10", "fastlewm-curriculum-12k-cem", "fastlewm-curriculum-12k-bc-e10",
     "fastlewm-curriculum-21k-bc-e10", "lewam-direct-e5", "lewam-best_of_k-e5", "lewam-grad-e5",

@@ -53,3 +53,7 @@ containers/*.sif.*
 slurm-*.out
 core
 core.*
+
+# Deliberately packaged inference weights for the vision-masking release.
+!/vision-masking-assets/models/abrupt-no-adaptation-seed123-inference.pt
+!/vision-masking-assets/runtime/checkpoints/lewam-pusht/lewam_best.pt

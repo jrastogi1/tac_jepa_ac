@@ -1,0 +1,56 @@
+{
+  "fs": 5,
+  "action_raw_dim": 2,
+  "img_size": 224,
+  "encoder_size": "tiny",
+  "encoder_backbone": "resnet18dp",
+  "encoder_ckpt": null,
+  "z_dim": 192,
+  "proj_hidden": 384,
+  "d_model": 192,
+  "n_heads": 4,
+  "depth": 4,
+  "dropout": 0.1,
+  "n_flow_steps": 8,
+  "num_actions_pred": 10,
+  "num_states_pred": 1,
+  "action_head": "flow",
+  "state_head": "mse",
+  "num_views": 1,
+  "views": [
+    "pixels"
+  ],
+  "goal_views": [
+    "pixels"
+  ],
+  "sigreg_proj_dim": 0,
+  "action_mean": [
+    -0.007812565192580223,
+    0.006860686466097832
+  ],
+  "action_std": [
+    0.2084674835205078,
+    0.20674866437911987
+  ],
+  "input_norm": "imagenet",
+  "input_norm_mean": [
+    0.48500001430511475,
+    0.4560000002384186,
+    0.4059999883174896
+  ],
+  "input_norm_std": [
+    0.2290000021457672,
+    0.2240000069141388,
+    0.22499999403953552
+  ],
+  "H_max": 10,
+  "history_len": 2,
+  "history_stride": 5,
+  "goal_type": "sampled",
+  "goal_view_indices": [
+    0
+  ],
+  "sigreg_grouped": true,
+  "flow_alpha_act": 1.0,
+  "flow_alpha_state": 1.0
+}
