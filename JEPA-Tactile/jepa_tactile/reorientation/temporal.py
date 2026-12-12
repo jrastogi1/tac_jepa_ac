@@ -7,8 +7,8 @@ from torch.nn import functional as F
 VARIANTS={'jepa_action_k1':(1,), 'jepa_action_multi':(1,3,5), 'jepa_pretrain_shuffled':(1,3,5), 'jepa_k1_pretrain_shuffled':(1,)}
 
 class ActionTemporalPredictor(nn.Module):
- def __init__(self):
-  super().__init__();self.actions=nn.GRU(4,32,batch_first=True);self.horizon=nn.Embedding(6,8)
+ def __init__(self,max_horizon=5):
+  super().__init__();self.actions=nn.GRU(4,32,batch_first=True);self.horizon=nn.Embedding(max_horizon+1,8)
   self.net=nn.Sequential(nn.Linear(72,128),nn.GELU(),nn.Linear(128,32))
  def forward(self,z,actions,k):
   if actions.shape[1]!=k:raise ValueError('Action prefix length must equal prediction horizon')

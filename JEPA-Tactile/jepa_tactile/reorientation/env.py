@@ -17,7 +17,7 @@ FINGERS=('index','middle','ring','thumb')
 LINKS=[f'{f}_link_{i}' for f in FINGERS for i in range(4)]
 
 class ReorientationEnv:
- def __init__(self,num_envs=256,config=None,device='cuda:0'):
+ def __init__(self,num_envs=256,config=None,device='cuda:0',track_contact_points=False):
   self.cfg=json.loads((ROOT/'configs/reorientation-v1.json').read_text()) if config is None else config
   self.device=device;self.n=num_envs;cfg=self.cfg
   self.sim=sim_utils.SimulationContext(sim_utils.SimulationCfg(dt=cfg['physics_dt'],device=device,
@@ -40,7 +40,8 @@ class ReorientationEnv:
     init_state=RigidObjectCfg.InitialStateCfg(pos=(0.,-.17,.56)))
    tactile:ContactSensorCfg=ContactSensorCfg(prim_path='{ENV_REGEX_NS}/Object',update_period=0.,
     filter_prim_paths_expr=['{ENV_REGEX_NS}/Robot/'+name for name in LINKS],
-    max_contact_data_count_per_prim=128,track_friction_forces=False)
+    max_contact_data_count_per_prim=128,track_friction_forces=False,
+    track_contact_points=track_contact_points)
   self.scene=InteractiveScene(Scene(num_envs=num_envs,env_spacing=.75,replicate_physics=True))
   self.hand=self.scene['hand'];self.object=self.scene['object'];self.sensor=self.scene['tactile']
   self.sim.reset();self.scene.update(cfg['physics_dt'])
@@ -53,22 +54,32 @@ class ReorientationEnv:
   self.synergies[[1,2,3,9,10,11],1]=torch.tensor([1.,.6,.3,-1.,-.6,-.3],device=device)
   self.synergies[[12,13,14,15],2]=torch.tensor([1.,.2,-.4,-.2],device=device)
   self.synergies[[0,4,8,12],3]=torch.tensor([1.,1.,1.,-.5],device=device)
+  self.action_dim = 4
+  self.action_basis = self.cfg['action_scale'] * self.synergies
+  if self.cfg.get('joint_residual_scale',0):
+   # Keep the four familiar synergies and add independent joint directions.
+   q,_ = torch.linalg.qr(self.synergies.cpu(), mode='complete')
+   self.action_basis = torch.cat((self.action_basis, q[:,4:].to(device)*self.cfg['joint_residual_scale']),dim=1)
+   self.action_dim = self.action_basis.shape[1]
   self.base=self.hand.data.default_joint_pos[:,self.ids].clone();self.targets=self.base.clone()
   self.history=torch.zeros(num_envs,cfg['history'],16,3,device=device)
   self.initial_position=self.object.data.root_pos_w.clone()
- def command(self,q):
+ def command(self,q,track_tactile=True):
   q=torch.maximum(torch.minimum(q,self.bounds[:,1]),self.bounds[:,0]);self.targets=q.clone()
   self.hand.set_joint_position_target(q,joint_ids=self.ids)
   for _ in range(self.cfg['decimation']):
    self.scene.write_data_to_sim();self.sim.step(render=False);self.scene.update(self.cfg['physics_dt'])
+  if not track_tactile:return
   forces=self.sensor.data.force_matrix_w[:,0]
   assert forces.shape==(self.n,16,3),forces.shape
   self.history=torch.cat((self.history[:,1:],forces[:,None]),dim=1)
   return self.observe()
  def observe(self):return self.history.clone()
- def step(self,action):
+ def step(self,action,track_tactile=True):
   action=torch.as_tensor(action,device=self.device,dtype=torch.float32).clamp(-1,1)
-  return self.command(self.base+self.cfg['action_scale']*(action@self.synergies.T))
+  if self.action_dim == 4:
+   return self.command(self.base+self.cfg['action_scale']*(action@self.synergies.T),track_tactile)
+  return self.command(self.base+action@self.action_basis.T,track_tactile)
  def reset_open(self):
   q=self.hand.data.default_joint_pos.clone();root=self.hand.data.default_root_state.clone();root[:,:3]+=self.scene.env_origins
   state=self.object.data.default_root_state.clone();state[:,:3]+=self.scene.env_origins
@@ -92,10 +103,30 @@ class ReorientationEnv:
   # Rebuild contact caches and the full history with genuine observations.
   # Snapshot restoration does not claim to restore PhysX solver caches.
   self.history.zero_()
-  for _ in range(warmup):self.step(torch.zeros(self.n,4,device=self.device))
+  for _ in range(warmup):self.step(torch.zeros(self.n,self.action_dim,device=self.device))
   self.initial_position=self.object.data.root_pos_w.clone()
- def score_state(self):
+ def restore_lanes(self, snapshot, source, lanes):
+  """Restore selected lanes without stepping or resetting the other hands."""
+  q = self.hand.data.default_joint_pos[lanes].clone()
+  qd = torch.zeros_like(q)
+  q[:, self.ids] = snapshot['joint_pos'][source]
+  qd[:, self.ids] = snapshot['joint_vel'][source]
+  state = snapshot['object_state'][source].clone()
+  state[:, :3] += self.scene.env_origins[lanes]
+  self.hand.write_joint_state_to_sim(q, qd, env_ids=lanes)
+  self.object.write_root_state_to_sim(state, env_ids=lanes)
+  self.scene.reset(lanes)
+  self.targets[lanes] = snapshot['targets'][source]
+  self.base[lanes] = snapshot['base'][source]
+  self.history[lanes] = 0
+  self.initial_position[lanes] = state[:, :3]
+  self.hand.set_joint_position_target(self.targets[lanes], joint_ids=self.ids, env_ids=lanes)
+
+ def object_state(self):
   state=self.object.data.root_state_w.clone();state[:,:3]-=self.scene.env_origins
+  return state
+ def score_state(self):
+  state=self.object_state()
   force=self.sensor.data.force_matrix_w[:,0].reshape(self.n,4,4,3).sum(2)
   contacts=(force.norm(dim=-1)>.05).sum(1)
   retained=(self.object.data.root_pos_w-self.initial_position).norm(dim=-1)<self.cfg['drop_distance']

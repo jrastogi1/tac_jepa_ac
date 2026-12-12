@@ -1,0 +1,13 @@
+{
+  "training": [
+    {"size": [0.045, 0.035, 0.055], "friction": 0.8, "seed": 24121},
+    {"size": [0.043, 0.037, 0.052], "friction": 1.0, "seed": 24123},
+    {"size": [0.047, 0.033, 0.057], "friction": 1.2, "seed": 24125}
+  ],
+  "held_out_geometry_configs": [
+    "configs/diagnostic-unseen-large.json",
+    "configs/diagnostic-unseen-aspect.json"
+  ],
+  "training_only_action_data": true,
+  "held_out_task_protocol": "Pending an implementation that supports additional task families"
+}

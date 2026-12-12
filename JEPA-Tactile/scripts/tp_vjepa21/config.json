@@ -1,0 +1,20 @@
+{
+  "seed": 731821,
+  "batch": 64,
+  "microbatch": 8,
+  "clip": 32,
+  "updates": 5000,
+  "initial_lr": 0.0001,
+  "peak_lr": 0.000525,
+  "warmup": 500,
+  "weight_decay": 0.04,
+  "ema": 0.99925,
+  "context_start": 1850,
+  "context_full": 3700,
+  "context_weight": 0.5,
+  "validation_interval": 250,
+  "checkpoint_interval": 500,
+  "diagnostic_steps": [0, 500, 1000, 2000, 3000, 4000, 5000],
+  "full_probe_steps": [0, 2000, 5000],
+  "upstream": "204698b45b3712590f06245fbfba32d3be539812"
+}

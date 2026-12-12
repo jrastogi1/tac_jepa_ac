@@ -1,0 +1,19 @@
+# Recurrent tactile GAWM
+
+Source model is the native precision PPO checkpoint at update 20,250. G0 checks its actual deterministic policy on 512 mixed, 256 exact half-turn, 512 Haar and 128 holding trials before demonstration collection. The initial GAWM allocation requests one RTX A4000 on the Nexus `tron` partition. The inventory and Slurm records live in `runs/tactile-gawm`.
+
+The GAWM adaptation was implemented independently after inspecting upstream `train.py`, `jepa.py`, and `module.py` at commit `c8e50746e4f21c660d6dfaec97d5164db541b1e6`. It uses continuous reset-relative SO(3), per-link F6 measurements, a recurrent encoder, action-conditioned causal attention and physically supervised pairwise readout. Strict inference receives link-local F6, the previous normalized physical command and recurrent state. Only motor selection sees the requested orientation and elapsed time. Diagnostic information variants are named separately. [GAWM upstream](https://github.com/zsibot/gawm/tree/c8e50746e4f21c660d6dfaec97d5164db541b1e6) · [GAWM paper](https://arxiv.org/html/2609.03565v1) · [LeWorldModel paper](https://arxiv.org/abs/2603.19312)
+
+## Status and reproducibility
+
+From the repository root, use `python3 scripts/tactile_gawm/audit.py` to refresh the physical result and execution ledger. Verified entries must publish the registered artifact with the required budget. CPU engineering checks cover finite gradients on all loss variants, SO(3) sign equivalence, orthogonalization, recurrent streaming, exclusion of diagnostic input from the strict world model and bounded candidate search. A synthetic-shard integration ran both world-model and motor-proposal optimizer steps. These checks do not qualify physical behavior.
+
+GAWM job 8697036 was admitted to the queue and subsequently reported `QOSMaxGRESPerUser`. Nexus `tron` lists `gres/gpu=4` as its per-user limit. The first submission was made before the host-script requeue call was added. It still uses the resumable Python worker, which checkpoints optimizer state, RNG state and collection/evaluation cursors. If that first allocation reaches its deadline, continue the registered work with `scripts/tactile_gawm/submit.py` after it exits. The launcher checks that the workstream has no concurrent allocation. The later wrapper requests same-job requeue after a deadline exit. This path has not yet been exercised on Nexus.
+
+## Scope disclosures
+
+The canonical inventory includes G0 through G11. GPU collection, learning and physical evaluation were unverified at submission. The online pilots collect complete episodes with bounded teacher intervention and include a subset driven through MPC. The collectors stop at the required count of valid recorded decisions and can overshoot by the final shard. The model optimizer then uses matched offline/online replay. This differs from the proposed fully interleaved collection and training schedule.
+
+The counterfactual implementation repeats deterministic reset and teacher prefixes and rejects diverging physical or sensor histories. Its registered pilot uses a fixed 30-decision prefix and is weaker than a bank covering separate stable, release and recovery anchors. The ensemble freezes the shared encoder and trains independent predictors using seeded resampled sequences. The planned robust perturbations and restricted residual PPO are registered, with live simulator and PPO validation still required. The final locked comparison is predeclared for M3 and M0. The inventory does not yet implement development-selected final lineage selection, all conditional higher-budget extensions, or target-geometry transfer. Target transfer depends on a useful strict stock controller and a qualified target teacher.
+
+No original Allegro result is overwritten. Prior teacher measurements are source-selection evidence. Only the new qualification and linked artifacts count as outcomes of this campaign.

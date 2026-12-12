@@ -53,3 +53,10 @@ containers/*.sif.*
 slurm-*.out
 core
 core.*
+
+# Local experiment artifacts
+*.npz
+*.npy
+*.elf
+/thesis-figures/paper_figures/source_data/
+/docs/tp-vjepa21/
