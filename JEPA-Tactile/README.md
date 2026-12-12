@@ -1,6 +1,6 @@
 # JEPA-Tactile
 
-For the Push-T LeWAM thesis, see the [portable setup and verification guide](README-PUSHT.md).
+To run the released abrupt Push-T model, follow the [inference guide](README-PUSHT.md#run-the-abrupt-push-t-model). The same guide covers the full Push-T thesis archive.
 
 CMSC848X tactile-only manipulation project. Work and caches stay in this project;
 the existing `/cmlscratch/shane10j/.venv` is not modified.

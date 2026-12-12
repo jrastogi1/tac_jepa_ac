@@ -1,5 +1,141 @@
 # JEPA-Tactile Push-T thesis reproduction
 
+## Run the abrupt Push-T model
+
+The exported checkpoint contains the inference weights for method C (abrupt
+LeWAM with DAgger), seed 42 at 15,000 student updates. It tied for the highest
+regular-bank best-of-32 success (76%, 76 of 100 episodes) in the final
+three-seed comparison and had the highest regular-bank direct success (74%).
+On the OOD bank it recorded 15% with best-of-32. The model uses a goal image at
+the start and tactile, proprioception and executed actions during the rollout.
+
+Use Linux x86-64, CPython 3.10.14, Git, curl, zstd, and host GL/GLib libraries
+(for example, Ubuntu packages `libgl1` and `libglib2.0-0`). Inference uses an
+NVIDIA GPU and a driver compatible with the pinned CUDA 12.8 PyTorch wheels.
+Bank preparation can run on CPU. These commands run from the `JEPA-Tactile/`
+directory of Jai's `shane` checkout.
+
+### Set up the runtime and checkpoint
+
+Place the separately supplied `abrupt-seed42-step15000.pt` in
+`checkpoints/abrupt/`. Confirm the hash before using it. The pinned public
+LeWAM weights and configuration are fetched below because the inference loader
+constructs the original architecture before loading the tactile parameters.
+
+```bash
+set -e
+export SDL_VIDEODRIVER=dummy OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+runtime="$PWD/data/tactile-pusht-lewam"
+run="$PWD/runs/tactile-pusht/abrupt-inference"
+checkpoint="$PWD/checkpoints/abrupt/abrupt-seed42-step15000.pt"
+mkdir -p "$runtime/checkpoints/lewam-pusht" "$run"
+
+printf '%s  %s\n' 2eb5d6b9702f33cdaaaaf71ceb0c818b3c7004a74ecc646b0c00e652cd161263 \
+  "$checkpoint" | sha256sum -c -
+
+python3.10 --version
+python3.10 -m venv "$runtime/transfer"
+python="$runtime/transfer/bin/python"
+"$python" -m pip install --extra-index-url https://download.pytorch.org/whl/cu128 \
+  -r benchmarks/tactile_pusht/environment.lock.txt
+"$python" -m pip check
+
+if [ ! -d "$runtime/upstream/.git" ]; then
+  git clone https://github.com/MinghaoFu/lewam.git "$runtime/upstream"
+fi
+git -C "$runtime/upstream" checkout --detach 85f014f2c7b503dedd2cb2cd195ce573b1c7737a
+export PYTHONPATH="$runtime/upstream${PYTHONPATH:+:$PYTHONPATH}"
+
+public="$runtime/checkpoints/lewam-pusht"
+for file in lewam_best.pt lewam_config.json; do
+  curl -fL --retry 3 "https://huggingface.co/LeWAM/lewam-pusht/resolve/d8e7039c6e3d8eaec320ba0d0122a5e9c9ce23c2/$file" \
+    -o "$public/$file"
+done
+printf '%s  %s\n' \
+  e649a703b224e4144fa068b73ae6ab3735cf60b81ed2ffe36898c1e26474d5fb "$public/lewam_best.pt" \
+  ce62d0964ec1a44ce8b0c5d6438e33f3e9c91c5050cc9595ea91d75a864e7efc "$public/lewam_config.json" \
+  | sha256sum -c -
+```
+
+### Recreate the evaluation banks
+
+Download the same checksum-pinned 13.1 GB archive and verify the expanded
+46.3 GB HDF5. Allow about 60 GB for both files during setup. The expert
+bank replays the same archived actions with the original per-episode noise
+seeds, reset states, and selected start and goal rows. The OOD bank renders
+the same locked synthetic start and goal states. The generated HDF5s retain the
+images and action sequences used by inference. Training replay, teacher
+checkpoints, and feature caches are unnecessary for this command.
+
+```bash
+dataset="$PWD/data/pusht_expert_train.h5"
+if [ ! -f "$dataset" ]; then
+  manifest_value() {
+    "$python" -c 'import json, sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' \
+      benchmarks/tactile_pusht/sources.json "$1"
+  }
+  archive="$dataset.zst"
+  if [ ! -f "$archive" ]; then
+    curl -fL --retry 3 -C - "$(manifest_value dataset_url)" -o "$archive.part"
+    printf '%s  %s\n' "$(manifest_value dataset_archive_sha256)" "$archive.part" | sha256sum -c -
+    mv "$archive.part" "$archive"
+  else
+    printf '%s  %s\n' "$(manifest_value dataset_archive_sha256)" "$archive" | sha256sum -c -
+  fi
+  zstd -d --memory=2048MiB --force "$archive" -o "$dataset.part"
+  printf '%s  %s\n' b6ebd9ac94bbe9e383f6e7a9cd92d74e9aa665ea57b758ed3717b0ee7df8d4fb \
+    "$dataset.part" | sha256sum -c -
+  mv "$dataset.part" "$dataset"
+else
+  printf '%s  %s\n' b6ebd9ac94bbe9e383f6e7a9cd92d74e9aa665ea57b758ed3717b0ee7df8d4fb \
+    "$dataset" | sha256sum -c -
+fi
+
+"$python" -m benchmarks.tactile_lewam.abrupt_inference prepare \
+  --bank expert --archive "$dataset" --trajectories "$run/expert.h5"
+"$python" -m benchmarks.tactile_lewam.abrupt_inference prepare \
+  --bank ood --trajectories "$run/ood.h5"
+```
+
+For OOD-only inference, run the second preparation command directly after
+setting up the runtime. The OOD bank is synthetic and can be rebuilt without
+downloading the expert archive.
+
+### Run closed-loop inference
+
+Verify CUDA, then use a fresh output directory for each evaluation. The command
+below runs the published best-of-32 policy with a 50-action budget, replanning
+after each five actions, and writes one JSON record per episode.
+
+```bash
+"$python" -c 'import torch; assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))'
+results=$(mktemp -d "$run/eval.XXXXXX")
+for bank in expert ood; do
+  "$python" -m benchmarks.tactile_lewam.abrupt_inference evaluate \
+    --bank "$bank" --trajectories "$run/$bank.h5" --runtime "$runtime" \
+    --checkpoint "$checkpoint" --mode best_of_k --output "$results/$bank"
+done
+
+"$python" - "$results" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+for bank in ("expert", "ood"):
+    paths = sorted((Path(sys.argv[1]) / bank / "best_of_k-e5").glob("episode-*.json"))
+    rows = [json.loads(path.read_text()) for path in paths]
+    assert len(rows) == 100, f"{bank}: expected 100 episodes, found {len(rows)}"
+    print(f"{bank}: official {sum(row['success'] for row in rows)}/100, "
+          f"object-only {sum(row['object_only_success'] for row in rows)}/100")
+PY
+```
+
+For a quick GPU check, evaluate either bank with `--smoke` and a separate
+output directory. It runs two episodes with a reduced planning and rollout
+budget. Use the full run above to compare with the reported scores.
+
+## Full thesis archive
+
 The archive includes the simulator code, the Push-T HDF5 archive, replay and teacher caches, upstream model weights, thesis checkpoints, and evaluation and figure artifacts. The tested platform is Linux x86-64 with CPython 3.10.14. CPU checks work without a GPU. The full LeWAM curriculum and abrupt training, online DAgger, and official upstream evaluation require an NVIDIA GPU and a driver compatible with CUDA 12.8. The cluster launchers also require Slurm and use Nexus-specific scheduler settings that must be edited for another cluster.
 
 ## Package and extract
