@@ -13,7 +13,7 @@ Use Linux x86-64, CPython 3.10.14, Git, curl, zstd, and host GL/GLib libraries
 (for example, Ubuntu packages `libgl1` and `libglib2.0-0`). Inference uses an
 NVIDIA GPU and a driver compatible with the pinned CUDA 12.8 PyTorch wheels.
 Bank preparation can run on CPU. These commands run from the `JEPA-Tactile/`
-directory of Jai's `shane` checkout.
+directory of Jai's `Final_Submission` checkout.
 
 ### Set up the runtime and checkpoint
 
