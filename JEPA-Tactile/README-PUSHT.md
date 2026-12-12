@@ -17,10 +17,10 @@ directory of Jai's `shane` checkout.
 
 ### Set up the runtime and checkpoint
 
-Place the separately supplied `abrupt-seed42-step15000.pt` in
-`checkpoints/abrupt/`. Confirm the hash before using it. The pinned public
-LeWAM weights and configuration are fetched below because the inference loader
-constructs the original architecture before loading the tactile parameters.
+The [inference checkpoint](checkpoints/abrupt/abrupt-seed42-step15000.pt)
+is included in the checkout at `checkpoints/abrupt/abrupt-seed42-step15000.pt`.
+The setup verifies its hash and downloads the pinned public LeWAM weights and
+configuration used to construct the original architecture.
 
 ```bash
 set -e
